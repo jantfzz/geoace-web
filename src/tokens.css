@@ -1,0 +1,56 @@
+/* GeoACE design tokens. One source for color, type, radius, space and motion.
+   Spring values are "stiffness damping", copied unchanged from the designbookmark
+   motion tokens so every component moves exactly like the reference. */
+:root{
+  /* color: ink + paper neutrals, amber primary accent and teal secondary accent (Dec 2026 palette).
+     The --ochre-* names are kept so existing rules follow; they now hold the amber. */
+  --ink-900:#1F2A33; --ink-700:#3A4752; --ink-500:#66727C; --ink-300:#B9C0C5; --ink-200:#DCE0E2; --ink-100:#ECEEEF;
+  --paper:#F7F6F3; --white:#FFFFFF;
+  --surface-2:#EFEDE8; --deep:#1F2A33; --on-accent:#1F2A33; --header-bg:rgba(247,246,243,.97); --fade:247 246 243; --foot:#151D23;
+  --ochre-500:#F6BB29; --ochre-600:#E5A814; --ochre-700:#875D00; --ochre-100:#FDF1D2;
+  --teal-500:#00CAC8; --teal-600:#00ADAB; --teal-700:#00706E; --teal-100:#D5F5F4;
+  --success:#2E7D4F; --success-100:#E8F3EC; --danger:#B3261E;
+
+  /* type */
+  --font-sans:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --font-display:"Plus Jakarta Sans","IBM Plex Sans",system-ui,sans-serif;   /* headings and numbers */
+  --font-accent:"Work Sans","IBM Plex Sans",system-ui,sans-serif;          /* hero tagline and pull quotes */
+  --font-mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+  --fs-12:.75rem; --fs-14:.875rem; --fs-16:1rem; --fs-20:1.25rem; --fs-28:1.75rem; --fs-40:2.5rem; --fs-48:3rem; --fs-56:3.5rem;
+
+  /* space: 8px grid */
+  --s-1:8px; --s-2:16px; --s-3:24px; --s-4:32px; --s-6:48px; --s-8:64px; --s-12:96px;
+
+  /* radius: small and precise */
+  --radius-btn:7px; --radius-card:8px; --radius-panel:12px;
+
+  /* elevation: only for things that float above the page (menus, tooltips, hover) */
+  --shadow-float:0 12px 32px -12px rgba(31,42,51,.28);
+  --shadow-hover:0 8px 24px rgba(31,42,51,.10);
+
+  /* CSS transitions (hover, color) */
+  --dur-fast:150ms; --dur-base:250ms; --dur-slow:350ms; --ease-out:cubic-bezier(.2,.7,.2,1);
+
+  /* springs: shared presets */
+  --spring-follow:900 50;   /* held by the pointer: no overshoot, no lag */
+  --spring-settle:280 22;   /* landing on a value: one small overshoot */
+  --spring-soft:260 24;     /* large moves: panels, the whole component */
+  --spring-lead:620 36;     /* stretchy highlight: edge facing the move */
+  --spring-trail:190 19;    /* stretchy highlight: edge that lags */
+  --spring-pop:520 16;      /* icon pop on select */
+  --spring-fade:420 32;     /* opacity and small slides */
+  --stagger:45;             /* ms between items entering */
+
+  /* springs: Dec 2026 components (values from designbookmark word-roll and magnetic-button) */
+  --roll-letter:420 26;     /* each letter rolling in or out */
+  --roll-width:320 30;      /* the word slot stretching to the new word */
+  --mag-btn:170 13;         /* magnetic button following the cursor */
+  --mag-lbl:220 15;         /* its label, leaning a little further */
+  --mag-press:400 18;       /* press squash */
+  /* Marker Text ink: amber highlighter, teal pen */
+  --mk-highlight:#F6BB29; --mk-pen:#00A9A7;
+
+  /* springs: rubber dock */
+  --dock-lead:640 38; --dock-trail:150 16; --dock-drag-lead:1100 56; --dock-drag-trail:320 26;
+  --dock-open-w:340 21; --dock-open-h:230 21; --dock-close:420 30; --dock-pop:520 16; --dock-expanded-w:340;
+}

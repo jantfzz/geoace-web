@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PT Geo ACE website prototype: desktop and mobile</title>
+<style>
+:root{--bg:#0B1014;--panel:#11171C;--line:#2E3942;--text:#ECE9E3;--muted:#9AA4AC;--accent:#D69A44;--on-accent:#11171C;
+  --font:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--mono:"IBM Plex Mono",ui-monospace,Menlo,monospace}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);-webkit-font-smoothing:antialiased}
+button,select{font:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.bar{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px;padding:14px 24px;background:rgba(11,16,20,.94);border-bottom:1px solid var(--line)}
+.bar h1{font-size:1rem;line-height:1.3;margin:0;font-weight:600}
+.bar h1 small{display:block;font-weight:400;color:var(--muted);font-size:.8125rem}
+.ctl{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-left:auto}
+.ctl label{font-size:.8125rem;color:var(--muted)}
+select{min-height:40px;padding:0 36px 0 12px;background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:2px;appearance:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%239AA4AC' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 10px center;background-size:16px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:2px;overflow:hidden}
+.seg button{min-height:40px;padding:0 14px;background:transparent;color:var(--muted);border:0;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--accent);color:var(--on-accent);font-weight:600}
+.open{min-height:40px;display:inline-flex;align-items:center;padding:0 14px;border:1px solid var(--line);border-radius:2px;color:var(--text);text-decoration:none;font-size:.875rem;background:transparent;cursor:pointer}
+.open:hover,.seg button:hover:not([aria-pressed="true"]){color:var(--text)}
+.stage{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:32px;align-items:start;padding:28px 24px 40px;max-width:1720px;margin:0 auto}
+.dev-label{font-family:var(--mono);font-size:.75rem;color:var(--muted);margin:0 0 10px;letter-spacing:.02em}
+/* desktop browser frame */
+.browser{border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--panel);box-shadow:0 24px 60px -20px rgba(0,0,0,.6)}
+.chrome{display:flex;align-items:center;gap:10px;height:36px;padding:0 12px;border-bottom:1px solid var(--line)}
+.dots{display:flex;gap:6px}.dots i{width:10px;height:10px;border-radius:50%;background:#2E3942}
+.url{flex:1;height:22px;border-radius:4px;background:var(--bg);color:var(--muted);font-family:var(--mono);font-size:.6875rem;display:flex;align-items:center;padding:0 10px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.viewport{position:relative;overflow:hidden}
+.viewport iframe{position:absolute;left:0;top:0;border:0;transform-origin:0 0;background:#11171C}
+/* phone frame */
+.phone{position:relative;width:calc(390px * var(--ps,1) + 24px);padding:34px 12px 16px;border-radius:44px;background:#05080A;border:1px solid var(--line);box-shadow:0 24px 60px -20px rgba(0,0,0,.6)}
+.phone .viewport{border-radius:32px}
+.notch{position:absolute;top:11px;left:50%;width:84px;height:14px;transform:translateX(-50%);background:#05080A;border-radius:12px;z-index:2;pointer-events:none}
+.note{max-width:1720px;margin:0 auto;padding:0 24px 32px;color:var(--muted);font-size:.8125rem;line-height:1.5}
+.note b{color:var(--text);font-weight:600}
+@media (max-width:1100px){.stage{grid-template-columns:1fr}.phone-wrap{justify-self:center}}
+@media (max-width:640px){.ctl{margin-left:0}.desk-wrap{display:none}}
+</style>
+</head>
+<body>
+<header class="bar">
+  <h1>PT Geo ACE website prototype<small>Dark mode, 10 pages from the Moda wireframes. Both previews are the same live site.</small></h1>
+  <div class="ctl">
+    <label for="pageSel">Page</label>
+    <select id="pageSel">
+      <option value="">P01 Home</option>
+      <option value="about">P02 About</option>
+      <option value="services">P03 Services</option>
+      <option value="projects">P04 Projects</option>
+      <option value="projects/tilong">P04 Projects: Tilong Dam in the explorer</option>
+      <option value="equipment">P06 Equipment</option>
+      <option value="clients">P07 Clients and partners</option>
+      <option value="contact">P09 Contact</option>
+    </select>
+    <div class="seg" role="group" aria-label="Theme">
+      <button type="button" data-theme="dark" aria-pressed="true">Dark</button>
+      <button type="button" data-theme="light" aria-pressed="false">Light</button>
+    </div>
+  </div>
+</header>
+
+<main class="stage">
+  <section class="desk-wrap" aria-label="Desktop preview, 1440 by 900">
+    <p class="dev-label">DESKTOP · 1440 × 900</p>
+    <div class="browser">
+      <div class="chrome" aria-hidden="true"><span class="dots"><i></i><i></i><i></i></span><span class="url" id="urlD">geoace.co.id/</span></div>
+      <div class="viewport" id="vpD"><iframe id="fD" title="GeoACE site, desktop 1440 pixels wide" width="1440" height="900"></iframe></div>
+    </div>
+  </section>
+  <section class="phone-wrap" aria-label="Mobile preview, 390 by 844">
+    <p class="dev-label">MOBILE · 390 × 844</p>
+    <div class="phone" id="phone">
+      <span class="notch" aria-hidden="true"></span><div class="viewport" id="vpM"><iframe id="fM" title="GeoACE site, mobile 390 pixels wide" width="390" height="844"></iframe></div>
+    </div>
+  </section>
+</main>
+<p class="note"><b>How to use:</b> pick a page above, or click through the site inside either frame; links, the menu, the map, the project explorer and the forms all work. Scroll inside a frame to see the whole page. The Page menu follows whichever frame you used last. Items with a dashed underline in the site are still to be confirmed by GeoACE.</p>
+
+<script>
+(function () {
+  const b64 = "/*SITE_B64*/";
+  const bin = atob(b64), bytes = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+  const url = URL.createObjectURL(new Blob([bytes], { type: 'text/html' }));
+  const fD = document.getElementById('fD'), fM = document.getElementById('fM');
+  const sel = document.getElementById('pageSel'), urlD = document.getElementById('urlD');
+  const segBtns = [...document.querySelectorAll('.seg button')];
+  let theme = 'dark';
+
+  const showUrl = r => { urlD.textContent = 'geoace.co.id/' + (r ? '#/' + r : ''); };
+  const send = (f, msg) => f.contentWindow && f.contentWindow.postMessage(msg, '*');
+  function go(r) { [fD, fM].forEach(f => send(f, { geoace: 'go', route: r })); showUrl(r); }
+  function setTheme(t, from) {
+    theme = t;
+    segBtns.forEach(b => b.setAttribute('aria-pressed', b.dataset.theme === t));
+    [fD, fM].forEach(f => { if (f.contentWindow !== from) send(f, { geoace: 'theme', theme: t }); });
+  }
+  addEventListener('message', e => {
+    const d = e.data || {};
+    if (e.source !== fD.contentWindow && e.source !== fM.contentWindow) return;
+    if (d.geoace === 'route') {
+      const r = d.route || '', base = r.split('/')[0];
+      const opt = [...sel.options].find(o => o.value === r) || [...sel.options].find(o => o.value === base);
+      if (opt) sel.value = opt.value;
+      if (e.source === fD.contentWindow) showUrl(r);
+    }
+    if (d.geoace === 'theme') setTheme(d.theme, e.source);
+  });
+  [fD, fM].forEach(f => { f.addEventListener('load', () => send(f, { geoace: 'theme', theme })); f.src = url; });
+  segBtns.forEach(b => b.addEventListener('click', () => setTheme(b.dataset.theme)));
+  sel.addEventListener('change', () => go(sel.value));
+
+  // scale each 1:1 site viewport to fit its frame
+  const vpD = document.getElementById('vpD'), vpM = document.getElementById('vpM'), phone = document.getElementById('phone');
+  function fit() {
+    const sD = vpD.parentElement.clientWidth / 1440;
+    vpD.style.height = (900 * sD) + 'px'; fD.style.transform = `scale(${sD})`;
+    const maxH = Math.max(420, innerHeight - 180);
+    const sM = Math.min(1, maxH / 844, (document.querySelector('.stage').clientWidth - 72) / 390);
+    phone.style.setProperty('--ps', sM);
+    vpM.style.width = (390 * sM) + 'px'; vpM.style.height = (844 * sM) + 'px'; fM.style.transform = `scale(${sM})`;
+  }
+  new ResizeObserver(fit).observe(document.body);
+  fit();
+})();
+</script>
+</body>
+</html>

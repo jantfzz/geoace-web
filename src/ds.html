@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>GeoACE Design System v1.1 (concept)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Work+Sans:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/*@include tokens.css*/
+/*@include core.css*/
+/*@include extra.css*/
+/*@include comp26.css*/
+
+*{box-sizing:border-box}
+body{margin:0;font-family:var(--font-sans);color:var(--ink-900);background:var(--paper);line-height:1.6;-webkit-font-smoothing:antialiased}
+code,.mono{font-family:var(--font-mono);font-size:13px}
+a{color:var(--teal-700)}
+a[href],button,summary,label[for],[role=button],[role=tab]{cursor:pointer}
+button:disabled{cursor:not-allowed}
+:focus-visible{outline:2px solid var(--teal-700);outline-offset:3px}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.layout{display:grid;grid-template-columns:240px minmax(0,1fr);min-height:100vh}
+aside{position:sticky;top:0;height:100vh;padding:32px 20px;border-right:1px solid var(--ink-200);background:var(--white);overflow:auto}
+aside .name{font-size:16px;font-weight:700;margin:0 0 2px}
+aside .ver{font-size:13px;color:var(--ink-500);margin:0 0 24px}
+aside ol{list-style:none;padding:0;margin:0;display:grid;gap:2px}
+aside a{display:flex;gap:10px;padding:10px;color:var(--ink-700);text-decoration:none;font-size:14px;border-radius:var(--radius-btn)}
+aside a span{font-family:var(--font-mono);font-size:12px;color:var(--ink-500)}
+aside a:hover,aside a.active{background:var(--paper);color:var(--ink-900)}
+main{padding:48px 56px 96px;max-width:1120px;min-width:0}
+.banner{background:var(--ink-900);color:var(--ink-200);padding:10px 16px;font-size:14px;margin:0 0 40px}
+.banner b{color:var(--ochre-500)}
+h1{font-family:var(--font-display);font-weight:800;font-size:40px;line-height:1.1;letter-spacing:-.025em;margin:0 0 8px}
+.intro0{color:var(--ink-700);max-width:44em;margin:0 0 40px}
+main > section{padding:48px 0;border-top:1px solid var(--ink-200);scroll-margin-top:16px}
+.kicker{font-family:var(--font-mono);font-size:13px;color:var(--teal-700);margin:0 0 8px}
+h2{font-family:var(--font-display);font-size:30px;line-height:1.15;letter-spacing:-.02em;margin:0 0 12px}
+h3,.comp-head h3{font-family:var(--font-display)}
+h3{font-size:18px;margin:32px 0 12px}
+.intro{color:var(--ink-700);max-width:46em;margin:0 0 24px}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px;background:var(--white);border:1px solid var(--ink-200)}
+th,td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--ink-200);vertical-align:top}
+th{font-weight:600;background:var(--ink-100);font-size:13px}
+.principles{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.principle{background:var(--white);border:1px solid var(--ink-200);padding:20px;border-radius:var(--radius-card)}
+.principle h4{margin:0 0 6px;font-size:16px}
+.principle p{margin:0;font-size:14px;color:var(--ink-700)}
+.swatches{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.sw{background:var(--white);border:1px solid var(--ink-200);border-radius:var(--radius-card);overflow:hidden;text-align:left;font:inherit;padding:0;color:var(--ink-900);transition:border-color var(--dur-fast)}
+.sw:hover{border-color:var(--ink-500)}
+.sw .chip{height:64px;border-bottom:1px solid var(--ink-200)}
+.sw .info{padding:10px 12px;font-size:13px}
+.sw .info b{display:block;font-size:14px}
+.sw .info span{font-family:var(--font-mono);color:var(--ink-500);font-size:12px}
+.toast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,20px);opacity:0;background:var(--ink-900);color:#fff;padding:10px 16px;font-size:14px;border-radius:var(--radius-card);transition:opacity var(--dur-base),transform var(--dur-base) var(--ease-out);pointer-events:none;z-index:50}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.pass{color:var(--success);font-weight:600}.fail{color:var(--danger);font-weight:600}
+.type-row{display:grid;grid-template-columns:170px 1fr;gap:16px;align-items:baseline;padding:14px 0;border-bottom:1px solid var(--ink-200)}
+.type-row .mono{color:var(--ink-500)}
+.space-row{display:grid;grid-template-columns:80px 60px minmax(0,1fr);gap:16px;align-items:center;padding:6px 0;font-size:14px}
+.space-bar{height:16px;background:var(--ochre-500)}
+.demo{background:var(--white);border:1px solid var(--ink-200);border-radius:var(--radius-card);padding:28px;display:flex;flex-wrap:wrap;gap:16px;align-items:center}
+.demo.dark{background:var(--ink-900)}
+.spec{font-size:13px;color:var(--ink-700);margin:8px 0 0}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:var(--radius-btn);font:inherit;font-weight:600;text-decoration:none;border:1.5px solid transparent;transition:background var(--dur-fast),color var(--dur-fast),border-color var(--dur-fast)}
+.btn:active{transform:translateY(1px)}
+.btn-primary{background:var(--ochre-500);color:var(--ink-900)}.btn-primary:hover{background:var(--ochre-600)}
+.btn-secondary{border-color:var(--ink-900);color:var(--ink-900);background:transparent}.btn-secondary:hover{background:var(--ink-900);color:#fff}
+.btn-light{border-color:rgba(255,255,255,.6);color:#fff;background:transparent}.btn-light:hover{background:#fff;color:var(--ink-900)}
+.btn:disabled{background:var(--ink-200);color:var(--ink-700);border-color:var(--ink-200)}
+.filter{min-height:44px;padding:0 16px;border:1px solid var(--ink-300);background:#fff;border-radius:var(--radius-btn);font:inherit;font-size:14px;transition:background var(--dur-fast),color var(--dur-fast),border-color var(--dur-fast)}
+.filter:hover{border-color:var(--ink-900)}
+.filter[aria-pressed="true"]{background:var(--ink-900);color:#fff;border-color:var(--ink-900)}
+.fld{width:300px;max-width:100%}
+.fld label{display:block;font-weight:500;font-size:14px;margin-bottom:6px}
+.fld input{width:100%;font:inherit;border:1px solid var(--ink-300);border-radius:var(--radius-card);padding:12px 14px;min-height:48px}
+.fld input:focus{outline:none;border-color:var(--ink-900);box-shadow:0 0 0 3px var(--ochre-100)}
+.fld.bad input{border-color:var(--danger)}
+.fld .msg{font-size:13px;color:var(--danger);margin-top:4px}
+.sechead p.k{font-family:var(--font-mono);font-size:14px;color:var(--ochre-700);margin:0 0 8px}
+.sechead h4{font-size:28px;margin:0 0 8px;letter-spacing:-.01em;line-height:1.2}
+.sechead p.d{margin:0;color:var(--ink-700)}
+.rules{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.rules li{padding:12px 16px;background:var(--white);border:1px solid var(--ink-200);border-radius:var(--radius-card);font-size:14px}
+.rules b{font-weight:600}
+.rules.no b{color:var(--danger)}
+.rules.yes b{color:var(--success)}
+
+/* spring component cards */
+.comp{background:var(--white);border:1px solid var(--ink-200);border-radius:var(--radius-card);margin-top:24px;overflow:hidden}
+.comp-head{display:grid;grid-template-columns:1fr auto;gap:8px 24px;padding:20px 24px;border-bottom:1px solid var(--ink-200)}
+.comp-head h3{margin:0;font-size:20px}
+.comp-head p{margin:4px 0 0;font-size:14px;color:var(--ink-700);max-width:40em}
+.use{align-self:start;font-family:var(--font-mono);font-size:12px;padding:4px 8px;border-radius:var(--radius-btn);white-space:nowrap}
+.use.site{background:var(--ochre-100);color:var(--ochre-700)}
+.use.ds{background:var(--ink-100);color:var(--ink-700)}
+.comp-meta{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--ink-700)}
+.comp-meta code{background:var(--paper);padding:1px 6px;border-radius:2px}
+.stage{position:relative;padding:40px 24px;background:var(--paper);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;min-height:220px}
+.stage .hint{margin:0;font-size:13px;color:var(--ink-700);text-align:center}
+.tools{position:relative;margin-top:56px}
+.tools-bar{position:relative;display:flex;gap:4px;padding:6px;border-radius:var(--radius-panel);background:var(--white);border:1px solid var(--ink-200)}
+.tool{position:relative;z-index:1;width:52px;height:44px;border:0;border-radius:var(--radius-card);background:none;color:var(--ink-500);display:grid;place-items:center;transition:color var(--dur-fast)}
+.tool svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;will-change:transform}
+.tool:hover{color:var(--ink-900)}
+.tool[aria-pressed="true"]{color:var(--ochre-700)}
+.tool:focus-visible{outline:2px solid var(--ochre-500);outline-offset:-2px}
+.tools-hl{position:absolute;left:0;top:6px;height:44px;border-radius:var(--radius-card);background:var(--ink-100);opacity:0;pointer-events:none;will-change:transform,width}
+.picked{font-size:14px;color:var(--ink-700);margin:0}
+.ds-form{width:min(360px,100%)}
+.ds-form label{display:block;font-weight:500;font-size:14px;margin-bottom:6px}
+.exl-wrap{width:min(420px,100%)}
+@media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
+@media (max-width:900px){
+  .layout{grid-template-columns:1fr} aside{position:static;height:auto} main{padding:32px 16px}
+  .principles{grid-template-columns:1fr} .type-row{grid-template-columns:1fr}
+  .comp-head{grid-template-columns:1fr} .stage{padding:32px 12px}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <filter id="dotgoo" x="-50%" y="-50%" width="200%" height="200%">
+    <feGaussianBlur in="SourceGraphic" stdDeviation="3.2" result="b"/>
+    <feColorMatrix in="b" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 20 -8"/>
+  </filter>
+</svg>
+<div class="layout">
+<aside>
+  <p class="name">GeoACE Design System</p>
+  <p class="ver">v1.1 concept · 2 Dec 2026</p>
+  <nav aria-label="Sections"><ol id="toc">
+    <li><a href="#principles"><span>01</span>Principles</a></li>
+    <li><a href="#color"><span>02</span>Color</a></li>
+    <li><a href="#type"><span>03</span>Typography</a></li>
+    <li><a href="#space"><span>04</span>Spacing &amp; layout</a></li>
+    <li><a href="#components"><span>05</span>Components</a></li>
+    <li><a href="#motion"><span>06</span>Motion foundations</a></li>
+    <li><a href="#springs"><span>07</span>Spring components</a></li>
+    <li><a href="#a11y"><span>08</span>Accessibility</a></li>
+    <li><a href="#content"><span>09</span>Content rules</a></li>
+  </ol></nav>
+</aside>
+<main>
+<p class="banner" role="note"><b>Concept for review.</b> Colors are starting points; match them to the official GeoACE logo before handoff. Built from the website audit of 2 December 2026.</p>
+<h1>GeoACE Design System</h1>
+<p class="intro0">Tokens, components and motion rules for the GeoACE website. Every value on this page is live: the website uses the same CSS and the same spring engine.</p>
+
+<section id="principles" aria-labelledby="p-h">
+  <p class="kicker">01 Principles</p>
+  <h2 id="p-h">Precise, calm, proven.</h2>
+  <p class="intro">An engineering consultancy is judged on rigor. The site should read like a well-kept field report: exact, uncluttered and backed by evidence.</p>
+  <div class="principles">
+    <div class="principle"><h4>Precise</h4><p>Strict grid, small radii, Plex Mono only for data: years, coordinates, item numbers.</p></div>
+    <div class="principle"><h4>Calm</h4><p>One ochre accent, plenty of white space, motion only when a visitor acts.</p></div>
+    <div class="principle"><h4>Proven</h4><p>Every claim carries a number, a name or a captioned photo, or it is not shown.</p></div>
+  </div>
+  <h3>Design read</h3>
+  <p class="spec" style="font-size:14px">Corporate site of an engineering consultancy, for project owners, EPC contractors and tender evaluators, in a field-report visual language. Dials: ENERGY 1 (calm), RHYTHM 2 (consistent with deliberate breaks), MOTION 2 (transitions and springs on interaction, no loops). Identity motif: survey contour lines.</p>
+</section>
+
+<section id="color" aria-labelledby="c-h">
+  <p class="kicker">02 Color</p>
+  <h2 id="c-h">Earth neutrals, amber and teal.</h2>
+  <p class="intro">Ink for text and structure, warm paper for backgrounds. Amber <code>#F6BB29</code> carries the primary action and highlights; teal <code>#00CAC8</code> carries labels, numbers and survey markers. Both are fills on light backgrounds; for text on light use the 700 steps. Token names <code>--ochre-*</code> are kept so older rules follow; they now hold the amber. Select a swatch to copy its token.</p>
+  <h3>Ink &amp; paper</h3><div class="swatches" data-group="neutral"></div>
+  <h3>Accent</h3><div class="swatches" data-group="accent"></div>
+  <h3>Status (forms only)</h3><div class="swatches" data-group="status"></div>
+  <h3>Contrast checks (WCAG AA)</h3>
+  <div class="tw"><table><thead><tr><th>Pair</th><th>Ratio</th><th>Body text (4.5:1)</th><th>Use</th></tr></thead><tbody id="contrast"></tbody></table></div>
+</section>
+
+<section id="type" aria-labelledby="t-h">
+  <p class="kicker">03 Typography</p>
+  <h2 id="t-h">Plus Jakarta Sans, Work Sans, IBM Plex.</h2>
+  <p class="intro">Taken from the edited home wireframe. Plus Jakarta Sans sets every heading and big number: geometric, confident, tight at large sizes. Work Sans sets the hero tagline and pull quotes in a light, open voice. IBM Plex Sans stays for body text, forms and tables, and Plex Mono marks data (years, IDs, coordinates), never headings. Body 16 to 18 px, line height 1.5 to 1.6, at most 70 characters a line.</p>
+  <div class="type-row"><span class="mono">Display · Jakarta 52 / 1.1 / 800</span><span style="font-family:var(--font-display);font-size:clamp(34px,5vw,52px);font-weight:800;line-height:1.1;letter-spacing:-.025em">We always make effort with full dedication.</span></div>
+  <div class="type-row"><span class="mono">Tagline · Work Sans 36 / 1.15 / 400</span><span style="font-family:var(--font-accent);font-size:clamp(24px,3vw,36px);line-height:1.15;color:var(--ink-700);border-left:2px solid var(--ink-900);padding-left:16px">Facing the challenge with honesty and reliability <b style="font-weight:500;color:var(--ink-900);text-decoration:underline;text-decoration-color:var(--ochre-500);text-decoration-thickness:3px;text-underline-offset:6px">since 1971</b></span></div>
+  <div class="type-row"><span class="mono">H2 · Jakarta 40 / 1.15 / 700</span><span style="font-family:var(--font-display);font-size:clamp(28px,4vw,40px);font-weight:700;line-height:1.15;letter-spacing:-.02em">Our own rigs and lab</span></div>
+  <div class="type-row"><span class="mono">H3 · Jakarta 22 / 1.25 / 700</span><span style="font-family:var(--font-display);font-size:22px;font-weight:700">Hydropower and geothermal</span></div>
+  <div class="type-row"><span class="mono">Quote · Work Sans 22 / 1.5 / 400</span><span style="font-family:var(--font-accent);font-size:22px;line-height:1.5;color:var(--ink-700)">&ldquo;Quality is keyword which always we keep in finishing every work of us.&rdquo;</span></div>
+  <div class="type-row"><span class="mono">Body · Plex 16 / 1.6 / 400</span><span>Engineering geology, core drilling, in-situ tests and soil and rock laboratory testing.</span></div>
+  <div class="type-row"><span class="mono">Small · Plex 14 / 1.5 / 400</span><span style="font-size:14px;color:var(--ink-700)">Client names and years are confirmed by GeoACE.</span></div>
+  <div class="type-row"><span class="mono">Mono · Plex Mono 14 / 500</span><span class="mono" style="font-size:14px;color:var(--teal-700)">01 Clients and experience · 1976 · 6.90°S 107.60°E</span></div>
+</section>
+
+<section id="space" aria-labelledby="s-h">
+  <p class="kicker">04 Spacing &amp; layout</p>
+  <h2 id="s-h">8 px grid, 1200 px container.</h2>
+  <p class="intro">Every margin and padding is a step on this scale. Sections sit 96 px apart on desktop and 64 px on mobile.</p>
+  <div id="spaceScale"></div>
+  <h3>Radius and elevation</h3>
+  <div class="tw"><table><thead><tr><th>Token</th><th>Value</th><th>Use</th></tr></thead><tbody>
+    <tr><td><code>--radius-btn</code></td><td>2 px</td><td>Buttons, chips, filters</td></tr>
+    <tr><td><code>--radius-card</code></td><td>4 px</td><td>Cards, inputs, rows</td></tr>
+    <tr><td><code>--radius-panel</code></td><td>6 px</td><td>Menus, panels, the dock card</td></tr>
+    <tr><td><code>--shadow-float</code></td><td>0 12 32 -12 / 28%</td><td>Only things floating above the page: menus, tooltips</td></tr>
+    <tr><td><code>--shadow-hover</code></td><td>0 8 24 / 10%</td><td>Hover lift; nothing sits shadowed at rest</td></tr>
+    <tr><td>Breakpoints</td><td>720 · 960 · 1200 px</td><td>1 column, then 2 columns, then the full grid</td></tr>
+  </tbody></table></div>
+</section>
+
+<section id="components" aria-labelledby="k-h">
+  <p class="kicker">05 Components</p>
+  <h2 id="k-h">Static building blocks.</h2>
+  <p class="intro">Pages are assembled from these and from the spring components in section 07. New patterns are added here before they appear on a page.</p>
+  <h3>Buttons</h3>
+  <div class="demo">
+    <button class="btn btn-primary" type="button" data-toast="Primary: one per section">Request a survey</button>
+    <button class="btn btn-secondary" type="button" data-toast="Secondary: supporting action">See our projects</button>
+    <button class="btn" type="button" disabled>Unavailable</button>
+  </div>
+  <div class="demo dark" style="margin-top:8px"><button class="btn btn-light" type="button" data-toast="Light outline for dark sections">On dark sections</button></div>
+  <p class="spec">48 px tall, 2 px radius, label states the action. No arrows: the label already says where it goes. Pressed state moves 1 px down.</p>
+  <h3>Section header</h3>
+  <div class="demo"><div class="sechead"><p class="k">03 Equipment &amp; lab</p><h4>Our own rigs, instruments and laboratory.</h4><p class="d">One sentence that tells the visitor why this section matters.</p></div></div>
+  <p class="spec">Numbered mono kicker (the field-log voice), a title that states a claim, one line of support.</p>
+  <h3>Form field</h3>
+  <div class="demo">
+    <div class="fld"><label for="d1">Email</label><input id="d1" placeholder="email@example.com"></div>
+    <div class="fld bad"><label for="d2">Email</label><input id="d2" value="name@" aria-invalid="true" aria-describedby="d2e"><div class="msg" id="d2e">Please enter a valid email, like name@company.com.</div></div>
+  </div>
+  <p class="spec">Label above, never placeholder only. Validate when the visitor leaves the field. The error says how to fix it.</p>
+  <h3>Filter</h3>
+  <div class="demo" role="group" aria-label="Filter demo" id="filterDemo">
+    <button class="filter" type="button" aria-pressed="true">All</button><button class="filter" type="button" aria-pressed="false">Hydropower</button><button class="filter" type="button" aria-pressed="false">Water resources</button>
+  </div>
+</section>
+
+<section id="motion" aria-labelledby="m-h">
+  <p class="kicker">06 Motion foundations</p>
+  <h2 id="m-h">Motion that answers the visitor.</h2>
+  <p class="intro">Two systems. CSS transitions for color and hover. Springs for anything that moves or changes size, so motion keeps its speed when interrupted and lands naturally. Nothing moves on its own except the one-time contour draw and number count on load.</p>
+  <h3>Spring tokens</h3>
+  <p class="spec" style="margin-bottom:12px">Values are stiffness and damping, copied unchanged from the designbookmark motion tokens. Higher stiffness is faster; lower damping overshoots more.</p>
+  <div class="tw"><table><thead><tr><th>Token</th><th>Stiffness / damping</th><th>Use</th></tr></thead><tbody id="springTable"></tbody></table></div>
+  <h3>CSS durations</h3>
+  <div class="tw"><table><thead><tr><th>Token</th><th>Value</th><th>Use</th></tr></thead><tbody>
+    <tr><td><code>--dur-fast</code></td><td>150 ms</td><td>Hover and color changes</td></tr>
+    <tr><td><code>--dur-base</code></td><td>250 ms</td><td>Header shrink, filter fades</td></tr>
+    <tr><td><code>--dur-slow</code></td><td>350 ms</td><td>Section header rise on first view</td></tr>
+  </tbody></table></div>
+  <h3>Rules</h3>
+  <ul class="rules yes">
+    <li><b>Triggered, not looping.</b> Every spring starts from a hover, focus, tap or key. The reference demos autoplay; these do not.</li>
+    <li><b>Reduced motion.</b> With "reduce motion" on, every spring jumps straight to its end state and CSS transitions are off.</li>
+    <li><b>Transform and opacity.</b> Height and width springs are limited to small panels (menus, cards) so pages never reflow.</li>
+  </ul>
+  <h3>Do not use</h3>
+  <ul class="rules no">
+    <li><b>Auto-rotating banners or carousels.</b> Visitors miss slides, they slow phones and fight keyboards. Use one hero.</li>
+    <li><b>Parallax and scroll-jacking.</b> They break normal scrolling and can cause motion sickness.</li>
+    <li><b>Endless pulses and floats.</b> They compete with content and never let the eye rest.</li>
+  </ul>
+</section>
+
+<section id="springs" aria-labelledby="sp-h">
+  <p class="kicker">07 Spring components</p>
+  <h2 id="sp-h">Fifteen components, nine on the website.</h2>
+  <p class="intro">Rebuilt in plain HTML, CSS and JavaScript from the designbookmark motion library and Kokonut UI's Stack Panel, with GeoACE colors, type, radii and copy. Labels show where each one is used. Try them with mouse, touch and keyboard.</p>
+
+  <article class="comp" aria-labelledby="c1">
+    <div class="comp-head"><div><h3 id="c1">Morph tooltip</h3><p>One tooltip serves a whole row of targets. It never hides between them: it stretches to the next one and resizes to fit the new label. On the website it names project-map markers.</p></div><span class="use site">On website: project map</span>
+      <div class="comp-meta"><span>Edges <code>--spring-lead</code> <code>--spring-trail</code></span><span>Tail, position <code>300 / 22</code></span><span>Show <code>420 / 24</code></span><span>Labels <code>--spring-fade</code></span></div></div>
+    <div class="stage">
+      <div class="tools" id="tools">
+        <i class="mt-tail" id="toolTail"></i>
+        <div class="mt-tip" id="toolTip" role="tooltip"></div>
+        <div class="tools-bar" id="toolBar" role="toolbar" aria-label="Service lines"><i class="tools-hl" id="toolHl"></i></div>
+      </div>
+      <p class="picked" id="toolPicked" aria-live="polite">Selected: none</p>
+      <p class="hint">Hover or Tab along the bar; select a service.</p>
+    </div>
+  </article>
+
+  <article class="comp" aria-labelledby="c2">
+    <div class="comp-head"><div><h3 id="c2">Spring dropdown</h3><p>A select whose menu drops on a spring, rows falling in 45 ms apart. The highlight stretches between rows, the check draws itself and the value rolls up into the field. The reference lifts the whole control to stay centred; in a form that would shift the page, so it opens downward instead.</p></div><span class="use site">On website: enquiry form</span>
+      <div class="comp-meta"><span>Menu height <code>300 / 23</code></span><span>Rows <code>300 / 24</code></span><span>Highlight lead / trail <code>620 / 36</code> <code>200 / 20</code></span><span>Value roll <code>340 / 26</code></span></div></div>
+    <div class="stage" style="min-height:440px;justify-content:flex-start">
+      <div class="ds-form"><label for="ds-svc">Service needed</label>
+        <div class="ss" id="dsSelect"><input type="hidden" value="">
+          <button class="ss-trig" id="ds-svc" type="button" aria-haspopup="listbox" aria-expanded="false" aria-controls="dsMenu">
+            <span class="ss-val"><span class="ss-slot ph"><span class="ss-num"></span><b>Choose a service</b></span><span class="ss-slot"><span class="ss-num"></span><b></b></span></span>
+            <svg class="ss-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="ss-menu" id="dsMenu" role="listbox" aria-label="Service needed"><i class="ss-hl"></i></div>
+        </div>
+      </div>
+      <p class="hint">Click, or focus and use the arrow keys, Enter and Esc.</p>
+    </div>
+  </article>
+
+  <article class="comp" aria-labelledby="c3">
+    <div class="comp-head"><div><h3 id="c3">Expand card</h3><p>Project rows that open into a detail card. One progress spring drives height, art size, title and tag position; the chosen row rides to the top while the others sink and fade.</p></div><span class="use site">On website: selected projects</span>
+      <div class="comp-meta"><span>Open <code>240 / 21</code></span><span>Details fade <code>260 / 28</code></span><span>Row travel, scale <code>300 / 26</code></span><span>Fade out <code>300 / 30</code></span></div></div>
+    <div class="stage"><div class="exl-wrap"><div class="exl" id="dsList"></div></div><p class="hint">Select a project; select it again or press Esc to close.</p></div>
+  </article>
+
+  <article class="comp" aria-labelledby="c4">
+    <div class="comp-head"><div><h3 id="c4">Rubber dock</h3><p>A tab bar whose pill stretches like rubber between tabs, then morphs into a card when the active tab is pressed again. A candidate for a future mobile app or field-team portal, not the website.</p></div><span class="use ds">Design system only</span>
+      <div class="comp-meta"><span>Lead / trail <code>--dock-lead</code> <code>--dock-trail</code></span><span>Drag <code>--dock-drag-lead</code> <code>--dock-drag-trail</code></span><span>Open <code>--dock-open-w</code> <code>--dock-open-h</code></span><span>Close <code>--dock-close</code></span></div></div>
+    <div class="stage" style="padding:0"><div class="rd-stage" id="dock" style="width:100%">
+      <div class="rd">
+        <div class="rd-panels">
+          <div class="rd-panel" aria-label="Overview">
+            <div class="rd-head rd-it" style="--i:0"><h4>PT Geo ACE</h4><small>Bandung</small></div>
+            <div class="rd-tiles"><div class="rd-tile rd-it" style="--i:1"><small>Founded</small><b>1971</b></div><div class="rd-tile rd-it" style="--i:2"><small>Offices</small><b>4</b></div><div class="rd-tile rd-it" style="--i:3"><small>Services</small><b>6</b></div></div>
+            <p class="rd-p rd-it" style="--i:4">Geotechnical and engineering consultants for energy and water infrastructure.</p>
+          </div>
+          <div class="rd-panel" aria-label="Services">
+            <div class="rd-head rd-it" style="--i:0"><h4>Services</h4><small>6 lines</small></div>
+            <div class="rd-row rd-it" style="--i:1"><span class="n">01</span><div><b>Geological &amp; geotechnical</b><span>Drilling, CPT, lab tests</span></div></div>
+            <div class="rd-row rd-it" style="--i:2"><span class="n">02</span><div><b>Survey &amp; mapping</b><span>Topographic, photogrammetric</span></div></div>
+            <div class="rd-row rd-it" style="--i:3"><span class="n">03</span><div><b>Geophysical survey</b><span>Subsurface, reserves</span></div></div>
+            <div class="rd-row rd-it" style="--i:4"><span class="n">04</span><div><b>Engineering design</b><span>Hydropower, transmission</span></div></div>
+          </div>
+          <div class="rd-panel" aria-label="Projects">
+            <div class="rd-head rd-it" style="--i:0"><h4>Projects</h4><small>4 selected</small></div>
+            <div class="rd-row rd-it" style="--i:1"><span class="n">H</span><div><b>PLTA Poigar 2 &amp; 3</b><span>North Sulawesi</span></div></div>
+            <div class="rd-row rd-it" style="--i:2"><span class="n">H</span><div><b>PLTA Kuantan</b><span>Riau, Sumatera</span></div></div>
+            <div class="rd-row rd-it" style="--i:3"><span class="n">H</span><div><b>PLTA Ira Lalaro</b><span>Timor-Leste</span></div></div>
+            <div class="rd-row rd-it" style="--i:4"><span class="n">W</span><div><b>Jatigede Irrigation</b><span>West Java</span></div></div>
+          </div>
+          <div class="rd-panel" aria-label="Contact">
+            <div class="rd-head rd-it" style="--i:0"><h4>Contact</h4><small>Head office</small></div>
+            <div class="rd-row rd-it" style="--i:1"><span class="n">T</span><div><b><a href="tel:+6281394202018">+62 813-9420-2018</a></b><span>Phone and WhatsApp</span></div></div>
+            <div class="rd-row rd-it" style="--i:2"><span class="n">@</span><div><b><a href="mailto:info@geoace.co.id">info@geoace.co.id</a></b><span>Email</span></div></div>
+            <div class="rd-row rd-it" style="--i:3"><span class="n">A</span><div><b>Jl. Soekarno Hatta No. 544</b><span>Bandung 40286</span></div></div>
+          </div>
+        </div>
+        <div class="rd-tabs">
+          <div class="rd-icons rd-base" role="tablist" aria-label="Sections">
+            <button role="tab" type="button" aria-label="Overview"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10.5 12 4l8 6.5V19a1 1 0 0 1-1 1h-4.5v-5.5h-5V20H5a1 1 0 0 1-1-1z"/></svg></button>
+            <button role="tab" type="button" aria-label="Services"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v14M8 6h8M9 22l3-6 3 6M6 22h12"/></svg></button>
+            <button role="tab" type="button" aria-label="Projects"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></button>
+            <button role="tab" type="button" aria-label="Contact"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="1"/><path d="m3 7 9 6 9-6"/></svg></button>
+          </div>
+          <div class="rd-ind"></div>
+          <div class="rd-icons rd-top" aria-hidden="true">
+            <div><svg viewBox="0 0 24 24"><path d="M4 10.5 12 4l8 6.5V19a1 1 0 0 1-1 1h-4.5v-5.5h-5V20H5a1 1 0 0 1-1-1z"/></svg></div>
+            <div><svg viewBox="0 0 24 24"><path d="M12 2v14M8 6h8M9 22l3-6 3 6M6 22h12"/></svg></div>
+            <div><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></div>
+            <div><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="1"/><path d="m3 7 9 6 9-6"/></svg></div>
+          </div>
+        </div>
+      </div>
+    </div></div>
+    <p class="hint" style="margin:0;padding:0 24px 20px;background:var(--paper);font-size:13px;color:var(--ink-700);text-align:center">Select a tab, or drag the pill. Select the active tab again to open its card; Esc or a click outside closes it.</p>
+  </article>
+
+  <article class="comp" aria-labelledby="c5">
+    <div class="comp-head"><div><h3 id="c5">Fan cards</h3><p>A stack that fans out like a hand of cards; the card under the pointer lifts to the front. Fits a "how we work" page showing project stages.</p></div><span class="use ds">Design system only</span>
+      <div class="comp-meta"><span>Fan <code>220 / 18</code></span><span>Lift <code>420 / 20</code></span><span>Scale <code>420 / 22</code></span></div></div>
+    <div class="stage"><div class="fc-stage" style="width:100%">
+      <div class="fc-fan" id="fan" tabindex="0" role="group" aria-label="Project stages: study, design, supervision. Use arrow keys to browse." aria-expanded="false">
+        <div class="fc"><div class="art"><svg viewBox="0 0 140 96" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg></div><p class="n">01</p><p class="t">Study &amp; planning</p><p class="d">Site potential and economics.</p></div>
+        <div class="fc"><div class="art"><svg viewBox="0 0 140 96" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg></div><p class="n">02</p><p class="t">Engineering design</p><p class="d">Feasibility to detailed design.</p></div>
+        <div class="fc"><div class="art"><svg viewBox="0 0 140 96" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg></div><p class="n">03</p><p class="t">Supervision</p><p class="d">On site through to completion.</p></div>
+      </div></div><p class="hint">Hover the stack, or Tab to it and use the arrow keys.</p></div>
+  </article>
+
+  <article class="comp" aria-labelledby="c6">
+    <div class="comp-head"><div><h3 id="c6">Goo thinking</h3><p>A loading state: three dots hop and stretch toward each other, merge into one drop, and the pill opens into the result. Use it for waits over half a second, such as sending the enquiry once the form posts to a server.</p></div><span class="use ds">Design system only</span>
+      <div class="comp-meta"><span>Pill <code>240 / 24</code></span><span>Dots <code>300 / 22</code> hop <code>420 / 14</code></span><span>Drop <code>300 / 26</code></span><span>Message <code>260 / 28</code></span></div></div>
+    <div class="stage"><div class="gt-wrap" id="goo"><div class="gt" role="status" aria-live="polite" aria-label="Idle"><div class="gt-goo"><i></i><i></i><i></i></div><p class="gt-answer"></p></div></div>
+      <button class="btn btn-secondary" type="button" id="gooBtn">Run the sending state</button></div>
+  </article>
+
+  <article class="comp" aria-labelledby="c7">
+    <div class="comp-head"><div><h3 id="c7">Stat card</h3><p>A number, a change chip and an area chart whose 12 points spring to new heights one after another when the range changes. For an internal dashboard once real data exists.</p></div><span class="use ds">Design system only</span>
+      <div class="comp-meta"><span>Points <code>200 / 17</code>, 30 ms apart</span><span>Number roll <code>160 / 22</code></span><span>Pill <code>380 / 30</code></span></div></div>
+    <div class="stage"><div class="sc" id="stat">
+      <div class="sc-top"><div><p class="sc-lab">Survey enquiries</p><p class="sc-big">0</p></div><span class="sc-delta">+0%</span></div>
+      <div class="sc-cw"><svg class="sc-chart" aria-hidden="true"><defs><linearGradient id="scArea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C8872E" stop-opacity=".28"/><stop offset="1" stop-color="#C8872E" stop-opacity="0"/></linearGradient></defs><path class="sc-fill" fill="url(#scArea)"/><path class="sc-line" fill="none" stroke="#8F5A14" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sc-dot"></span></div>
+      <div class="sc-seg" role="group" aria-label="Range"><span class="sc-pill"></span><button type="button">Week</button><button type="button">Month</button><button type="button">Year</button></div>
+      <p class="sc-note">[REAL DATA] Placeholder values for layout only, not GeoACE figures.</p>
+    </div></div>
+  </article>
+
+  <article class="comp" aria-labelledby="c8">
+    <div class="comp-head"><div><h3 id="c8">Pagination dots</h3><p>Slides glide sideways; the active dot is a pill whose front edge runs ahead and back edge follows, so it stretches between dots. For a field-photo gallery once real, captioned photos exist. No autoplay.</p></div><span class="use ds">Design system only</span>
+      <div class="comp-meta"><span>Strip <code>170 / 22</code></span><span>Pill lead / trail <code>520 / 34</code> <code>140 / 18</code></span></div></div>
+    <div class="stage"><div class="pd" id="pager">
+      <div class="pd-view"><div class="pd-strip">
+        <div class="pd-sl"><svg viewBox="0 0 340 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg><b>Core drilling</b><small>[PHOTO] Field photo placeholder</small></div>
+        <div class="pd-sl"><svg viewBox="0 0 340 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg><b>Sondir (CPT)</b><small>[PHOTO] Field photo placeholder</small></div>
+        <div class="pd-sl"><svg viewBox="0 0 340 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg><b>Plate bearing test</b><small>[PHOTO] Field photo placeholder</small></div>
+        <div class="pd-sl"><svg viewBox="0 0 340 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg><b>Topographic survey</b><small>[PHOTO] Field photo placeholder</small></div>
+        <div class="pd-sl"><svg viewBox="0 0 340 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg><b>Soil mechanics lab</b><small>[PHOTO] Field photo placeholder</small></div>
+      </div></div>
+      <div class="pd-dots" role="tablist" aria-label="Field activities"><span class="pd-act"></span></div>
+    </div></div>
+  </article>
+
+  <article class="comp" aria-labelledby="c9">
+    <div class="comp-head"><div><h3 id="c9">Stack panel</h3><p>Drills into pages like settings on a phone: the selected row's label flies up into the title, the page beneath slides a third as far under a light shade. Back, Esc or a swipe right returns. By Kokonut UI (MIT), rebuilt without React; same timing. Fits a services explorer or a client portal.</p></div><span class="use ds">Design system only</span>
+      <div class="comp-meta"><span>Push 0.42 s, no bounce = <code>247 / 31.4</code></span><span>Pop 0.34 s = <code>377 / 38.8</code></span><span>Height 0.38 s = <code>302 / 34.7</code></span><span>Pop past 35% width or 500 px/s</span></div></div>
+    <div class="stage">
+      <div class="sp" id="stack">
+        <div class="sp-head"><button class="sp-back" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg><span></span></button></div>
+        <div class="sp-body"></div>
+      </div>
+      <p class="hint">Select a row with a chevron. Go back with the button, Esc, or a swipe right.</p>
+    </div>
+  </article>
+
+  <h3 style="margin-top:56px;font-size:22px">Added December 2026</h3>
+  <p class="intro">Six more, from the edited wireframes. Word Roll and Magnetic Button keep the designbookmark springs exactly; Marker Text, Notification Stack and Page Flip keep Kokonut UI's timing curves and gesture thresholds (MIT licence). All respect reduced motion.</p>
+
+  <article class="comp" aria-labelledby="n1">
+    <div class="comp-head"><div><h3 id="n1">Logo marquee</h3><p>Client and partner logos drift in two rows, opposite ways. Scrolling the page pushes them along (the parallax asked for on the home wireframe); hovering or focusing slows them to a stop. With reduced motion the rows sit still and wrap.</p></div><span class="use site">On website: home, clients and experience</span>
+      <div class="comp-meta"><span>Cruise <code>32 px/s</code></span><span>Hover stop <code>120 / 22</code></span><span>Scroll push <code>60 / 14</code></span></div></div>
+    <div class="stage" style="padding:32px 0"><div class="logo-marquee" id="homeLogos" role="region" aria-label="Clients and partners logos" style="width:100%"><ul class="lm-row" data-dir="1"></ul><ul class="lm-row" data-dir="-1"></ul></div><p class="hint">Scroll the page or hover a row.</p></div>
+  </article>
+
+  <article class="comp" aria-labelledby="n2">
+    <div class="comp-head"><div><h3 id="n2">Word roll</h3><p>The last word of a line rolls up and out letter by letter while the next rolls in from below; the slot stretches to the new width. Turns every 2.4 s; click or press Enter to turn now.</p></div><span class="use site">On website: home closing band</span>
+      <div class="comp-meta"><span>Letters <code>--roll-letter 420 / 26</code></span><span>Width <code>--roll-width 320 / 30</code></span><span>Stagger <code>22 ms out, 28 ms in</code></span></div></div>
+    <div class="stage"><h2 class="roll" data-roll="dam site|geothermal field|irrigation scheme|transmission route|site" style="font-size:clamp(24px,3.4vw,36px);margin:0"><span class="roll-lead">Tell us about your</span> <span class="roll-slot" aria-hidden="true"></span></h2></div>
+  </article>
+
+  <article class="comp" aria-labelledby="n3">
+    <div class="comp-head"><div><h3 id="n3">Magnetic button</h3><p>Inside a 130 px radius the button leans toward the cursor and its label leans a little further, then both spring home. Mouse only; touch and keyboard get the plain button.</p></div><span class="use site">On website: hero and closing band CTAs</span>
+      <div class="comp-meta"><span>Button <code>--mag-btn 170 / 13</code></span><span>Label <code>--mag-lbl 220 / 15</code></span><span>Press <code>--mag-press 400 / 18</code></span></div></div>
+    <div class="stage"><a class="btn btn-primary mag-btn" href="#motion"><span class="mag-lbl">Request a survey<i class="arr" aria-hidden="true"></i></span></a></div>
+  </article>
+
+  <article class="comp" aria-labelledby="n4">
+    <div class="comp-head"><div><h3 id="n4">Marker text</h3><p>Phrases get a hand-drawn highlight, underline, circle, box or strike, drawn in reading order once the text is 60% on screen. The meaning stays in the HTML, so screen readers lose nothing. Amber highlighter, teal pen.</p></div><span class="use site">On website: home quote, About story</span>
+      <div class="comp-meta"><span>Pen <code>0.9 px/ms</code></span><span>Highlighter <code>1.15 px/ms</code></span><span>Stroke <code>260–820 ms</code></span><span>Ease <code>cubic-bezier(.45,.05,.25,1)</code></span></div></div>
+    <div class="stage"><div data-marker style="max-width:36rem"><p style="font-family:var(--font-accent);font-size:22px;line-height:1.5;margin:0">We own our <span data-mark="highlight">drilling rigs and laboratory</span>, so data is <span data-mark="underline">collected and tested in-house</span>, in <span data-mark="circle">one</span> chain of <span data-mark="box">quality control</span>.</p></div></div>
+  </article>
+
+  <article class="comp" aria-labelledby="n5">
+    <div class="comp-head"><div><h3 id="n5">Notification stack</h3><p>Cards stacked like notifications. Hover, focus or "Show all" fans them out; swipe one sideways, flick it, or press Delete to put it away. On the website it holds six survey highlights from the company profile.</p></div><span class="use site">On website: projects, geophysical surveys</span>
+      <div class="comp-meta"><span>Snap back <code>520, critical</code></span><span>Dismiss <code>100 px or 0.11 px/ms</code></span><span>Flight <code>≥ 1400 px/s</code></span><span>Layout <code>300 ms cubic-bezier(.23,1,.32,1)</code></span></div></div>
+    <div class="stage" style="min-height:420px;justify-content:flex-start"><div class="ns" id="survStack"></div></div>
+  </article>
+
+  <article class="comp" aria-labelledby="n6">
+    <div class="comp-head"><div><h3 id="n6">Page flip</h3><p>The 2021 company profile as a book. Drag a corner, tap a page or use the arrows; on a mouse, a corner lifts as you near it. Below 520 px wide it shows one page at a time.</p></div><span class="use site">On website: About, company profile</span>
+      <div class="comp-meta"><span>Turn <code>0.6 s cubic-bezier(.32,.72,0,1)</code></span><span>Settle <code>0.32 s cubic-bezier(.23,1,.32,1)</code></span><span>Corner peek <code>64 px zone, 34 px lift</code></span></div></div>
+    <div class="stage"><div class="pf-frame" id="pflip" role="group" aria-roledescription="book" aria-label="Company profile 2021, first pages"><div class="pf-book"><div class="pf-stage"></div></div><div class="pf-nav"><button type="button" class="pf-prev" aria-label="Previous page"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 4 6 8l4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><span class="pf-count" aria-live="polite"></span><button type="button" class="pf-next" aria-label="Next page"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 4 4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></div></div>
+  </article>
+</section>
+
+<section id="a11y" aria-labelledby="a-h">
+  <p class="kicker">08 Accessibility</p>
+  <h2 id="a-h">A floor every page meets.</h2>
+  <ul class="rules yes">
+    <li><b>Contrast:</b> body text at least 4.5:1; links use ochre-700, never ochre-500, on light backgrounds.</li>
+    <li><b>Keyboard:</b> every control, map marker and spring component works with Tab, Enter, Space, arrows and Esc, with a 2 px ochre focus ring.</li>
+    <li><b>Names:</b> icon-only buttons carry a label; photos describe what and where; decorative art is hidden from screen readers.</li>
+    <li><b>Touch:</b> targets at least 44 by 44 px; inputs 48 px tall.</li>
+    <li><b>Motion:</b> reduced motion turns springs into instant changes; nothing animates for more than a few seconds on its own.</li>
+  </ul>
+</section>
+
+<section id="content" aria-labelledby="w-h">
+  <p class="kicker">09 Content rules</p>
+  <h2 id="w-h">Every claim carries a number or a name.</h2>
+  <div class="tw"><table><thead><tr><th>Instead of</th><th>Write</th></tr></thead><tbody>
+    <tr><td>"Quality is keyword which always we keep..."</td><td>"Reliable ground data for Indonesia's toughest sites, since 1971."</td></tr>
+    <tr><td>"Decades of assignments"</td><td>Named projects with location, scope, client and year</td></tr>
+    <tr><td>Partner logos without permission</td><td>Partner names as text until written permission arrives</td></tr>
+    <tr><td>"Read more.."</td><td>"Ask about similar work" (says what happens next)</td></tr>
+    <tr><td>Numbers nobody can check</td><td>No number, or a labelled [REAL DATA] placeholder</td></tr>
+  </tbody></table></div>
+  <p class="spec">Brand name: "PT Geo ACE" in full on first mention, "GeoACE" after. Never "PT.GEOACE" or "GAGEO ACE". Publish Bahasa Indonesia and English versions.</p>
+</section>
+</main>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/*@include core.js*/
+</script>
+<script>
+/*@include extra.js*/
+</script>
+<script>
+(() => {
+  const LOGOS = /*@include logos.json*/;
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const mname = { mt: 'MT', seis: 'Seismic', oth: 'Other' };
+  const geo = [['Magnetotelluric survey', 'PLN Geothermal', 'Ambon', 'mt'], , , , ['Micro-earthquake observation', 'PT North Sumatera Hydro Energi', 'Batang Toru', 'seis'], , , , ['Gravity survey', 'Lemigas', 'Palembang', 'oth'], ['Magnetotelluric survey', 'PT TBU', 'Southeast Aceh', 'mt'], ['Resistivity geoelectric survey for access road', 'Sinotech', 'Upper Cisokan', 'oth'], , , ['Seismograph survey', 'Hyundai', 'Nokan, Bengkulu', 'seis']];
+/*@include motion2.js*/
+})();
+</script>
+<script>
+(function () {
+  const toastEl = document.getElementById('toast');
+  const toast = m => { toastEl.textContent = m; toastEl.classList.add('show'); clearTimeout(toast.t); toast.t = setTimeout(() => toastEl.classList.remove('show'), 1600); };
+  document.querySelectorAll('[data-toast]').forEach(b => b.addEventListener('click', () => toast(b.dataset.toast)));
+  document.querySelectorAll('#filterDemo .filter').forEach((b, _, all) => b.addEventListener('click', () => all.forEach(x => x.setAttribute('aria-pressed', x === b))));
+
+  /* color */
+  const colors = {
+    neutral: [['Ink 900', '--ink-900', '#1F2A33', 'Text, header, footer'], ['Ink 700', '--ink-700', '#3A4752', 'Secondary text'], ['Ink 500', '--ink-500', '#66727C', 'Captions'], ['Ink 300', '--ink-300', '#B9C0C5', 'Borders, text on dark'], ['Ink 200', '--ink-200', '#DCE0E2', 'Dividers'], ['Ink 100', '--ink-100', '#ECEEEF', 'Highlights, table heads'], ['Paper', '--paper', '#F7F6F3', 'Page background'], ['White', '--white', '#FFFFFF', 'Cards, forms']],
+    accent: [['Amber 500', '--ochre-500', '#F6BB29', 'Primary button, highlights, dark-mode focus'], ['Amber 600', '--ochre-600', '#E5A814', 'Button hover'], ['Amber 700', '--ochre-700', '#875D00', 'Amber text on light'], ['Amber 100', '--ochre-100', '#FDF1D2', 'Tints'], ['Teal 500', '--teal-500', '#00CAC8', 'Markers, icons, timeline'], ['Teal 600', '--teal-600', '#00ADAB', 'Pen ink (Marker text)'], ['Teal 700', '--teal-700', '#00706E', 'Kickers, numbers, light-mode focus'], ['Teal 100', '--teal-100', '#D5F5F4', 'Tints']],
+    status: [['Success', '--success', '#2E7D4F', 'Form sent'], ['Danger', '--danger', '#B3261E', 'Field errors']],
+  };
+  document.querySelectorAll('.swatches').forEach(box => colors[box.dataset.group].forEach(([n, t, h, u]) => {
+    const b = document.createElement('button'); b.className = 'sw'; b.type = 'button'; b.setAttribute('aria-label', `${n}, ${h}. Copy token ${t}`);
+    b.innerHTML = `<div class="chip" style="background:${h}"></div><div class="info"><b>${n}</b><span>${t}<br>${h}</span><br>${u}</div>`;
+    b.addEventListener('click', () => { if (navigator.clipboard) navigator.clipboard.writeText(`var(${t})`).catch(() => {}); toast(`Copied var(${t})`); });
+    box.append(b);
+  }));
+  const lum = h => { const c = [1, 3, 5].map(i => parseInt(h.substr(i, 2), 16) / 255).map(v => v <= .03928 ? v / 12.92 : Math.pow((v + .055) / 1.055, 2.4)); return .2126 * c[0] + .7152 * c[1] + .0722 * c[2]; };
+  const ratio = (a, b) => { const x = lum(a), y = lum(b); return (Math.max(x, y) + .05) / (Math.min(x, y) + .05); };
+  [['Ink 900 on Paper', '#1F2A33', '#F7F6F3', 'Body text'], ['Ink 700 on White', '#3A4752', '#FFFFFF', 'Secondary text'], ['Ink 500 on Paper', '#66727C', '#F7F6F3', 'Captions'], ['Ink 900 on Amber 500', '#1F2A33', '#F6BB29', 'Primary button label'], ['Amber 700 on Paper', '#875D00', '#F7F6F3', 'Amber text on light'], ['Teal 700 on Paper', '#00706E', '#F7F6F3', 'Kickers, numbers'], ['Amber 500 on Paper', '#F6BB29', '#F7F6F3', 'Never for text'], ['Teal 500 on Paper', '#00CAC8', '#F7F6F3', 'Never for text'], ['Amber 500 on dark', '#F6BB29', '#11171C', 'Dark-mode accent text'], ['Teal 500 on dark', '#00CAC8', '#11171C', 'Dark-mode labels'], ['White on Ink 900', '#FFFFFF', '#1F2A33', 'Footer, proof bar, tooltip'], ['Ink 300 on Ink 900', '#B9C0C5', '#1F2A33', 'Labels on dark']]
+    .forEach(([n, f, b, u]) => { const r = ratio(f, b), tr = document.createElement('tr'); tr.innerHTML = `<td><span style="display:inline-block;padding:2px 8px;background:${b};color:${f};border:1px solid #DCE0E2;margin-right:8px">Aa</span>${n}</td><td class="mono">${r.toFixed(2)}:1</td><td class="${r >= 4.5 ? 'pass' : 'fail'}">${r >= 4.5 ? 'Pass' : 'Fail, not for text'}</td><td>${u}</td>`; document.getElementById('contrast').append(tr); });
+  [['--s-1', 8], ['--s-2', 16], ['--s-3', 24], ['--s-4', 32], ['--s-6', 48], ['--s-8', 64], ['--s-12', 96]].forEach(([t, v]) => { const d = document.createElement('div'); d.className = 'space-row'; d.innerHTML = `<code>${t}</code><span class="mono">${v} px</span><div class="space-bar" style="width:${v * 3}px;max-width:100%"></div>`; document.getElementById('spaceScale').append(d); });
+  [['--spring-follow', 'Held by the pointer: no overshoot, no lag'], ['--spring-settle', 'Landing on a value: one small overshoot'], ['--spring-soft', 'Large moves: panels, the whole component'], ['--spring-lead', 'Stretchy highlight: the edge facing the move'], ['--spring-trail', 'Stretchy highlight: the edge that lags'], ['--spring-pop', 'Icon pop on select'], ['--spring-fade', 'Opacity and small slides'], ['--dock-lead', 'Rubber dock: leading edge'], ['--dock-trail', 'Rubber dock: lagging edge (lower = more stretch)'], ['--dock-open-w', 'Dock to card, width'], ['--dock-open-h', 'Dock to card, height'], ['--dock-close', 'Card back to dock'], ['--roll-letter', 'Word roll: each letter rolling in or out'], ['--roll-width', 'Word roll: the slot stretching to the new word'], ['--mag-btn', 'Magnetic button following the cursor'], ['--mag-lbl', 'Magnetic button label, leaning further'], ['--mag-press', 'Magnetic button press squash']]
+    .forEach(([t, u]) => { const tr = document.createElement('tr'); tr.innerHTML = `<td><code>${t}</code></td><td class="mono">${Motion.token(t).replace(' ', ' / ')}</td><td>${u}</td>`; document.getElementById('springTable').append(tr); });
+
+  /* 1 morph tooltip toolbar */
+  const svcs = ['Geological & geotechnical', 'Survey & mapping', 'Geophysical survey', 'Engineering design', 'Environmental services', 'Supervision & management'];
+  const icons = ['<path d="M12 2v14M8 6h8M9 22l3-6 3 6M6 22h12"/>', '<path d="M12 3l9 16H3z"/><path d="M12 9v4"/>', '<path d="M2 12h3l2-6 3 12 3-9 2 5 2-2h5"/>', '<path d="M3 21h18M5 21V10l7-6 7 6v11M9 21v-6h6v6"/>', '<path d="M12 21c-4.5-2.5-7-6-7-10a7 7 0 0 1 14 0c0 4-2.5 7.5-7 10z"/><path d="M12 8v6M9 11h6"/>', '<path d="M4 20V9l8-5 8 5v11M4 20h16M9 20v-5h6v5"/><path d="M9 11h6"/>'];
+  const bar = document.getElementById('toolBar'), tipBox = document.getElementById('toolTip'), picked = document.getElementById('toolPicked');
+  const tools = svcs.map((s, i) => {
+    const b = document.createElement('button'); b.className = 'tool'; b.type = 'button'; b.setAttribute('aria-label', s); b.setAttribute('aria-pressed', 'false');
+    b.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true">${icons[i]}</svg>`; bar.append(b);
+    const l = document.createElement('span'); l.className = 'mt-lab'; l.innerHTML = `<span></span><kbd>0${i + 1}</kbd>`; l.firstChild.textContent = s; tipBox.append(l);
+    return { b, l, pop: Motion.S(1, ...Motion.spring('--spring-pop', '520 16')) };
+  });
+  const BW = 52, GAP = 4, PAD = 6, cxT = i => PAD + 1 + i * (BW + GAP) + BW / 2;
+  const mt = morphTooltip({ box: document.getElementById('tools'), tip: tipBox, tail: document.getElementById('toolTail'), labels: tools.map(t => t.l), gap: 12,
+    anchors: tools.map((_, i) => () => ({ x: cxT(i), y: 0 })), hl: document.getElementById('toolHl'), hlRect: i => ({ l: cxT(i) - BW / 2, r: cxT(i) + BW / 2 }) });
+  tools.forEach((t, i) => {
+    t.b.addEventListener('pointerenter', () => mt.point(i)); t.b.addEventListener('focus', () => mt.point(i)); t.b.addEventListener('blur', () => mt.leave());
+    t.b.addEventListener('click', () => { mt.point(i); tools.forEach((x, k) => x.b.setAttribute('aria-pressed', k === i)); t.pop.x = .78; picked.textContent = 'Selected: ' + svcs[i]; });
+  });
+  bar.addEventListener('pointerleave', () => mt.leave());
+  bar.addEventListener('keydown', e => { if (e.key === 'Escape') mt.leave(true); });
+  Motion.register({ frame: dt => tools.forEach(t => Motion.step(t.pop, dt)), render: () => tools.forEach(t => { t.b.firstChild.style.transform = `scale(${t.pop.x.toFixed(4)})`; }) });
+
+  /* 2 dropdown */
+  const dsMenu = document.getElementById('dsMenu');
+  svcs.concat('Other or not sure').forEach((s, i) => {
+    const o = document.createElement('div'); o.className = 'ss-opt'; o.id = 'ds-o' + i; o.setAttribute('role', 'option'); o.setAttribute('aria-selected', 'false');
+    o.innerHTML = `<span class="ss-num">${i < 6 ? '0' + (i + 1) : '..'}</span><b></b><svg class="ss-tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>`;
+    o.querySelector('b').textContent = s; dsMenu.append(o);
+  });
+  springSelect(document.getElementById('dsSelect'), { onChange: v => toast('Selected: ' + v) });
+
+  /* 3 expand */
+  const dsList = document.getElementById('dsList');
+  [['PLTA Poigar 2 & 3', 'North Sulawesi', 'Hydro', 11, 'Study and planning for hydropower units 2 and 3.'], ['PLTA Kuantan', 'Riau, Sumatera', 'Hydro', 23, 'Study and planning for a hydropower scheme on the Kuantan.'], ['PLTA Ira Lalaro', 'Timor-Leste', 'Hydro', 37, 'Study and planning for a hydropower project at Lake Ira Lalaro.']].forEach(([n, l, t, seed, d], i) => {
+    const row = document.createElement('div'); row.className = 'ex';
+    row.innerHTML = `<button class="ex-hit" type="button" aria-expanded="false" aria-controls="dsm${i}"><span class="sr-only">${n}, ${l}</span></button><div class="ex-art"><svg viewBox="0 0 400 104" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg></div><div class="ex-head" aria-hidden="true"><p class="ex-t">${n}</p><p class="ex-s">${l}</p></div><span class="ex-tag" aria-hidden="true">${t}</span><div class="ex-more" id="dsm${i}"><p>${d}</p><div class="ex-row"><button class="ex-go" type="button" data-toast="On the website this goes to the enquiry form">Ask about similar work</button></div></div>`;
+    dsList.append(row); contourArt(row.querySelector('svg'), 400, 104, seed, 10, 3);
+    row.querySelector('[data-toast]').addEventListener('click', e => toast(e.currentTarget.dataset.toast));
+  });
+  expandList(dsList);
+
+  /* 4-9 */
+  rubberDock(document.getElementById('dock'));
+  document.querySelectorAll('#fan svg').forEach((s, i) => contourArt(s, 140, 96, 50 + i * 7, 7, 3));
+  fanCards(document.getElementById('fan'));
+  gooThinking(document.getElementById('goo'), { trigger: document.getElementById('gooBtn'), message: () => 'Enquiry ready. Your email app will open with it addressed to info@geoace.co.id.' });
+  statCard(document.getElementById('stat'), [
+    { v: 6, d: 4.0, pts: [.30, .42, .36, .50, .46, .58, .52, .64, .60, .70, .66, .78] },
+    { v: 24, d: 9.5, pts: [.22, .28, .40, .34, .48, .44, .60, .56, .66, .74, .70, .86] },
+    { v: 260, d: 18.2, pts: [.10, .16, .14, .26, .34, .30, .46, .52, .58, .70, .80, .94] },
+  ], v => String(Math.round(v)));
+  document.querySelectorAll('#pager svg').forEach((s, i) => contourArt(s, 340, 200, 70 + i * 13, 11, 4));
+  pagerDots(document.getElementById('pager'));
+
+  let lang = 'English';
+  const pages = {
+    services: { title: 'Services', sections: [
+      { rows: [
+        { id: 'geo', label: 'Geological & geotechnical', to: 'geo' },
+        { id: 'survey', label: 'Survey & mapping', to: 'survey' },
+        { id: 'geophys', label: 'Geophysical survey', to: 'geophys' },
+        { id: 'design', label: 'Engineering design', to: 'design' },
+      ] },
+      { title: 'Reports', rows: [{ id: 'lang', label: 'Report language', detail: () => lang, to: 'lang' }],
+        footer: 'Placeholder setting to show a selection page.' },
+    ] },
+    geo: { title: 'Geological & geotechnical', sections: [
+      { title: 'Methods', rows: [
+        { id: 'drill', label: 'Core drilling', detail: 'Drill logs', to: 'drill' },
+        { id: 'cpt', label: 'Sondir / CPT', detail: 'Soil profiles' },
+        { id: 'plate', label: 'Plate bearing test', detail: 'In situ' },
+        { id: 'lab', label: 'Laboratory tests', to: 'lab' },
+      ], footer: 'Field teams mobilize from Bandung, Jakarta, Pekanbaru and Makassar.' },
+    ] },
+    drill: { title: 'Core drilling', sections: [{ rows: [
+      { id: 'set', label: 'Settings', detail: 'Forest, slope, river' },
+      { id: 'out', label: 'Output', detail: 'Logs and core samples' },
+      { id: 'units', label: 'Rigs available', detail: '[REAL DATA]' },
+    ] }] },
+    lab: { title: 'Laboratory tests', sections: [{ rows: [
+      { id: 'soil', label: 'Soil mechanics', detail: 'In-house lab' },
+      { id: 'rock', label: 'Rock mechanics', detail: 'Adit and in situ' },
+    ] }] },
+    survey: { title: 'Survey & mapping', sections: [{ rows: [
+      { id: 'topo', label: 'Topographic survey' }, { id: 'terr', label: 'Terrestrial survey' }, { id: 'photo', label: 'Photogrammetry' },
+    ] }] },
+    geophys: { title: 'Geophysical survey', sections: [{ rows: [
+      { id: 'sub', label: 'Subsurface investigation' }, { id: 'res', label: 'Mineral resource survey' }, { id: 'est', label: 'Reserve estimation' },
+    ] }] },
+    design: { title: 'Engineering design', sections: [{ rows: [
+      { id: 'hydro', label: 'Hydropower plants' }, { id: 'geot', label: 'Geothermal projects' }, { id: 'tl', label: 'Transmission lines' }, { id: 'coal', label: 'Power plants' },
+    ] }] },
+    lang: { title: 'Report language', sections: [{ title: 'Language', rows: ['English', 'Bahasa Indonesia', 'Both'].map(v => ({ id: 'l-' + v, label: v, selected: () => lang === v, onSelect: () => { lang = v; } })) }] },
+  };
+  stackPanel(document.getElementById('stack'), pages, 'services');
+
+  /* toc highlight */
+  const links = [...document.querySelectorAll('#toc a')];
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) links.forEach(a => a.classList.toggle('active', a.hash === '#' + e.target.id)); }), { rootMargin: '-30% 0px -60% 0px' });
+  document.querySelectorAll('main section').forEach(s => io.observe(s));
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,1282 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>PT Geo ACE | Geotechnical, Geophysical and Engineering Consultants Since 1971</title>
+<meta name="description" content="PT Geo ACE, Bandung: engineering consultants since 1971. Reconnaissance, study and planning, survey and investigation, engineering design, supervision, and geoscience for hydropower, geothermal, water and transmission projects.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Work+Sans:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('geoace-theme')||'dark'}catch(e){document.documentElement.dataset.theme='dark'}</script>
+<style>
+/*@include tokens.css*/
+/*@include core.css*/
+
+
+/* ===== type roles (better-typography: one scale, rem, unitless leading) ===== */
+:root{ --fs-body-sm:.9375rem; --fs-caption:.8125rem; }
+
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+body{margin:0;font-family:var(--font-sans);font-size:var(--fs-16);line-height:1.6;color:var(--ink-900);background:var(--paper)}
+a{color:var(--ochre-700);text-underline-position:from-font;text-decoration-thickness:from-font;text-underline-offset:3px}
+a[href],button,summary,select,label[for],[role=button],[role=tab]{cursor:pointer}
+button:disabled{cursor:not-allowed}
+:focus-visible{outline:2px solid var(--ochre-500);outline-offset:3px}
+h1,h2,h3,h4{text-wrap:balance}
+p,li,dd{text-wrap:pretty}
+.wrap{max-width:1200px;margin:0 auto;padding:0 var(--s-3)}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:absolute;left:-999px;top:8px;background:var(--deep);color:#fff;padding:8px 16px;z-index:100}
+.skip:focus{left:8px}
+.num{font-variant-numeric:tabular-nums}
+.concept{background:var(--deep);color:#DCE0E2;font-size:var(--fs-14);text-align:center;padding:6px 16px;margin:0}
+.concept b{color:var(--ochre-500)}
+
+/* header */
+.site-header{position:sticky;top:0;z-index:50;padding:20px 0;transition:background var(--dur-base) var(--ease-out),box-shadow var(--dur-base) var(--ease-out),padding var(--dur-base) var(--ease-out)}
+.site-header.scrolled{background:var(--header-bg);box-shadow:0 1px 0 var(--ink-200);padding:10px 0}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:var(--s-3);position:relative}
+.brand{display:flex;align-items:center;gap:12px;color:var(--ink-900);text-decoration:none;font-weight:700;flex:none}
+.brand-mark{width:36px;height:36px;border:2px solid var(--ink-900);display:grid;place-items:center;font-family:var(--font-mono);font-size:var(--fs-12);font-weight:500}
+.brand small{display:block;font-weight:400;font-size:var(--fs-12);color:var(--ink-500)}
+.brand-logo{display:block;height:34px;width:auto}
+@media (max-width:480px){.brand-logo{height:26px}}
+.foot-logo{display:block;height:38px;width:auto;margin-bottom:var(--s-2)}
+@media (max-width:480px){.foot-logo{height:30px}}
+.nav-links{display:flex;gap:20px;list-style:none;margin:0;padding:0}
+.nav-links a{display:block;color:var(--ink-700);text-decoration:none;font-weight:500;font-size:var(--fs-14);padding:12px 0;position:relative;white-space:nowrap}
+.nav-links a::after{content:"";position:absolute;left:0;right:0;bottom:6px;height:2px;background:var(--ochre-500);transform:scaleX(0);transform-origin:left;transition:transform var(--dur-base) var(--ease-out)}
+.nav-links a:hover{color:var(--ink-900)}
+.nav-links a:hover::after,.nav-links a.active::after{transform:scaleX(1)}
+.menu-btn{display:none;background:none;border:1px solid var(--ink-300);border-radius:var(--radius-btn);width:44px;height:44px}
+.menu-btn:hover{border-color:var(--ink-900)}
+.menu-btn i{display:block;width:18px;height:2px;background:var(--ink-900);margin:4px auto}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 var(--s-3);border-radius:var(--radius-btn);font:inherit;font-weight:600;text-decoration:none;border:1.5px solid transparent;transition:background var(--dur-fast),color var(--dur-fast),border-color var(--dur-fast);white-space:nowrap}
+.btn:active{transform:translateY(1px)}
+.btn-primary{background:var(--ochre-500);color:var(--on-accent)}
+.btn-primary:hover{background:var(--ochre-600)}
+.btn-secondary{border-color:var(--ink-900);color:var(--ink-900);background:transparent}
+.btn-secondary:hover{background:var(--ink-900);color:var(--white)}
+
+/* type */
+.kicker{font-family:var(--font-mono);font-size:var(--fs-14);color:var(--ochre-700);margin:0 0 var(--s-2)}
+h1{font-size:clamp(2.25rem,5vw,var(--fs-56));line-height:1.08;letter-spacing:-.02em;margin:0 0 var(--s-3)}
+h2{font-size:clamp(1.75rem,3.2vw,var(--fs-40));line-height:1.15;letter-spacing:-.015em;margin:0 0 var(--s-2)}
+h3{font-size:var(--fs-20);line-height:1.3;margin:0 0 var(--s-1)}
+h4{font-size:var(--fs-16);line-height:1.3;margin:0 0 4px}
+.lead{font-size:var(--fs-20);color:var(--ink-700);max-width:34em;margin:0 0 var(--s-4)}
+.note{font-size:var(--fs-14);color:var(--ink-500);margin:var(--s-2) 0 0;max-width:60em}
+
+/* hero */
+.hero{position:relative;overflow:hidden;isolation:isolate;padding:var(--s-12) 0 var(--s-12);min-height:min(78vh,720px);display:flex;align-items:center;background:var(--ink-900)}
+.hero-bg{position:absolute;inset:0;z-index:-2;margin:0}
+.hero-bg video{width:100%;height:100%;object-fit:cover;display:block;opacity:0;transition:opacity 900ms ease-out}
+.hero-bg video.on{opacity:1}
+/* fade: paper colour solid behind the text, thinning toward the right so the footage shows through */
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgb(var(--fade)/.97) 0%,rgb(var(--fade)/.93) 38%,rgb(var(--fade)/.62) 62%,rgb(var(--fade)/.18) 100%)}
+.hero-grid{width:100%}
+.hero-copy{max-width:38rem}
+.hero-ctas{display:flex;flex-wrap:wrap;gap:var(--s-2)}
+.hero-bg figcaption{position:absolute;right:16px;bottom:16px;font-family:var(--font-mono);font-size:var(--fs-12);color:var(--ink-700);background:rgb(var(--fade)/.85);padding:4px 8px;border:1px solid var(--ink-200)}
+.bh line{stroke:var(--ink-900);stroke-width:1.5}
+.bh circle{fill:var(--ochre-500)}
+.draw{stroke-dasharray:var(--len);stroke-dashoffset:var(--len);animation:draw 1.6s var(--ease-out) forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+
+/* proof */
+.proof{background:var(--deep);color:#fff}
+.proof .wrap{display:grid;grid-template-columns:repeat(4,1fr)}
+.stat{padding:var(--s-4) var(--s-3);border-left:1px solid rgba(255,255,255,.12)}
+.stat:first-child{border-left:0;padding-left:0}
+.stat-num{font-size:var(--fs-40);font-weight:700;line-height:1;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.stat-label{color:#B9C0C5;font-size:var(--fs-14);margin-top:var(--s-1);line-height:1.45}
+.proof .cred-wrap{display:block}
+.cred{max-width:60em;margin:0;border-top:1px solid rgba(255,255,255,.12);padding:var(--s-2) 0;font-size:var(--fs-14);color:#B9C0C5}
+.cred b{color:#fff;font-weight:600}
+
+/* sections */
+section,[id]{scroll-margin-top:96px}
+.section{padding:var(--s-12) 0}
+.section-alt{background:var(--white)}
+.section-head{display:grid;grid-template-columns:1fr 1fr;gap:var(--s-6);align-items:end;margin-bottom:var(--s-6)}
+.section-head p{color:var(--ink-700);margin:0;max-width:36em}
+
+/* clients */
+.cl-feature{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s-3);margin-bottom:var(--s-6)}
+.cl-card{border:1px solid var(--ink-200);border-radius:var(--radius-card);background:var(--white);padding:var(--s-3)}
+.cl-card.lead-card{background:var(--deep);color:#fff;border-color:var(--deep)}
+.cl-card .count{font-family:var(--font-mono);font-size:var(--fs-14);color:var(--ochre-700)}
+.cl-card.lead-card .count{color:var(--ochre-500)}
+.cl-card h3{margin:var(--s-1) 0 var(--s-2)}
+.cl-card ul{margin:0;padding:0;list-style:none;display:grid;gap:10px;font-size:var(--fs-body-sm);line-height:1.5}
+.cl-card li{padding-left:16px;position:relative}
+.cl-card li::before{content:"";position:absolute;left:0;top:.6em;width:6px;height:6px;background:var(--ochre-500)}
+.cl-card.lead-card li{color:#DCE0E2}
+.cl-groups{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--s-4);border-top:1px solid var(--ink-200);padding-top:var(--s-4)}
+.cl-groups h3{font-size:var(--fs-16);margin-bottom:var(--s-2)}
+.cl-groups ul{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-size:var(--fs-body-sm);line-height:1.45;color:var(--ink-700)}
+
+/* lifecycle */
+.life{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:0;border-top:2px solid var(--ink-900)}
+.life li{padding:var(--s-3) var(--s-3) var(--s-3) 0;border-right:1px solid var(--ink-200)}
+.life li + li{padding-left:var(--s-3)}
+.life li:last-child{border-right:0}
+.life .step{font-family:var(--font-mono);font-size:var(--fs-14);color:var(--ochre-700)}
+.life h3{font-size:var(--fs-16);margin:6px 0 var(--s-1)}
+.life p{margin:0;font-size:var(--fs-body-sm);line-height:1.5;color:var(--ink-700)}
+.spec2{display:grid;grid-template-columns:1fr 1fr;gap:var(--s-3);margin-top:var(--s-6)}
+.spec-card{border:1px solid var(--ink-200);border-radius:var(--radius-card);background:var(--white);padding:var(--s-4);position:relative;overflow:hidden}
+.spec-card .art{position:absolute;right:-50px;top:-50px;width:200px;height:200px;opacity:.5;pointer-events:none}
+.spec-card .tag{font-family:var(--font-mono);font-size:var(--fs-14);color:var(--ochre-700)}
+.spec-card h3{font-size:var(--fs-28);line-height:1.2;letter-spacing:-.01em;margin:var(--s-1) 0 var(--s-2);max-width:14em}
+.spec-card p{margin:0 0 var(--s-2);color:var(--ink-700);max-width:36em}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;list-style:none}
+.chips li{font-size:var(--fs-caption);color:var(--ink-700);border:1px solid var(--ink-200);background:var(--paper);padding:3px 8px;border-radius:var(--radius-btn);white-space:nowrap}
+.svc-cta{margin-top:var(--s-4);display:flex;align-items:center;gap:var(--s-3);flex-wrap:wrap}
+.svc-cta p{margin:0;color:var(--ink-700)}
+
+/* filters (shared) */
+.filters{display:flex;flex-wrap:wrap;gap:var(--s-1);margin-bottom:var(--s-2)}
+.filter{min-height:44px;padding:0 var(--s-2);border:1px solid var(--ink-300);background:var(--white);border-radius:var(--radius-btn);font:inherit;font-size:var(--fs-14);color:var(--ink-900);transition:background var(--dur-fast),color var(--dur-fast),border-color var(--dur-fast)}
+.filter:hover{border-color:var(--ink-900)}
+.filter[aria-pressed="true"]{background:var(--ink-900);color:#fff;border-color:var(--ink-900)}
+.filter .n{font-variant-numeric:tabular-nums;opacity:.75;margin-left:4px}
+.count-line{font-size:var(--fs-14);color:var(--ink-500);margin:0 0 var(--s-2)}
+
+/* capabilities */
+.caps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,1fr);column-gap:var(--s-6);border-top:1px solid var(--ink-200)}
+.cap{display:grid;grid-template-columns:40px 1fr;gap:var(--s-2);padding:var(--s-2) 0;border-bottom:1px solid var(--ink-200)}
+.cap[hidden]{display:none}
+.cap .no{font-family:var(--font-mono);font-size:var(--fs-14);color:var(--ochre-700);padding-top:2px;font-variant-numeric:tabular-nums}
+.cap h3{font-size:var(--fs-16);margin:0 0 2px}
+.cap p{margin:0;font-size:var(--fs-body-sm);line-height:1.5;color:var(--ink-700)}
+.cap .std{display:inline-block;margin-top:6px;font-family:var(--font-mono);font-size:var(--fs-12);color:var(--ink-700);background:var(--ink-100);padding:2px 6px;border-radius:var(--radius-btn)}
+
+/* projects */
+.proj{display:grid;grid-template-columns:5fr 7fr;gap:var(--s-4);align-items:start}
+.proj-hint{font-size:var(--fs-14);color:var(--ink-500);margin:0 0 var(--s-2)}
+.map-panel{background:var(--paper);border:1px solid var(--ink-200);border-radius:var(--radius-card);padding:var(--s-2);position:sticky;top:96px}
+.map-box{position:relative}
+.map-box svg{display:block;width:100%;height:auto}
+.grat line{stroke:var(--ink-200);stroke-width:1}
+.grat text{font-family:var(--font-mono);font-size:12px;fill:var(--ink-500)}
+.island{font-size:14px;fill:var(--ink-500);letter-spacing:.04em}
+.marker{outline:none;transition:opacity var(--dur-base)}
+.marker.hidden{opacity:.1;pointer-events:none}
+.marker .hit{fill:transparent}
+.marker .dot{stroke:#fff;stroke-width:2;transition:r var(--dur-fast)}
+.marker.k-hydro .dot{fill:var(--ochre-500)}
+.marker.k-geo .dot{fill:var(--teal-500)}
+.marker.k-office .dot{fill:var(--ink-900)}
+.marker.k-tl .dot{fill:var(--white);stroke:var(--ink-900);stroke-width:2.5}
+.marker:hover .dot,.marker:focus-visible .dot{r:9}
+.marker .ring{fill:none;stroke:var(--ochre-500);stroke-width:2;opacity:0}
+.marker:focus-visible .ring{opacity:1}
+.legend{display:flex;gap:6px var(--s-3);font-size:var(--fs-14);color:var(--ink-700);margin-top:var(--s-1);flex-wrap:wrap}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:middle;border:2px solid transparent}
+.ex-meta dd .tbc{white-space:nowrap}
+.ex-tag{white-space:nowrap}
+
+/* geophysics table */
+.tbl-wrap{overflow-x:auto;border:1px solid var(--ink-200);border-radius:var(--radius-card);background:var(--white)}
+table{width:100%;border-collapse:collapse;font-size:var(--fs-body-sm);line-height:1.45}
+caption{text-align:start;padding:var(--s-2);font-size:var(--fs-14);color:var(--ink-700);border-bottom:1px solid var(--ink-200)}
+th,td{text-align:start;padding:12px var(--s-2);border-bottom:1px solid var(--ink-200);vertical-align:top}
+thead th{font-size:var(--fs-caption);font-weight:600;color:var(--ink-700);background:var(--ink-100);white-space:nowrap}
+tbody tr:last-child td{border-bottom:0}
+tbody tr[hidden]{display:none}
+td.idx{font-family:var(--font-mono);color:var(--ochre-700);font-variant-numeric:tabular-nums;width:3.5em}
+.mtag{display:inline-block;font-family:var(--font-mono);font-size:var(--fs-12);padding:1px 6px;border-radius:var(--radius-btn);background:var(--ink-100);color:var(--ink-700);margin-left:6px;white-space:nowrap}
+
+/* equipment */
+.eq-grid{display:grid;grid-template-columns:1.4fr 1fr;gap:var(--s-4);align-items:start}
+.eq-grid td.cap-m{font-variant-numeric:tabular-nums;white-space:nowrap;text-align:end}
+.eq-grid th.r{text-align:end}
+.lab{margin-top:var(--s-3);padding:var(--s-3);background:var(--white);border:1px solid var(--ink-200);border-radius:var(--radius-card)}
+.lab h3{font-size:var(--fs-16)}
+.lab p{margin:0;color:var(--ink-700);font-size:var(--fs-body-sm)}
+
+/* about */
+.timeline{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);position:relative}
+.tl-line,.tl-fill{position:absolute;left:0;right:0;top:11px;height:2px;background:var(--ink-200)}
+.tl-fill{background:var(--ochre-500);right:auto;width:0;transition:width 1.2s var(--ease-out)}
+.tl-in .tl-fill{width:100%}
+.timeline li{position:relative;padding:var(--s-4) var(--s-2) 0 0}
+.timeline li::before{content:"";position:absolute;top:4px;left:0;width:16px;height:16px;border-radius:50%;background:var(--white);border:2px solid var(--ochre-500)}
+.timeline .yr{font-family:var(--font-mono);font-weight:500;color:var(--ochre-700);font-variant-numeric:tabular-nums}
+.timeline p{margin:4px 0 0;font-size:var(--fs-body-sm);color:var(--ink-700)}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:var(--s-6);margin-top:var(--s-8)}
+.member-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,1fr);gap:6px 24px;font-size:var(--fs-body-sm)}
+.member-list abbr{font-weight:600;text-decoration:none;font-family:var(--font-mono);font-size:var(--fs-14);color:var(--ochre-700);margin-right:6px}
+/* logo wall: one tile size, logos muted until hover so no brand outshouts the page */
+.lw-group{margin-top:var(--s-4)}
+.lw-group h3{font-size:var(--fs-16);margin:0 0 12px}
+.logo-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:12px}
+.logo-tile{display:flex;flex-direction:column;justify-content:space-between;gap:8px;min-height:112px;padding:14px 12px 10px;background:var(--white);border:1px solid var(--ink-200);border-radius:var(--radius-card);transition:border-color var(--dur-fast)}
+.logo-tile:hover{border-color:var(--ink-300)}
+.logo-tile .mark{flex:1;display:grid;place-items:center;min-height:52px;border-radius:var(--radius-btn)}
+.logo-tile .mark.dark{background:var(--ink-900)}
+.logo-tile img{display:block;max-width:86%;max-height:48px;width:auto;height:auto;object-fit:contain;filter:grayscale(1);opacity:.85;transition:filter var(--dur-base),opacity var(--dur-base)}
+.logo-tile:hover img{filter:none;opacity:1}
+.logo-tile .word{font-weight:600;font-size:var(--fs-body-sm);line-height:1.3;color:var(--ink-700);text-align:center;text-wrap:balance}
+.logo-tile .lt-cap{font-size:var(--fs-caption);line-height:1.35;color:var(--ink-700);text-align:center;text-wrap:balance}
+.logo-tile .lt-cap small{display:block;color:var(--ink-500)}
+@media (hover:none){.logo-tile img{filter:none;opacity:1}}
+@media (max-width:720px){.logo-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.funders{margin-top:var(--s-3);color:var(--ink-700)}
+.funders b{font-weight:600;color:var(--ink-900)}
+
+/* contact */
+.contact{background:var(--deep);color:#fff}
+.contact h1,.contact h2{color:#fff}
+.contact h1{font-size:clamp(2rem,4.2vw,var(--fs-48));line-height:1.1;letter-spacing:-.02em;margin:0 0 var(--s-2)}
+.contact .crumbs,.contact .crumbs a{color:#B9C0C5}
+.contact .kicker{color:var(--ochre-500)}
+.contact-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:var(--s-8)}
+.contact-info p{color:#B9C0C5}
+.contact-info dl{margin:var(--s-4) 0 0;display:grid;gap:var(--s-2)}
+.contact-info dt{font-family:var(--font-mono);font-size:var(--fs-12);color:var(--ochre-500)}
+.contact-info dd{margin:2px 0 0}
+.contact-info a{color:#fff}
+form{background:var(--white);color:var(--ink-900);padding:var(--s-4);border-radius:var(--radius-card)}
+.field{margin-bottom:var(--s-2)}
+.row-2{display:grid;grid-template-columns:1fr 1fr;gap:var(--s-2)}
+label{display:block;font-weight:500;font-size:var(--fs-14);margin-bottom:6px}
+label .opt{color:var(--ink-500);font-weight:400}
+input:not([type=hidden]),textarea{width:100%;font:inherit;font-size:var(--fs-16);color:var(--ink-900);background:var(--white);border:1px solid var(--ink-300);border-radius:var(--radius-card);padding:12px 14px;min-height:48px;transition:border-color var(--dur-fast),box-shadow var(--dur-fast)}
+input::placeholder,textarea::placeholder{color:var(--ink-500)}
+input:hover,textarea:hover{border-color:var(--ink-500)}
+textarea{min-height:120px;resize:vertical}
+input:focus,textarea:focus{outline:none;border-color:var(--ink-900);box-shadow:0 0 0 3px var(--ochre-100)}
+.field.invalid input,.field.invalid textarea{border-color:var(--danger)}
+.err{display:none;color:var(--danger);font-size:var(--fs-caption);margin-top:4px}
+.err::before{content:"! ";font-weight:700}
+.field.invalid .err{display:block}
+.form-ok{display:none;margin-top:var(--s-2);padding:var(--s-2) var(--s-3);background:var(--success-100);border:1px solid var(--success);border-radius:var(--radius-card);color:var(--ink-900)}
+.form-ok.show{display:block}
+
+/* footer */
+footer{background:var(--foot);color:#B9C0C5;padding:var(--s-6) 0 var(--s-4);font-size:var(--fs-14)}
+.foot{display:flex;justify-content:space-between;gap:var(--s-4);flex-wrap:wrap;align-items:flex-start}
+.foot b{color:#fff}
+.foot p{margin:4px 0 0}
+.foot nav ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:4px var(--s-3)}
+.foot a{color:#DCE0E2;display:inline-block;padding:10px 0}
+.foot a:hover{color:#fff}
+.foot-bottom{margin-top:var(--s-4);padding-top:var(--s-2);border-top:1px solid rgba(255,255,255,.1)}
+
+.reveal{opacity:0;transform:translateY(16px);transition:opacity var(--dur-slow) var(--ease-out),transform var(--dur-slow) var(--ease-out)}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .reveal{opacity:1;transform:none}
+  .draw{stroke-dashoffset:0}
+  .tl-fill{width:100%}
+}
+
+@media (max-width:1080px){
+  .nav-links{gap:14px}
+  .life{grid-template-columns:1fr 1fr;border-top:0}
+  .life li,.life li + li{padding:var(--s-3) var(--s-3) var(--s-3) 0;border-right:0;border-top:2px solid var(--ink-900)}
+  .life li:nth-child(even){padding-left:var(--s-3)}
+  .cl-groups{grid-template-columns:1fr 1fr}
+}
+@media (max-width:960px){
+  .hero-grid,.section-head,.contact-grid,.proj,.eq-grid,.about-grid,.spec2{grid-template-columns:1fr}
+  .cl-feature{grid-template-columns:1fr}
+  .hero{min-height:0}
+  .hero::before{background:linear-gradient(180deg,rgb(var(--fade)/.9) 0%,rgb(var(--fade)/.86) 70%,rgb(var(--fade)/.7) 100%)}
+  .hero-bg figcaption{left:16px;right:auto}
+  .map-panel{position:static}
+  .proof .wrap{grid-template-columns:1fr 1fr}
+  .stat:nth-child(3){border-left:0;padding-left:0}
+  .stat{border-top:1px solid rgba(255,255,255,.12)}
+  .stat:nth-child(-n+2){border-top:0}
+  .caps{grid-template-columns:1fr}
+  .timeline{grid-template-columns:1fr}
+  .tl-line,.tl-fill{left:7px;right:auto;top:0;bottom:0;width:2px;height:auto}
+  .tl-fill{height:0;transition:height 1.2s var(--ease-out)}
+  .tl-in .tl-fill{width:2px;height:100%}
+  .timeline li{padding:0 0 var(--s-3) var(--s-4)}
+}
+@media (max-width:1180px){
+  .nav-links{display:none;position:absolute;top:calc(100% + 10px);left:-24px;right:-24px;background:var(--paper);flex-direction:column;gap:0;padding:var(--s-1) var(--s-3) var(--s-3);box-shadow:0 8px 16px rgba(31,42,51,.08)}
+  .nav-links.open{display:flex}
+  .nav-links a{font-size:var(--fs-16)}
+  .menu-btn{display:block}
+  .nav > .btn{display:none}
+}
+@media (max-width:720px){
+  .section{padding:var(--s-8) 0}
+  .life{grid-template-columns:1fr}
+  .life li:nth-child(even){padding-left:0}
+  .row-2,.member-list,.cl-groups{grid-template-columns:1fr}
+  form{padding:var(--s-3)}
+  .island{display:none}
+  .grat text{font-size:22px}
+  /* table becomes stacked cards on phones */
+  .geo-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  .geo-table tr{display:grid;grid-template-columns:3em 1fr;padding:12px var(--s-2);border-bottom:1px solid var(--ink-200)}
+  .geo-table td{border:0;padding:2px 0}
+  .geo-table td.idx{grid-row:span 3}
+  .geo-table td[data-l]::before{content:attr(data-l) ": ";color:var(--ink-500)}
+  .geo-table td:nth-child(2)::before{content:none}
+}
+/*@include pages.css*/
+/*@include comp26.css*/
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<p class="concept" role="note"><b>Redesign concept</b> for PT Geo ACE review, not the official website. Content from the 2021 company profile and geoace.co.id.</p>
+
+<header class="site-header" id="top">
+  <div class="wrap nav">
+    <a class="brand" href="#/" aria-label="PT Geo ACE, home">
+      <img class="brand-logo on-light" src="data:image/png;base64,/*@include logo-light.b64*/" width="537" height="61" alt="">
+      <img class="brand-logo on-dark" src="data:image/png;base64,/*@include logo-dark.b64*/" width="537" height="61" alt="">
+    </a>
+    <nav aria-label="Main">
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#/clients" data-nav="clients">Clients</a></li>
+        <li><a href="#/services" data-nav="services">Services</a></li>
+        <li><a href="#/services/capabilities" data-nav="capabilities">Key Work</a></li>
+        <li><a href="#/projects" data-nav="projects">Projects</a></li>
+        <li><a href="#/equipment" data-nav="equipment">Equipment</a></li>
+        <li><a href="#/about" data-nav="about">About</a></li>
+        <li><a href="#/contact" data-nav="contact">Contact</a></li>
+      </ul>
+    </nav>
+    <div class="nav-end">
+      <div class="lang" role="group" aria-label="Language">
+        <button type="button" class="lang-btn" data-lang="en" aria-pressed="true" aria-label="Switch the site to English"><svg viewBox="0 0 60 30" aria-hidden="true"><clipPath id="ukc"><path d="M0 0v30h60V0z"/></clipPath><clipPath id="ukt"><path d="M30 15h30v15zv15H0zH0V0zV0h30z"/></clipPath><g clip-path="url(#ukc)"><path d="M0 0v30h60V0z" fill="#012169"/><path d="M0 0l60 30m0-30L0 30" stroke="#fff" stroke-width="6"/><path d="M0 0l60 30m0-30L0 30" clip-path="url(#ukt)" stroke="#C8102E" stroke-width="4"/><path d="M30 0v30M0 15h60" stroke="#fff" stroke-width="10"/><path d="M30 0v30M0 15h60" stroke="#C8102E" stroke-width="6"/></g></svg><span>EN</span></button>
+        <button type="button" class="lang-btn" data-lang="id" aria-pressed="false" aria-label="Switch the site to Indonesian"><svg viewBox="0 0 30 20" aria-hidden="true"><path fill="#CE1126" d="M0 0h30v10H0z"/><path fill="#fff" d="M0 10h30v10H0z"/></svg><span>ID</span></button>
+      </div>
+      <button class="theme-btn" id="themeBtn" type="button" aria-label="Switch to light mode">
+        <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>
+        <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>
+      </button>
+      <a class="btn btn-primary hdr-cta" href="#/contact">Request a survey</a>
+      <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="navLinks" aria-label="Open menu"><i></i><i></i><i></i></button>
+    </div>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+
+<!-- ===================== P01 HOME ===================== -->
+<div class="page" data-page="home" data-title="PT Geo ACE | Geotechnical, Geophysical and Engineering Consultants Since 1971">
+<section class="hero" aria-labelledby="h1">
+  <figure class="hero-bg" aria-hidden="true">
+    <video id="heroVideo" muted loop playsinline autoplay preload="auto" disablepictureinpicture poster="data:image/jpeg;base64,/*@include hero-poster.b64*/">
+      <source src="data:video/mp4;base64,/*@include hero-video.b64*/" type="video/mp4">
+    </video>
+  </figure>
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <h1 id="h1" tabindex="-1">We always make effort with full dedication and responsibility.</h1>
+      <p class="tagline">Facing the challenge with honesty and reliability <b>since&nbsp;1971</b></p>
+      <p class="lead">From reconnaissance to construction supervision, we investigate, design and supervise hydropower, geothermal, irrigation and transmission projects across Indonesia, with our own drilling rigs, geophysical instruments and soil mechanics laboratory.</p>
+      <div class="hero-ctas">
+        <a class="btn btn-secondary" href="#/projects">See our projects</a>
+        <a class="btn btn-primary mag-btn" href="#/about"><span class="mag-lbl">Discover our story<i class="arr" aria-hidden="true"></i></span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="proof" aria-label="Key facts">
+  <div class="wrap proof3">
+    <div class="pf"><span class="ast" aria-hidden="true">*</span><div class="stat-num"><span data-count="27">27</span></div><div class="stat-label">International consultants we have worked with</div></div>
+    <div class="pf"><span class="ast" aria-hidden="true">*</span><div class="stat-num"><span data-count="23">23</span></div><div class="stat-label">Field and laboratory capabilities</div></div>
+    <div class="pf pf-q"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M7.8 12.3l2.8 2.8 5.6-5.8"/></svg><p>Quality: Lloyd's Register Quality Assurance mark with UKAS accreditation<small>As shown in the 2021 company profile.</small></p></div>
+  </div>
+</div>
+
+<!-- H4 client highlights -->
+<section class="section" aria-labelledby="hcl-h">
+  <div class="wrap">
+    <div class="reveal">
+      <p class="kicker">01 Clients and experience</p>
+      <h2 id="hcl-h">Trusted by utilities, ministries and international engineers.</h2>
+      <div class="marker-text" data-marker>
+        <p class="q-lead">&ldquo;<span data-mark="highlight">Quality is keyword</span> which always we keep in finishing every work of us. Geo ACE always makes all effort to satisfy our clients with <span data-mark="underline">high quality of work results</span>.&rdquo;</p>
+      </div>
+    </div>
+    <div class="cl-feature even reveal">
+      <article class="cl-card">
+        <div class="cl-logo" data-logo="nippon-koei"></div>
+        <h3>Nippon Koei Co., Ltd.</h3>
+        <ul>
+          <li>Construction supervision of Tilong Dam for irrigation and water supply</li>
+          <li>Construction supervision of Benanain Weir for irrigation</li>
+          <li>Geophysical exploration for a geothermal investigation in East Nusa Tenggara</li>
+        </ul>
+      </article>
+      <article class="cl-card">
+        <div class="cl-logo" data-logo="pln"></div>
+        <h3>PLN group</h3>
+        <ul>
+          <li>Magnetotelluric survey for PLN Geothermal, Ambon</li>
+          <li>Audio-magnetotelluric survey for PLN Enjiniring, Matenggeng</li>
+        </ul>
+      </article>
+      <article class="cl-card">
+        <div class="cl-logo" data-logo="tbu"></div>
+        <h3>PT TBU</h3>
+        <ul>
+          <li>Magnetotelluric survey, Southeast Aceh</li>
+          <li>Magnetotelluric survey, Ungaran, Semarang</li>
+        </ul>
+      </article>
+    </div>
+  </div>
+  <div class="logo-marquee reveal" id="homeLogos" role="region" aria-label="Clients and partners logos">
+    <ul class="lm-row" data-dir="1"></ul>
+    <ul class="lm-row" data-dir="-1"></ul>
+  </div>
+  <div class="wrap">
+    <p class="more-link"><a href="#/clients">See all clients and the 27 international partners</a></p>
+  </div>
+</section>
+
+<!-- H5 services summary -->
+<section class="section section-alt" aria-labelledby="hsv-h">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div><p class="kicker">02 Services</p><h2 id="hsv-h">One team for the whole project lifecycle.</h2></div>
+      <p>Most projects move through these five stages. We can take on one stage or all of them, so ground data, design and supervision stay consistent.</p>
+    </div>
+    <ol class="life life-img reveal">
+      <li><figure class="life-fig"><img data-photo="st-recon" alt="Field team taking survey readings on an open site" loading="lazy"></figure><span class="step">Stage 1</span><h3>Reconnaissance survey</h3><p>Preliminary field investigation and data collection, assessment of development options, project identification, planning of further surveys and preparation for project appraisal.</p></li>
+      <li><figure class="life-fig"><img data-photo="st-study" alt="Engineers reviewing drawings and plans at a table" loading="lazy"></figure><span class="step">Stage 2</span><h3>Study and planning</h3><p>Review of data and reports, development potential, socio-economic studies, pre-feasibility and feasibility studies.</p></li>
+      <li><figure class="life-fig"><img data-photo="st-survey" alt="Drilling rig on a soil investigation site" loading="lazy"></figure><span class="step">Stage 3</span><h3>Survey and investigation</h3><p>Topographic, photogrammetric, hydrological, hydro-meteorological, geological, hydrographic, material, traffic and environmental surveys, soil investigation, laboratory tests and chemical analysis.</p></li>
+      <li><figure class="life-fig"><img data-photo="st-design" alt="Numerical model results of a foundation and slope" loading="lazy"></figure><span class="step">Stage 4</span><h3>Engineering design</h3><p>Feasibility and preliminary design, review of existing designs, detailed design, cost estimates, pre-qualification, tender documents and technical specifications.</p></li>
+      <li><figure class="life-fig"><img data-photo="st-super" alt="Supervising works beside a power plant substation" loading="lazy"></figure><span class="step">Stage 5</span><h3>Supervision and construction management</h3><p>Tender evaluation, fabrication and construction supervision, project management, engineering advice and inspection.</p></li>
+    </ol>
+    <p class="more-link"><a href="#/services">See all services and 23 capabilities</a></p>
+  </div>
+</section>
+
+<!-- H5b highlight projects -->
+<section class="section hl-sec" aria-labelledby="hl-h">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div><p class="kicker">Highlights</p><h2 id="hl-h">Project activities in the field.</h2></div>
+      <p>Select a slide to read what the work involved. Slides move on every 5 seconds.</p>
+    </div>
+    <div class="hl" id="hl" role="region" aria-roledescription="carousel" aria-label="Highlight projects">
+      <div class="hl-view"><ul class="hl-track" id="hlTrack" aria-live="off"></ul></div>
+      <div class="hl-ctrl">
+        <button type="button" class="hl-prev" aria-label="Previous highlight"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="hl-dots" role="group" aria-label="Choose a highlight"></div>
+        <span class="hl-count" aria-live="polite"></span>
+        <button type="button" class="hl-next" aria-label="Next highlight"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- H6 featured projects -->
+<section class="section" aria-labelledby="hpr-h">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div><p class="kicker">03 Selected projects</p><h2 id="hpr-h">Dams, weirs, hydropower and transmission.</h2></div>
+      <p>Five of the projects in our company profile. Each opens its own page with scope, location and what we delivered.</p>
+    </div>
+    <div class="feat reveal">
+      <ul class="feat-list" id="featList"></ul>
+      <a class="map-teaser" href="#/projects" aria-label="Open the project map">
+        <div class="mt-art" id="mapTeaser" aria-hidden="true"></div>
+        <span class="mt-cap">Project and office map <span aria-hidden="true">→</span></span>
+      </a>
+    </div>
+  </div>
+</section>
+
+
+<!-- H6b full-bleed field photo -->
+<section class="fullbleed" aria-label="Field photo">
+  <img class="on" data-photo="full-page" alt="A GeoACE geologist mapping a massive rock outcrop beside a river" loading="lazy">
+  <img data-photo="full-page2" alt="Drilling rig at work on an open site" loading="lazy">
+</section>
+
+<!-- H6c project overview: travelling map -->
+<section class="section ov-sec" aria-labelledby="ov-h">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div><p class="kicker">Project overview</p><h2 id="ov-h">From Sumatera to Timor, one team on the move.</h2></div>
+      <p>Follow our crews from site to site. The route plays on its own; pick any stop to jump there.</p>
+    </div>
+    <div class="ov reveal" id="ov">
+      <div class="ov-map" id="ovMap"></div>
+      <aside class="ov-card" aria-live="polite">
+        <p class="ov-step"></p>
+        <h3 class="ov-name"></h3>
+        <p class="ov-loc"></p>
+        <p class="ov-did"></p>
+        <p class="ov-svc"></p>
+        <a class="ov-go" href="#/projects">Open in the project explorer <span aria-hidden="true">→</span></a>
+      </aside>
+      <ol class="ov-stops" aria-label="Stops on the route"></ol>
+    </div>
+  </div>
+</section>
+
+<!-- H7 contact CTA -->
+<section class="section home-contact" id="get-in-touch" aria-labelledby="hband-h">
+  <div class="wrap hc-grid">
+    <div class="hc-info reveal">
+      <p class="kicker">Contact</p>
+      <h2 id="hband-h" class="roll" data-roll="dam site|geothermal field|irrigation scheme|transmission route|site" aria-label="Tell us about your site"><span class="roll-lead">Tell us about your</span> <span class="roll-slot" aria-hidden="true"></span></h2>
+      <p>Our team will review your enquiry and contact you to discuss the best engineering approach.</p>
+      <dl class="hc-dl">
+        <div><dt>Head office</dt><dd>Jl. Soekarno Hatta No.&nbsp;544, Bandung 40286</dd></div>
+        <div><dt>Office phone</dt><dd><a href="tel:+62227504196">(022) 750&nbsp;4196</a> · <a href="tel:+62227504202">(022) 750&nbsp;4202</a></dd></div>
+        <div><dt>WhatsApp</dt><dd><a href="https://wa.me/6281394202018">+62 813-9420-2018</a></dd></div>
+        <div><dt>Email</dt><dd><a href="mailto:info@geoace.co.id">info@geoace.co.id</a></dd></div>
+      </dl>
+    </div>
+    <form class="hc-form reveal" id="homeEnquiry" novalidate aria-labelledby="hcf-h">
+      <h3 id="hcf-h">Request a survey</h3>
+      <div class="row-2">
+        <div class="field"><label for="hf-name">Full name</label><input id="hf-name" name="name" autocomplete="name" placeholder="Your name" required><div class="err">Please enter your name.</div></div>
+        <div class="field"><label for="hf-email">Email</label><input id="hf-email" name="email" type="email" autocomplete="email" placeholder="email@example.com" required><div class="err">Please enter a valid email, like name@company.com.</div></div>
+      </div>
+      <div class="field"><label for="hf-msg">Project location and scope</label><textarea id="hf-msg" name="message" required placeholder="Location, structure type, what you need from us"></textarea><div class="err">Please describe your project.</div></div>
+      <div class="hc-actions">
+        <button class="btn btn-primary mag-btn" type="submit"><span class="mag-lbl">Send enquiry<i class="arr" aria-hidden="true"></i></span></button>
+        <a class="hc-more" href="#/contact">Full form with service choice</a>
+      </div>
+      <div class="form-ok" id="homeOk" role="status" tabindex="-1">Your email app is opening with the enquiry addressed to info@geoace.co.id. If it does not open, email us at that address or call the office.</div>
+    </form>
+  </div>
+</section>
+</div>
+
+<!-- ===================== P02 ABOUT ===================== -->
+<div class="page" data-page="about" data-title="About | PT Geo ACE" hidden>
+<section class="page-intro has-cover" data-cover="cover-about">
+  <div class="wrap">
+    <p class="crumbs"><a href="#/">Home</a> <span aria-hidden="true">/</span> About</p>
+    <h1 tabindex="-1">Associated Consultants and Engineers, since 1971.</h1>
+    <p class="lead">In the early 1970s Indonesia was beginning to need engineering consultants. Anticipating that, CV.&nbsp;ACE was established on 23 July 1971. We came through the crises of the 1990s by building reliable permanent teams.</p>
+    <ul class="jump"><li><a href="#/about/history">History</a></li><li><a href="#/about/story">Our story</a></li><li><a href="#/about/organisation">Organisation</a></li><li><a href="#/about/memberships">Professional organizations</a></li><li><a href="#/about/profile">Company profile</a></li></ul>
+  </div>
+</section>
+<section class="section" id="history" aria-labelledby="hist-h">
+  <div class="wrap">
+    <h2 id="hist-h" class="h2-sm">History</h2>
+    <div class="reveal" style="position:relative" id="tlWrap">
+      <ol class="timeline" id="timeline">
+        <li><span class="yr">1971</span><p>CV. ACE founded on 23 July.</p></li>
+        <li><span class="yr">1976</span><p>Becomes PT Geo ACE on 23 July.</p></li>
+        <li><span class="yr">1980s</span><p>Significant growth and work with international consultants.</p></li>
+        <li><span class="yr">1990s</span><p>Strategy shifts to permanent staff and reliable working groups.</p></li>
+        <li><span class="yr">Today</span><p>Head office in Bandung; offices in Jakarta, Pekanbaru and Makassar.</p></li>
+      </ol>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="story reveal" id="story" role="region" aria-roledescription="carousel" aria-label="Our story">
+      <div class="story-head">
+        <h2 class="h2-sm">Our story</h2>
+        <div class="story-nav">
+          <button type="button" class="st-prev" aria-label="Previous page" aria-controls="storyTrack"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 4 6 8l4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <span class="st-count" aria-live="polite">1 of 2</span>
+          <button type="button" class="st-next" aria-label="Next page" aria-controls="storyTrack"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 4 4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        </div>
+      </div>
+      <div class="story-view"><div class="story-track" id="storyTrack">
+        <article class="st-page" aria-roledescription="slide" aria-label="1 of 2: 1971 to the 1990s">
+          <div class="st-text marker-text" data-marker>
+            <p class="st-k">1971 to the 1990s</p>
+            <p>ACE is short for <span data-mark="highlight">Associated Consultants and Engineers</span>. Within five years of our founding, engineering consultancy in Indonesia had expanded rapidly and grown more complex, and it needed more reliable management. On that basis, on 23 July 1976, CV.&nbsp;ACE became PT.&nbsp;Geo&nbsp;ACE.</p>
+            <p>PT.&nbsp;Geo&nbsp;ACE grew significantly through the 1980s, and competition became very tight in the 1990s. The political and economic crisis that struck Indonesia in the mid-1990s caused many Indonesian engineering consultancies to collapse, and it affected our performance too.</p>
+          </div>
+          <div class="st-photos st-one">
+            <figure><img data-photo="story-1" alt="GeoACE crew setting up geophysical instruments on a cleared hillside" loading="lazy"><figcaption>Our crew setting up a geophysical station in the field</figcaption></figure>
+          </div>
+        </article>
+        <article class="st-page" aria-roledescription="slide" aria-label="2 of 2: How we work today">
+          <div class="st-text marker-text" data-marker>
+            <p class="st-k">How we work today</p>
+            <p>The long crisis led management to change its business strategy: making our permanent staff work more effectively and <span data-mark="underline">forming reliable groups</span> to support our operations. Supported by reliable, professional staff, our scope of work today covers geological and geotechnical survey, topographic survey, civil design and planning, environmental impact assessment, and mineral and mining survey.</p>
+            <p>To support our work in the field, we own our field equipment and a <span data-mark="circle">complete</span> soil mechanics laboratory, so we can finish every job quickly and precisely, under tight quality control. Our head office is at Jl.&nbsp;Soekarno Hatta 544, Bandung, with branch and liaison offices in Jakarta, Pekanbaru and Makassar.</p>
+          </div>
+          <div class="st-photos st-one">
+            <figure><img data-photo="story-2" alt="Drilling crew working inside a lit underground tunnel" loading="lazy"><figcaption>Drilling inside an underground gallery</figcaption></figure>
+          </div>
+        </article>
+      </div></div>
+      <div class="st-dots" role="group" aria-label="Choose a page"><button type="button" aria-label="Page 1" aria-current="true"></button><button type="button" aria-label="Page 2"></button></div>
+    </div>
+  </div>
+</section>
+<section class="section section-alt" id="organisation" aria-labelledby="org-h">
+  <div class="wrap">
+    <h2 id="org-h" class="h2-sm">How we are organized</h2>
+    <div class="oc reveal" role="group" aria-label="Organization chart: Shareholders, Board of Commissioners, President Director with an HSE Manager, and three directors with their departments">
+      <div class="oc-spine">
+        <div class="oc-row"><div class="oc-node oc-gov">Shareholders</div></div>
+        <div class="oc-row"><div class="oc-node oc-gov">Board of Commissioners</div></div>
+        <div class="oc-row oc-pd-row">
+          <div class="oc-node oc-pd">President Director</div>
+          <div class="oc-node oc-staff"><b>HSE Manager</b><span>Reports to the President Director</span></div>
+        </div>
+      </div>
+      <ul class="oc-dirs">
+        <li>
+          <div class="oc-node oc-dir"><span class="oc-tag">Finance &amp; General</span><b>Financial and General Director</b></div>
+          <ol class="oc-depts"><li>General</li><li>Human Resources Department</li><li>Financial Department</li></ol>
+        </li>
+        <li>
+          <div class="oc-node oc-dir"><span class="oc-tag">Technical I</span><b>Geological and Planning</b></div>
+          <ol class="oc-depts"><li>Geological Engineering</li><li>Technical Geology</li><li>Civil</li><li>Design</li></ol>
+        </li>
+        <li>
+          <div class="oc-node oc-dir"><span class="oc-tag">Technical II</span><b>Geoscience and Survey</b></div>
+          <ol class="oc-depts"><li>Geophysics</li><li>Topographic Survey</li></ol>
+        </li>
+      </ul>
+    </div>
+    <div class="reveal oc-members">
+        <h2 id="memberships" class="h2-sm">Professional organizations</h2>
+        <p class="note" style="margin:0 0 var(--s-3)">15 memberships, as listed in the 2021 company profile.</p>
+        <ul class="org-list">
+          <li><abbr>KADIN</abbr><b>Kamar Dagang dan Industri Indonesia</b><small>Indonesian Chamber of Commerce and Industry</small></li>
+          <li><abbr>NAIC</abbr><b>National Association of Indonesian Consultants</b><small>Ikatan Nasional Konsultan Indonesia (INKINDO)</small></li>
+          <li><abbr>PII</abbr><b>Persatuan Insinyur Indonesia</b><small>The Institution of Engineers Indonesia</small></li>
+          <li><abbr>IAGI</abbr><b>Ikatan Ahli Geologi Indonesia</b><small>Indonesian Association of Geologists</small></li>
+          <li><abbr>HAKI</abbr><b>Himpunan Ahli Konstruksi Indonesia</b><small>Indonesian Society of Civil and Structural Engineers</small></li>
+          <li><abbr>HATTI</abbr><b>Himpunan Ahli Teknik Tanah Indonesia</b><small>Indonesian Society for Geotechnical Engineering</small></li>
+          <li><abbr>ISI</abbr><b>Ikatan Surveyor Indonesia</b><small>Indonesian Surveyors Association</small></li>
+          <li><abbr>HATHI</abbr><b>Himpunan Ahli Teknik Hidraulik Indonesia</b><small>Indonesian Association of Hydraulic Engineers</small></li>
+          <li><abbr>HAGI</abbr><b>Himpunan Ahli Geofisika Indonesia</b><small>Indonesian Association of Geophysicists</small></li>
+          <li><abbr>ISSMFE</abbr><b>International Society for Soil Mechanics and Foundation Engineering</b><small>Now ISSMGE</small></li>
+          <li><abbr>ICOLD</abbr><b>International Commission on Large Dams</b></li>
+          <li><abbr>JSSMFE</abbr><b>Japanese Society of Soil Mechanics and Foundation Engineering</b><small>Now the Japanese Geotechnical Society</small></li>
+          <li><abbr>AGE</abbr><b>Asian Geotechnical Engineering</b></li>
+          <li><abbr>ASTM</abbr><b>American Society for Testing and Materials</b><small>Now ASTM International</small></li>
+          <li><abbr>BSI</abbr><b>British Standards Institution</b></li>
+        </ul>
+    </div>
+  </div>
+</section>
+<section class="section profile-sec" id="profile" aria-labelledby="aband-h">
+  <div class="wrap profile-grid">
+    <div class="reveal">
+      <p class="kicker">Company profile, 2021 edition</p>
+      <h2 id="aband-h">Download the company profile</h2>
+      <p>Leaf through the first pages here: drag a corner, tap a page or use the arrows. The full 29-page profile, in English and Indonesian, is a PDF download.</p>
+      <p><a class="btn btn-primary" href="geoace-company-profile-2021.pdf" download>Download PDF<span class="dl-meta">8 MB</span></a></p>
+    </div>
+    <div class="pf-frame reveal" id="pflip" role="group" aria-roledescription="book" aria-label="Company profile 2021, first pages">
+      <div class="pf-book"><div class="pf-stage"></div></div>
+      <div class="pf-nav">
+        <button type="button" class="pf-prev" aria-label="Previous page"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 4 6 8l4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <span class="pf-count" aria-live="polite"></span>
+        <button type="button" class="pf-next" aria-label="Next page"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 4 4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      </div>
+    </div>
+  </div>
+</section>
+</div>
+
+<!-- ===================== P03 SERVICES ===================== -->
+<div class="page" data-page="services" data-title="Services | PT Geo ACE" hidden>
+<section class="page-intro has-cover" data-cover="cover-services">
+  <div class="wrap">
+    <p class="crumbs"><a href="#/">Home</a> <span aria-hidden="true">/</span> Services</p>
+    <h1 tabindex="-1">One team for the whole project lifecycle.</h1>
+    <p class="lead">Most projects move through these five stages. We can take on one stage or all of them, so ground data, design and supervision stay consistent.</p>
+    <ul class="jump"><li><a href="#/services/stages">Lifecycle stages</a></li><li><a href="#/services/specialist">Specialist services</a></li><li><a href="#/services/capabilities">23 capabilities</a></li></ul>
+  </div>
+</section>
+<section class="section" id="stages" aria-labelledby="stg-h">
+  <div class="wrap">
+    <h2 id="stg-h" class="h2-sm">Five stages</h2>
+    <ol class="life life-img reveal">
+      <li><figure class="life-fig"><img data-photo="st-recon" alt="Field team taking survey readings on an open site" loading="lazy"></figure><span class="step">Stage 1</span><h3>Reconnaissance survey</h3><p>Preliminary field investigation and data collection, assessment of development options, project identification, planning of further surveys and preparation for project appraisal.</p></li>
+      <li><figure class="life-fig"><img data-photo="st-study" alt="Engineers reviewing drawings and plans at a table" loading="lazy"></figure><span class="step">Stage 2</span><h3>Study and planning</h3><p>Review of data and reports, development potential, socio-economic studies, pre-feasibility and feasibility studies.</p></li>
+      <li><figure class="life-fig"><img data-photo="st-survey" alt="Drilling rig on a soil investigation site" loading="lazy"></figure><span class="step">Stage 3</span><h3>Survey and investigation</h3><p>Topographic, photogrammetric, hydrological, hydro-meteorological, geological, hydrographic, material, traffic and environmental surveys, soil investigation, laboratory tests and chemical analysis.</p></li>
+      <li><figure class="life-fig"><img data-photo="st-design" alt="Numerical model results of a foundation and slope" loading="lazy"></figure><span class="step">Stage 4</span><h3>Engineering design</h3><p>Feasibility and preliminary design, review of existing designs, detailed design, cost estimates, pre-qualification, tender documents and technical specifications.</p></li>
+      <li><figure class="life-fig"><img data-photo="st-super" alt="Supervising works beside a power plant substation" loading="lazy"></figure><span class="step">Stage 5</span><h3>Supervision and construction management</h3><p>Tender evaluation, fabrication and construction supervision, project management, engineering advice and inspection.</p></li>
+    </ol>
+  </div>
+</section>
+<section class="section section-alt" id="specialist" aria-labelledby="spc-h">
+  <div class="wrap">
+    <h2 id="spc-h" class="h2-sm">Specialist services</h2>
+    <div class="spec2">
+      <article class="spec-card reveal">
+        <svg class="art" id="geoArt" viewBox="0 0 200 200" aria-hidden="true"></svg>
+        <figure class="spec-fig has-img"><img data-photo="spec-geo" alt="Field site in open country, typical of a geoscience and energy study area" loading="lazy"></figure>
+        <span class="tag">Specialist</span>
+        <h3>Geoscience for energy and resources</h3>
+        <p>Geoscience and mapping for geothermal, mining, oil and gas, and geotechnical studies, supported by topographic survey, aerial photogrammetry and satellite imagery analysis.</p>
+        <ul class="chips"><li>Geology and volcano stratigraphy</li><li>Geochemistry</li><li>Thermal gradient</li><li>Magnetotelluric</li><li>Resistivity</li><li>Seismic refraction and downhole</li><li>Gravity</li><li>Geomagnetic</li></ul>
+      </article>
+      <article class="spec-card reveal">
+        <figure class="spec-fig has-img"><img data-photo="spec-water" alt="Two field staff taking water samples from a stream" loading="lazy"></figure>
+        <span class="tag">Specialist</span>
+        <h3>Water resources and environment</h3>
+        <p>Water supply, irrigation, drainage, reclamation and agricultural development, plus environmental impact assessment for projects that affect natural and social environments.</p>
+        <ul class="chips"><li>Water supply</li><li>Irrigation</li><li>Drainage</li><li>Reclamation</li><li>Environmental impact assessment (AMDAL)</li></ul>
+        <p style="margin-top:var(--s-2)">Engineering design covers hydroelectric power plants and transmission lines, and also coal-fired power plants and geothermal energy.</p>
+      </article>
+    </div>
+  </div>
+</section>
+<section class="section" id="capabilities" aria-labelledby="cap-h">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div><p class="kicker">Field and laboratory capabilities</p><h2 id="cap-h">23 tests and surveys, done by our own crews.</h2></div>
+      <p>Filter by type. Each entry says what it measures, so you can match a test to the question your project needs answered.</p>
+    </div>
+    <div class="filters" role="group" aria-label="Filter capabilities" id="capFilters"></div>
+    <p class="count-line" id="capCount" aria-live="polite"></p>
+    <ul class="caps" id="capList"></ul>
+  </div>
+</section>
+<section class="band" aria-labelledby="sband-h">
+  <div class="wrap band-in">
+    <div><h2 id="sband-h">Discuss your site with an engineer</h2><p>Tell us the location and scope; we reply with an approach.</p></div>
+    <a class="btn btn-primary" href="#/contact">Request a survey</a>
+  </div>
+</section>
+</div>
+
+<!-- ===================== P04 PROJECTS ===================== -->
+<div class="page" data-page="projects" data-title="Projects | PT Geo ACE" hidden>
+<section class="page-intro has-cover" data-cover="cover-projects">
+  <div class="wrap">
+    <p class="crumbs"><a href="#/">Home</a> <span aria-hidden="true">/</span> Projects</p>
+    <h1 tabindex="-1">Dams, weirs, hydropower and transmission.</h1>
+    <p class="lead">Open a project for its scope and what we delivered. The map shows every project and survey location in the company profile.</p>
+  </div>
+</section>
+<section class="section" id="projects" aria-labelledby="proj-h">
+  <div class="wrap">
+    <h2 id="proj-h" class="h2-sm">10 selected projects</h2>
+    <p class="px-intro">Choose a project, then explore its gallery, sector, services, location, and scope and outcome without leaving the page.</p>
+    <div class="px" id="projExplorer">
+      <div class="px-list" role="tablist" aria-label="Selected projects" aria-orientation="vertical" id="pxList"></div>
+      <div class="px-panel" id="pxPanel" role="tabpanel" tabindex="-1"></div>
+    </div>
+
+    <div class="map-row reveal" id="map">
+      <div>
+        <h3 class="h3-map">Where we have worked</h3>
+        <p class="note" style="margin-top:0">Markers are regional points, not exact sites. Hover, tap or Tab to a marker for its name.</p>
+      </div>
+      <div class="map-panel">
+        <div class="filters" role="group" aria-label="Filter the map" id="mapFilters">
+          <button class="filter" type="button" aria-pressed="true" data-f="all">All</button>
+          <button class="filter" type="button" aria-pressed="false" data-f="hydro">Hydropower and water</button>
+          <button class="filter" type="button" aria-pressed="false" data-f="geo">Geophysics</button>
+          <button class="filter" type="button" aria-pressed="false" data-f="tl">Transmission</button>
+          <button class="filter" type="button" aria-pressed="false" data-f="office">Offices</button>
+        </div>
+        <div class="map-box" id="mapBox">
+          <svg id="mapSvg" viewBox="0 0 920 360" role="group" aria-label="Map of project, survey and office locations, Indonesia and Timor-Leste"></svg>
+          <i class="mt-tail" id="mapTail"></i>
+          <div class="mt-tip" id="mapTip" role="tooltip"></div>
+        </div>
+        <p class="sr-only" aria-live="polite" id="mapLive"></p>
+        <div class="legend"><span><i style="background:var(--ochre-500)"></i>Hydropower and water</span><span><i style="background:var(--teal-500)"></i>Geophysical survey</span><span><i style="background:var(--white);border-color:var(--ink-900)"></i>Transmission</span><span><i style="background:var(--ink-900)"></i>Office</span></div>
+      </div>
+    </div>
+
+    <div class="geo-sec reveal" id="surveys">
+      <h3 style="font-size:var(--fs-28);letter-spacing:-.01em">Geophysical surveys and investigations</h3>
+      <p style="color:var(--ink-700);max-width:44em;margin:0 0 var(--s-3)">All 23 geological and geotechnical capabilities, each with a technical description. Where the company profile lists surveys we carried out, they are shown on the card.</p>
+      <div class="filters" role="group" aria-label="Filter services by type" id="geoFilters"></div>
+      <p class="count-line" id="geoCount" aria-live="polite"></p>
+      <ul class="gm" id="geoMenu"></ul>
+    </div>
+  </div>
+</section>
+<section class="band" aria-labelledby="pband-h">
+  <div class="wrap band-in">
+    <div><h2 id="pband-h">Planning something similar?</h2><p>Tell us the site and scope; an engineer replies with an approach.</p></div>
+    <a class="btn btn-primary" href="#/contact">Request similar work</a>
+  </div>
+</section>
+</div>
+
+<!-- ===================== P06 EQUIPMENT ===================== -->
+<div class="page" data-page="equipment" data-title="Equipment | PT Geo ACE" hidden>
+<section class="page-intro has-cover" data-cover="cover-equipment">
+  <div class="wrap">
+    <p class="crumbs"><a href="#/">Home</a> <span aria-hidden="true">/</span> Equipment</p>
+    <h1 tabindex="-1">The instruments behind the data.</h1>
+    <p class="lead">Owning the field equipment and the laboratory lets us mobilize quickly and keep tight quality control from field reading to final report.</p>
+  </div>
+</section>
+<section class="section" id="equipment" aria-labelledby="eq-h">
+  <div class="wrap">
+    <h2 id="eq-h" class="sr-only">Equipment lists</h2>
+    <div class="eq-grid reveal">
+      <div class="eq-left">
+      <div class="tbl-wrap" id="instruments">
+        <table>
+          <caption>Geoscience and survey instruments</caption>
+          <thead><tr><th scope="col">Instrument</th><th scope="col">Used for</th></tr></thead>
+          <tbody>
+            <tr><td>Metronix MT ADU-07e</td><td>Magnetotelluric survey</td></tr>
+            <tr><td>Geometrics magnetometer G-856AX</td><td>Geomagnetic survey</td></tr>
+            <tr><td>Scintrex gravimeter CG-5</td><td>Gravity survey</td></tr>
+            <tr><td>Portable engineering seismograph McSeis SX-24</td><td>Seismic refraction</td></tr>
+            <tr><td>GF Instruments resistivity meter</td><td>Resistivity survey</td></tr>
+            <tr><td>Thermal logger, 200&nbsp;°C, 300&nbsp;m depth</td><td>Thermal gradient data</td></tr>
+            <tr><td>Leica Viva GNSS smart station, total station</td><td>Topographic and GNSS survey</td></tr>
+          </tbody>
+        </table>
+      </div>
+        <div class="rig-gal" aria-label="Drilling machines">
+          <h3 class="rig-gal-h">Our drilling machines</h3>
+          <ul>
+            <li><figure><img data-photo="m-ybm05" alt="YBM-05 drilling machine" loading="lazy"><figcaption><b>YBM-05</b><span>Compact rig up to 50&nbsp;m, light enough to carry to remote and steep sites.</span></figcaption></figure></li>
+            <li><figure><img data-photo="m-yso01" alt="YSO-01 drilling machine" loading="lazy"><figcaption><b>YSO-01</b><span>Up to 150&nbsp;m, for routine soil investigation and sampling boreholes.</span></figcaption></figure></li>
+            <li><figure><img data-photo="m-ybm3e" alt="YBM-3E drilling machine" loading="lazy"><figcaption><b>YBM-3E</b><span>Up to 250&nbsp;m, for rock coring at dam and hydropower sites.</span></figcaption></figure></li>
+            <li><figure><img data-photo="m-ybm3es" alt="YBM-3ES drilling machine" loading="lazy"><figcaption><b>YBM-3ES</b><span>Up to 300&nbsp;m, for deep core drilling and in-hole testing.</span></figcaption></figure></li>
+          </ul>
+        </div>
+
+      </div>
+      <div>
+        <div class="tbl-wrap" id="rigs">
+          <table>
+            <caption>Drilling rigs</caption>
+            <thead><tr><th scope="col">Rig</th><th scope="col" class="r">Depth capacity</th></tr></thead>
+            <tbody>
+              <tr><td>YBM-05</td><td class="cap-m">50&nbsp;m</td></tr>
+              <tr><td>YSO-01</td><td class="cap-m">150&nbsp;m</td></tr>
+              <tr><td>Rotary drilling machine, 12&nbsp;HP</td><td class="cap-m">200&nbsp;m</td></tr>
+              <tr><td>YBM-3E</td><td class="cap-m">250&nbsp;m</td></tr>
+              <tr><td>YBM-3ES</td><td class="cap-m">300&nbsp;m</td></tr>
+              <tr><td>Rotary drilling machine, 20&nbsp;HP</td><td class="cap-m">400&nbsp;m</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="lab" id="lab"><h3>Soil and rock mechanics laboratory, Bandung</h3><p>Soil and rock tests run in-house, with field and laboratory data processed together in engineering software.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="band" aria-labelledby="eband-h">
+  <div class="wrap band-in">
+    <div><h2 id="eband-h">Need a rig or survey crew on site?</h2><p>Tell us the location, depth and methods you need.</p></div>
+    <a class="btn btn-primary" href="#/contact">Request a survey</a>
+  </div>
+</section>
+</div>
+
+<!-- ===================== P07 CLIENTS AND PARTNERS ===================== -->
+<div class="page" data-page="clients" data-title="Clients and partners | PT Geo ACE" hidden>
+<section class="page-intro has-cover" data-cover="cover-clients">
+  <div class="wrap">
+    <p class="crumbs"><a href="#/">Home</a> <span aria-hidden="true">/</span> Clients and partners</p>
+    <h1 tabindex="-1">Trusted by utilities, ministries and international engineers.</h1>
+    <p class="lead">Repeat work is the clearest proof. These are the organizations named in our company profile, with the work we did for each.</p>
+    <ul class="jump"><li><a href="#/clients/wall">Client wall by sector</a></li><li><a href="#/clients/partners">International partners</a></li></ul>
+  </div>
+</section>
+<section class="section" aria-labelledby="ch-h">
+  <div class="wrap">
+    <h2 id="ch-h" class="h2-sm">Repeat clients</h2>
+    <div class="cl-feature even reveal">
+      <article class="cl-card">
+        <div class="cl-logo" data-logo="nippon-koei"></div>
+        <h3>Nippon Koei Co., Ltd.</h3>
+        <ul>
+          <li>Construction supervision of Tilong Dam for irrigation and water supply</li>
+          <li>Construction supervision of Benanain Weir for irrigation</li>
+          <li>Geophysical exploration for a geothermal investigation in East Nusa Tenggara</li>
+        </ul>
+      </article>
+      <article class="cl-card">
+        <div class="cl-logo" data-logo="pln"></div>
+        <h3>PLN group</h3>
+        <ul>
+          <li>Magnetotelluric survey for PLN Geothermal, Ambon</li>
+          <li>Audio-magnetotelluric survey for PLN Enjiniring, Matenggeng</li>
+        </ul>
+      </article>
+      <article class="cl-card">
+        <div class="cl-logo" data-logo="tbu"></div>
+        <h3>PT TBU</h3>
+        <ul>
+          <li>Magnetotelluric survey, Southeast Aceh</li>
+          <li>Magnetotelluric survey, Ungaran, Semarang</li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+<section class="section section-alt" id="wall" aria-labelledby="cw-h">
+  <div class="wrap">
+    <h2 id="cw-h" class="h2-sm">Client wall by sector</h2>
+    <div class="reveal" id="clientWall"></div>
+  </div>
+</section>
+<section class="section" id="partners" aria-labelledby="pt-h">
+  <div class="wrap">
+    <h2 id="pt-h" class="h2-sm">27 international consultants we have worked with</h2>
+    <p class="lw-desc">Since the 1970s GeoACE has worked as the local partner of engineering consultants from Japan, Europe, North America and Asia, on studies, design and supervision across Indonesia.</p>
+    <ul class="logo-grid" id="partnerList"></ul>
+    <p class="funders">Projects financed by the <b>World Bank</b>, the <b>Asian Development Bank</b>, and bilateral aid through <b>OECF</b> and <b>KfW</b>.</p>
+  </div>
+</section>
+<section class="band" aria-labelledby="cband-h">
+  <div class="wrap band-in">
+    <div><h2 id="cband-h">Logos are shown for review only.</h2><p>Written permission is needed before this page goes public. Organizations without a reachable official logo are shown by name.</p></div>
+    <a class="btn btn-secondary" href="#/projects">See related projects</a>
+  </div>
+</section>
+</div>
+
+<!-- ===================== P09 CONTACT ===================== -->
+<div class="page" data-page="contact" data-title="Contact | PT Geo ACE" hidden>
+<section class="section contact" id="contact" aria-labelledby="contact-h">
+  <div class="wrap contact-grid">
+    <div class="contact-info reveal">
+      <p class="crumbs"><a href="#/">Home</a> <span aria-hidden="true">/</span> Contact</p>
+      <h1 id="contact-h" tabindex="-1">Tell us about your site.</h1>
+      <p>Share the location and scope, and our engineers will reply with an approach and next steps.</p>
+      <dl>
+        <div><dt>Head office</dt><dd>Jl. Soekarno Hatta No.&nbsp;544, Bandung 40286, Indonesia</dd></div>
+        <div><dt>Office phone</dt><dd><a href="tel:+62227504196">(022) 750&nbsp;4196</a> · <a href="tel:+62227504202">(022) 750&nbsp;4202</a></dd></div>
+        <div><dt>WhatsApp</dt><dd><a href="https://wa.me/6281394202018">+62 813-9420-2018</a></dd></div>
+        <div><dt>Email</dt><dd><a href="mailto:info@geoace.co.id">info@geoace.co.id</a></dd></div>
+        <div><dt>Company profile</dt><dd><a href="geoace-company-profile-2021.pdf" download>Download the PDF (8 MB)</a></dd></div>
+      </dl>
+    </div>
+    <div class="reveal">
+      <form id="enquiry" novalidate>
+        <div class="row-2">
+          <div class="field"><label for="f-name">Full name</label><input id="f-name" name="name" autocomplete="name" placeholder="Your name" required><div class="err" id="e-name">Please enter your name.</div></div>
+          <div class="field"><label for="f-company">Company <span class="opt">(optional)</span></label><input id="f-company" name="company" autocomplete="organization" placeholder="Company name"></div>
+        </div>
+        <div class="row-2">
+          <div class="field"><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email" placeholder="email@example.com" required><div class="err" id="e-email">Please enter a valid email, like name@company.com.</div></div>
+          <div class="field"><label for="f-phone">Phone <span class="opt">(optional)</span></label><input id="f-phone" name="phone" type="tel" autocomplete="tel" placeholder="+62"></div>
+        </div>
+        <div class="field" id="svcField"><label for="f-service">Service needed</label>
+          <div class="ss" id="svcSelect">
+            <input type="hidden" name="service" value="">
+            <button class="ss-trig" id="f-service" type="button" aria-haspopup="listbox" aria-expanded="false" aria-controls="svcMenu" aria-describedby="e-service">
+              <span class="ss-val">
+                <span class="ss-slot ph"><span class="ss-num"></span><b>Choose a service</b></span>
+                <span class="ss-slot"><span class="ss-num"></span><b></b></span>
+              </span>
+              <svg class="ss-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+            <div class="ss-menu" id="svcMenu" role="listbox" aria-label="Service needed"><i class="ss-hl"></i></div>
+          </div>
+          <div class="err" id="e-service">Please choose a service.</div>
+        </div>
+        <div class="field"><label for="f-msg">Project location and scope</label><textarea id="f-msg" name="message" required placeholder="Location, structure type, what you need from us"></textarea><div class="err" id="e-msg">Please describe your project.</div></div>
+        <button class="btn btn-primary" type="submit">Send enquiry</button>
+        <div class="form-ok" id="formOk" role="status" tabindex="-1">Your email app is opening with the enquiry addressed to info@geoace.co.id. If it does not open, email us at that address or call the office.</div>
+      </form>
+    </div>
+  </div>
+</section>
+<section class="section" id="offices" aria-labelledby="off-h">
+  <div class="wrap">
+    <h2 id="off-h" class="h2-sm">Offices</h2>
+    <ul class="offices offices-one">
+      <li><b>Head office, Bandung</b><span>Jl. Soekarno Hatta No.&nbsp;544, Bandung 40286</span><a href="https://www.google.com/maps/search/?api=1&amp;query=Jl.%20Soekarno%20Hatta%20No.%20544%20Bandung" rel="noopener">Open in Google Maps</a></li>
+    </ul>
+  </div>
+</section>
+</div>
+
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div><img class="foot-logo" src="data:image/png;base64,/*@include logo-dark.b64*/" width="537" height="61" alt="PT Geo ACE, Engineering Services Design Consultants"><p>Jl. Soekarno Hatta No.&nbsp;544, Bandung 40286</p><p><a href="tel:+62227504196">(022) 750&nbsp;4196</a> · <a href="mailto:info@geoace.co.id">info@geoace.co.id</a></p><p><a class="foot-li" href="https://www.linkedin.com/company/ptgeoace/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.72V1.72C24 .77 23.2 0 22.22 0z"/></svg><span>PT Geo ACE on LinkedIn</span></a></p></div>
+      <nav class="foot-map" aria-label="Footer sitemap"><div class="fm-col"><a class="fm-h" href="#/clients">Clients</a><ul><li><a href="#/clients/wall">Client wall by sector</a></li><li><a href="#/clients/partners">International partners</a></li></ul></div><div class="fm-col"><a class="fm-h" href="#/services">Services</a><ul><li><a href="#/services/stages">Five stages</a></li><li><a href="#/services/specialist">Specialist services</a></li></ul></div><div class="fm-col"><a class="fm-h" href="#/services/capabilities">Key Work</a><ul><li><a href="#/services/capabilities">23 tests and surveys</a></li></ul></div><div class="fm-col"><a class="fm-h" href="#/projects">Projects</a><ul><li><a href="#/projects/projExplorer">Selected projects</a></li><li><a href="#/projects/map">Project map</a></li><li><a href="#/projects/surveys">Geophysical surveys</a></li></ul></div><div class="fm-col"><a class="fm-h" href="#/equipment">Equipment</a><ul><li><a href="#/equipment/instruments">Survey instruments</a></li><li><a href="#/equipment/rigs">Drilling rigs</a></li><li><a href="#/equipment/lab">Laboratory</a></li></ul></div><div class="fm-col"><a class="fm-h" href="#/about">About</a><ul><li><a href="#/about/history">History</a></li><li><a href="#/about/story">Our story</a></li><li><a href="#/about/organisation">Organisation</a></li><li><a href="#/about/profile">Company profile</a></li></ul></div></nav>
+    </div>
+    <p class="foot-bottom">© 2026 PT Geo ACE</p>
+  </div>
+</footer>
+
+<script>
+/*@include core.js*/
+</script>
+<script>
+(function () {
+  const reduce = Motion.reduce, NS = 'http://www.w3.org/2000/svg';
+  const el = (t, a = {}) => { const n = document.createElementNS(NS, t); for (const k in a) n.setAttribute(k, a[k]); return n; };
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const TBC = '<span class="tbc" title="Not stated in the company profile">TBC</span>';
+
+  /* hero background: plays muted on load; reduced-motion readers get the still frame */
+  const hv = document.getElementById('heroVideo');
+  if (reduce) { hv.removeAttribute('autoplay'); hv.pause(); hv.classList.add('on'); }
+  else { const show = () => hv.classList.add('on'); hv.addEventListener('playing', show, { once: true }); hv.play().catch(show); }
+  contourArt(document.getElementById('geoArt'), 200, 200, 19, 9, 4);
+
+  /* filter helper: chip group with counts, live count line */
+  function filterGroup(box, countEl, groups, items, noun, onApply) {
+    let cur = 'all';
+    const mk = (key, label, n) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'filter'; b.dataset.f = key; b.setAttribute('aria-pressed', key === 'all'); b.innerHTML = `${esc(label)}<span class="n">${n}</span>`; box.append(b); return b; };
+    const btns = [mk('all', 'All', items.length)].concat(groups.map(([k, l]) => mk(k, l, items.filter(it => it.g === k).length)));
+    const apply = () => {
+      let shown = 0;
+      items.forEach(it => { const on = cur === 'all' || it.g === cur; it.node.hidden = !on; if (on) shown++; });
+      countEl.textContent = cur === 'all' ? `Showing all ${items.length} ${noun}.` : `Showing ${shown} of ${items.length} ${noun}: ${groups.find(g => g[0] === cur)[1].toLowerCase()}.`;
+      onApply && onApply(cur);
+    };
+    btns.forEach(b => b.addEventListener('click', () => { cur = b.dataset.f; btns.forEach(x => x.setAttribute('aria-pressed', x === b)); apply(); }));
+    apply();
+  }
+
+  /* capabilities (23, numbered as on geoace.co.id/2026) */
+  const capGroups = [['drill', 'Drilling and sampling'], ['insitu', 'Penetration and load tests'], ['mon', 'Monitoring and treatment'], ['gph', 'Geophysics'], ['map', 'Mapping and laboratory']];
+  const caps = [
+    ['01', 'Soil investigation and geotechnical services', 'Site programmes that combine drilling, in-situ tests and laboratory work into one ground model.', 'drill'],
+    ['02', 'Core drilling', 'Rock-core drilling and sampling with hydraulic rotary rigs, in forest, slope, river and offshore settings.', 'drill', 'ASTM D2113'],
+    ['03', 'Dutch cone penetration test (DCPT / CPT)', 'Cone resistance (qc) and sleeve friction (fs) profiles for soil strength and layering.', 'insitu', 'ASTM D3441 · SNI 2827:2008'],
+    ['04', 'Geological mapping', 'Outcrop description and strike and dip measurement for the site geology.', 'map'],
+    ['05', 'In-situ block shear test', 'Direct shear on a block in place, giving cohesion (C) and friction angle (Φ).', 'insitu'],
+    ['06', 'Plate loading test', 'Deformation and elastic modulus of foundation rock or soil.', 'insitu'],
+    ['07', 'Plate bearing test', 'Bearing capacity of foundations and pavement layers.', 'insitu'],
+    ['08', 'Inclinometer monitoring', 'Lateral ground movement in boreholes, for slopes and excavations.', 'mon'],
+    ['09', 'Soil extensometer', 'Vertical displacement and settlement monitoring.', 'mon'],
+    ['10', 'CPTu (piezocone)', 'CPT with a pressure transducer that records pore-water pressure as the cone advances.', 'insitu'],
+    ['11', 'Dynamic cone penetrometer (DCP)', 'Quick strength profile of subgrade, correlated to CBR.', 'insitu'],
+    ['12', 'Dilatometer test', 'Soil stiffness for settlement and foundation assessment.', 'insitu'],
+    ['13', 'Downhole seismic', 'P-wave and S-wave velocity profiles with depth.', 'gph'],
+    ['14', 'Ground penetrating radar (georadar)', 'Shallow subsurface imaging of layers, voids and buried objects.', 'gph'],
+    ['15', 'Gravity survey', 'Density contrasts for mapping subsurface structure.', 'gph'],
+    ['16', 'Grouting', 'Pressurized cement grouting to seal and strengthen rock foundations.', 'mon'],
+    ['17', 'Soil and rock mechanics laboratory', 'In-house testing in Bandung, processed together with field data.', 'map'],
+    ['18', 'Lugeon test', 'Water-pressure testing in rock boreholes to measure permeability.', 'mon'],
+    ['19', 'Magnetotelluric survey', 'Passive electromagnetic measurement of resistivity at depth, for geothermal and hydrocarbon targets.', 'gph'],
+    ['20', 'Resistivity survey', 'Electrical resistivity for groundwater, bedrock depth and weak zones.', 'gph'],
+    ['21', 'Seismic refraction', 'Depth to bedrock and rippability from travel-time analysis.', 'gph'],
+    ['22', 'Standard penetration test (SPT)', 'SPT N-values from split-spoon sampling in boreholes.', 'drill'],
+    ['23', 'Thermal resistivity', 'Thermal resistivity of soil, for example along buried power cable routes.', 'gph'],
+  ];
+  const capList = document.getElementById('capList');
+  const capItems = caps.map(([no, name, d, g, std]) => {
+    const li = document.createElement('li'); li.className = 'cap';
+    li.innerHTML = `<span class="no">${no}</span><div><h3>${esc(name)}</h3><p>${esc(d)}</p>${std ? `<span class="std">${esc(std)}</span>` : ''}</div>`;
+    capList.append(li); return { node: li, g };
+  });
+  filterGroup(document.getElementById('capFilters'), document.getElementById('capCount'), capGroups, capItems, 'capabilities');
+
+  /* featured projects: expand list */
+  const projects = [
+    { id: 'poigar', name: 'PLTA Poigar 2 & 3', loc: 'North Sulawesi', tag: 'Hydro', k: 'hydro', lo: 124.2, la: .9, seed: 11, svc: 'Study and planning',
+      did: 'Assessed the site potential for hydropower units 2 and 3, with preliminary design and economic analysis.' },
+    { id: 'kuantan', name: 'PLTA Kuantan', loc: 'Riau, Sumatera', tag: 'Hydro', k: 'hydro', lo: 101.6, la: -.6, seed: 23, svc: 'Study and planning',
+      did: 'Assessed hydropower potential on the Kuantan, with preliminary design and economic analysis.' },
+    { id: 'ira', name: 'PLTA Ira Lalaro', loc: 'Timor-Leste', tag: 'Hydro', k: 'hydro', lo: 127.1, la: -8.6, seed: 37, svc: 'Study and planning',
+      did: 'Assessed hydropower potential at Lake Ira Lalaro, with preliminary design and economic analysis.' },
+    { id: 'jatigede', name: 'Jatigede Irrigation Project', loc: 'Sumedang, West Java', tag: 'Water', k: 'hydro', lo: 108.1, la: -6.85, seed: 41, svc: 'Study and planning',
+      did: 'Studied the water resources potential and prepared preliminary design for the irrigation scheme.' },
+    { id: 'tilong', name: 'Tilong Dam', loc: 'Kupang, East Nusa Tenggara', tag: 'Water', k: 'hydro', lo: 123.75, la: -10.05, seed: 53, svc: 'Construction supervision',
+      did: 'Supervised construction of the dam for irrigation and water supply.', client: 'In association with Nippon Koei Co., Ltd.' },
+    { id: 'benanain', name: 'Benanain Weir', loc: 'East Nusa Tenggara', tag: 'Water', k: 'hydro', lo: 124.9, la: -9.45, seed: 59, svc: 'Construction supervision',
+      did: 'Supervised construction of the weir for irrigation.', client: 'In association with Nippon Koei Co., Ltd.' },
+    { id: 'tiukulit', name: 'Tiu Kulit Dam', loc: '', tag: 'Water', k: 'hydro', seed: 61, svc: 'Excavation and grouting',
+      did: 'Carried out excavation and grouting works for the dam foundation.' },
+    { id: 'cisokan', name: 'Upper Cisokan Pumped Storage HEPP', loc: 'West Java', tag: 'Hydro', k: 'hydro', lo: 107.2, la: -6.95, seed: 67, svc: 'Drilling and geophysics',
+      did: 'Drilling works for the hydropower site, and a resistivity geoelectric survey for the access road with Sinotech.', client: 'Sinotech (access road survey)' },
+    { id: 'kolondom', name: 'Kolondom Hydroelectric Power Project', loc: '', tag: 'Hydro', k: 'hydro', seed: 71, svc: 'Engineering design',
+      did: 'Prepared the layout and cross-sections of the powerhouse.' },
+    { id: 'sambas', name: 'Singkawang–Sambas transmission line', loc: 'West Kalimantan', tag: '150 kV', k: 'tl', lo: 109.1, la: 1.1, seed: 79, svc: 'Engineering design',
+      did: 'Produced the conductor sagging design for the 150 kV line.' },
+  ];
+  /* geophysical surveys (15, from the company profile) */
+  const geo = [
+    ['Magnetotelluric survey', 'PLN Geothermal', 'Ambon', 'mt', 128.18, -3.69],
+    ['Geophysical exploration', 'Ministry of Energy and Mineral Resources (ESDM)', 'Batu, Malang', 'oth', 112.52, -7.87],
+    ['Geophysical exploration for geothermal investigation', 'Nippon Koei Co., Ltd.', 'East Nusa Tenggara', 'oth', 121.0, -8.6],
+    ['Magnetotelluric survey, hydrocarbon observation', 'PT Noras Nusantara', 'Sulawesi', 'mt', null, null],
+    ['Micro-earthquake observation', 'PT North Sumatera Hydro Energi', 'Batang Toru', 'seis', 99.07, 1.5],
+    ['Georadar survey', 'Takenaka Doboku Indonesia', 'Patuha', 'oth', 107.4, -7.16],
+    ['Seismograph survey', 'PT Lubu Hydro Energy', 'Pasaman', 'seis', 100.1, .2],
+    ['Audio-magnetotelluric survey for disposal area', 'PT Recsalog', 'Batu Hijau', 'mt', 116.87, -8.97],
+    ['Gravity survey', 'Lemigas', 'Palembang', 'oth', 104.75, -2.98],
+    ['Magnetotelluric survey', 'PT TBU', 'Southeast Aceh', 'mt', 97.8, 3.4],
+    ['Resistivity geoelectric survey for access road', 'Sinotech', 'Upper Cisokan', 'oth', 107.3, -7.05],
+    ['Micro-earthquake observation', 'BBWS Cirebon', 'Cipanas, Sumedang', 'seis', 108.0, -6.75],
+    ['Audio-magnetotelluric survey', 'PLN Enjiniring', 'Matenggeng', 'mt', 108.85, -7.33],
+    ['Seismograph survey', 'Hyundai', 'Nokan, Bengkulu', 'seis', 102.3, -3.8],
+    ['Magnetotelluric survey', 'PT TBU', 'Ungaran, Semarang', 'mt', 110.35, -7.15],
+  ];
+  const mname = { mt: 'MT', seis: 'Seismic', oth: 'Other' };
+
+  /* map + morph tooltip */
+  const map = document.getElementById('mapSvg'), box = document.getElementById('mapBox'), tipEl = document.getElementById('mapTip');
+  const X = lon => (lon - 94) * 19.17, Y = lat => (7 - lat) * 20;
+  const grat = el('g', { class: 'grat', 'aria-hidden': 'true' });
+  for (let lon = 95; lon <= 140; lon += 5) { grat.append(el('line', { x1: X(lon), y1: 0, x2: X(lon), y2: 340 })); const t = el('text', { x: X(lon) + 4, y: 354 }); t.textContent = lon + '°E'; grat.append(t); }
+  for (let lat = 5; lat >= -10; lat -= 5) { grat.append(el('line', { x1: 0, y1: Y(lat), x2: 920, y2: Y(lat) })); const t = el('text', { x: 4, y: Y(lat) - 4 }); t.textContent = lat === 0 ? '0°' : Math.abs(lat) + (lat > 0 ? '°N' : '°S'); grat.append(t); }
+  map.append(grat);
+  [['Sumatera', 99, -2.5], ['Jawa', 110.5, -8.8], ['Kalimantan', 113.5, 1], ['Sulawesi', 120.5, -3], ['Papua', 136.5, -4], ['Nusa Tenggara', 118, -10.4]].forEach(([n, lo, la]) => {
+    const t = el('text', { x: X(lo), y: Y(la), class: 'island', 'text-anchor': 'middle', 'aria-hidden': 'true' }); t.textContent = n; map.append(t);
+  });
+  const pts = projects.filter(p => p.lo).map(p => ({ n: p.name, d: p.tag, k: p.k, lo: p.lo, la: p.la, loc: p.loc }))
+    .concat(geo.filter(g => g[4]).map(g => ({ n: g[0], d: g[1], k: 'geo', lo: g[4], la: g[5], loc: g[2] })))
+    .concat([
+      { n: 'Head office, Bandung', d: '', k: 'office', lo: 107.6, la: -6.9, loc: 'Bandung' },
+      { n: 'Jakarta office', d: '', k: 'office', lo: 106.8, la: -6.2, loc: 'Jakarta' },
+      { n: 'Pekanbaru office', d: '', k: 'office', lo: 101.45, la: .5, loc: 'Pekanbaru' },
+      { n: 'Makassar office', d: '', k: 'office', lo: 119.4, la: -5.15, loc: 'Makassar' },
+    ]);
+  const labels = [], markers = [];
+  pts.forEach(p => {
+    const x = X(p.lo), y = Y(p.la);
+    const g = el('g', { class: 'marker k-' + p.k, tabindex: 0, role: 'button', 'data-k': p.k, 'aria-label': `${p.n}${p.d ? ', ' + p.d : ''}, ${p.loc}` });
+    g.append(el('circle', { class: 'hit', cx: x, cy: y, r: 14 }), el('circle', { class: 'ring', cx: x, cy: y, r: 12 }), el('circle', { class: 'dot', cx: x, cy: y, r: 6.5 }));
+    map.append(g); markers.push(g);
+    const lab = document.createElement('span'); lab.className = 'mt-lab'; lab.innerHTML = '<span></span><kbd></kbd>';
+    // short label so the tooltip fits the map: surveys = place + client chip, projects = name + sector chip
+    lab.firstChild.textContent = p.k === 'geo' ? p.loc : p.n;
+    lab.lastChild.textContent = p.k === 'office' ? '' : p.d;
+    tipEl.append(lab); labels.push(lab);
+  });
+  const sc = () => map.clientWidth / 920;
+  const tip = morphTooltip({ box, tip: tipEl, tail: document.getElementById('mapTail'), labels, gap: 16, anchors: pts.map(p => () => ({ x: X(p.lo) * sc(), y: Y(p.la) * sc() })) });
+  const live = document.getElementById('mapLive');
+  const point = i => { tip.point(i); live.textContent = markers[i].getAttribute('aria-label'); };
+  markers.forEach((m, i) => {
+    m.addEventListener('pointerenter', () => point(i));
+    m.addEventListener('focus', () => point(i));
+    m.addEventListener('blur', () => tip.leave());
+    m.addEventListener('click', () => point(i));
+    m.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); point(i); } if (e.key === 'Escape') tip.leave(true); });
+  });
+  map.addEventListener('pointerleave', () => tip.leave());
+  const mapBtns = [...document.querySelectorAll('#mapFilters .filter')];
+  mapBtns.forEach(b => b.addEventListener('click', () => {
+    mapBtns.forEach(x => x.setAttribute('aria-pressed', x === b));
+    const f = b.dataset.f;
+    markers.forEach((m, i) => {
+      const hide = f !== 'all' && m.dataset.k !== f;
+      m.classList.toggle('hidden', hide); m.setAttribute('tabindex', hide ? -1 : 0); m.setAttribute('aria-hidden', hide);
+      if (hide && tip.current === i) tip.leave(true);
+    });
+  }));
+
+  /* logo walls: official logos where available (see src/logos.json for sources), names otherwise */
+  const LOGOS = /*@include logos.json*/;
+  const tile = ([name, key, note]) => {
+    const li = document.createElement('li'); li.className = 'logo-tile';
+    const lg = key && LOGOS[key];
+    // the visible caption names the organization, so the image itself is decorative (alt="")
+    li.innerHTML = lg
+      ? `<div class="mark has-img${lg.dark ? ' dark' : ''}"><img src="${lg.src}" alt="" loading="lazy" decoding="async"></div><div class="lt-cap">${esc(name)}${note ? `<small>${esc(note)}</small>` : ''}</div>`
+      : `<div class="mark slot"><span class="word">${esc(name)}</span></div>${note ? `<div class="lt-cap"><small>${esc(note)}</small></div>` : ''}`;
+    return li;
+  };
+  const clientGroups = [
+    ['Energy and resources', 'State and private developers in geothermal, hydropower, oil and gas. For them we run geophysical surveys, drilling and site investigation, from first exploration to design data.', [['PLN Geothermal', 'pln', 'Now PLN Indonesia Geothermal'], ['PLN Enjiniring', 'pln', 'PLN group'], ['PT North Sumatera Hydro Energy', 'nshe'], ['PT Lubu Hydro Energy', 'lubu'], ['PT TBU', 'tbu'], ['PT Noras Nusantara', 'noras'], ['PT Recsalog']]],
+    ['Contractors and consultants', 'Engineering firms and contractors who bring us in for ground investigation, testing and supervision support on their own projects.', [['Nippon Koei Co., Ltd.', 'nippon-koei'], ['Sinotech Engineering Consultants', 'sinotech'], ['Takenaka Doboku Indonesia', 'takenaka'], ['Hyundai', 'hyundai']]],
+    ['Government and agencies', 'Historical relationships include directorates responsible for water resources, housing and regional planning, roads, oil and gas, electricity, agriculture, forestry, land, transmigration and development planning.', [['Ministry of Energy and Mineral Resources', 'esdm'], ['Directorate General of Oil and Gas', 'esdm', 'Ministry of Energy and Mineral Resources'], ['Lemigas', 'lemigas'], ['Ministry of Public Works', 'pu', 'Water resources, housing, highways'], ['BBWS Cirebon', 'pu', 'Ministry of Public Works'], ['Ministry of Agriculture', 'pertanian'], ['Ministry of Forestry', 'kehutanan'], ['Ministry of Transmigration', 'transmigrasi'], ['National Land Agency (ATR/BPN)', 'atrbpn'], ['BAPPEDA', null, 'Regional planning agencies']]],
+    ['Universities', 'Bandung Institute of Technology, Padjadjaran University and IPB University are named in the company profile, for research cooperation and laboratory work.', [['Institut Teknologi Bandung', 'itb'], ['IPB University', 'ipb'], ['Universitas Padjadjaran', 'unpad']]],
+  ];
+  const wall = document.getElementById('clientWall');
+  clientGroups.forEach(([title, desc, items]) => {
+    const g = document.createElement('div'); g.className = 'lw-group';
+    g.innerHTML = `<h3>${esc(title)}</h3><p class="lw-desc">${esc(desc)}</p>`;
+    const ul = document.createElement('ul'); ul.className = 'logo-grid';
+    items.forEach(it => ul.append(tile(it)));
+    g.append(ul); wall.append(g);
+  });
+  // 27 international consultants, in company-profile order
+  [['JICA', 'jica'], ['NEWJEC', 'newjec'], ['Nippon Koei', 'nippon-koei'], ['Pacific Consultants International (PCI)'], ['TEPSCO', 'tepsco'], ['Euroconsult'], ['Motor Columbus'], ['Agricultural Development Corporation (ADC)'], ['CECI'], ['Bechtel International', 'bechtel'], ['Binnie & Partners'], ['Engineering Consultants Inc. (ECI)'], ['Ewbank Preece'], ['Halcrow'], ['LG Mouchel & Partners'], ['Scott & Murphy Consulting Group'], ['Sir M. MacDonald & Partners'], ['Agrar- und Hydrotechnik'], ['Hochtief AG', 'hochtief'], ['Hochtief International', 'hochtief', 'HOCHTIEF group'], ['Lahmeyer International'], ['Coyne et Bellier'], ['ELC Electroconsult', 'elc'], ['SMEC', 'smec'], ['Dansk Geoteknik'], ['Lavalin International'], ['Crippen Consultants']]
+    .forEach(it => document.getElementById('partnerList').append(tile(it)));
+
+/*@include router.js*/
+/*@include motion2.js*/
+/*@include dec4.js*/
+/*@include dec5.js*/
+/*@include i18n.js*/
+  /* service select */
+  const services = ['Reconnaissance survey', 'Study and planning', 'Survey and investigation', 'Engineering design', 'Supervision and construction management', 'Geoscience study', 'Water resources and environment', 'Other or not sure'];
+  const menu = document.getElementById('svcMenu');
+  services.forEach((s, i) => {
+    const o = document.createElement('div'); o.className = 'ss-opt'; o.id = 'svc-' + i; o.setAttribute('role', 'option'); o.setAttribute('aria-selected', 'false');
+    o.innerHTML = `<span class="ss-num">${i < 7 ? '0' + (i + 1) : '··'}</span><b></b><svg class="ss-tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>`;
+    o.querySelector('b').textContent = s; menu.append(o);
+  });
+  const svcField = document.getElementById('svcField');
+  const svc = springSelect(document.getElementById('svcSelect'), { onChange: () => svcField.classList.remove('invalid') });
+
+  /* reveal, counters, timeline */
+  const countUp = n => {
+    const end = +n.dataset.count;
+    if (reduce) { n.textContent = end; return; }
+    const t0 = performance.now();
+    const f = t => { const k = Math.min(1, (t - t0) / 800); n.textContent = Math.round(end * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(f); };
+    requestAnimationFrame(f);
+  };
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return; io.unobserve(e.target);
+    if (e.target.classList.contains('proof')) e.target.querySelectorAll('[data-count]').forEach(countUp); else e.target.classList.add('in');
+  }), { threshold: .15 });
+  document.querySelectorAll('.reveal').forEach(n => reduce ? n.classList.add('in') : io.observe(n));
+  io.observe(document.querySelector('.proof'));
+  const tlWrap = document.getElementById('tlWrap');
+  const line = document.createElement('span'); line.className = 'tl-line'; line.setAttribute('aria-hidden', 'true');
+  const fill = document.createElement('span'); fill.className = 'tl-fill'; fill.setAttribute('aria-hidden', 'true');
+  tlWrap.prepend(line, fill);
+  const tlIO = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { tlWrap.classList.add('tl-in'); tlIO.disconnect(); } }), { threshold: .3 });
+  tlIO.observe(tlWrap);
+
+  /* header + menu */
+  const header = document.querySelector('.site-header');
+  const onScroll = () => header.classList.toggle('scrolled', scrollY > 80);
+  addEventListener('scroll', onScroll, { passive: true }); onScroll();
+  const btn = document.getElementById('menuBtn'), links = document.getElementById('navLinks');
+  const setMenu = o => { links.classList.toggle('open', o); btn.setAttribute('aria-expanded', o); btn.setAttribute('aria-label', o ? 'Close menu' : 'Open menu'); };
+  btn.addEventListener('click', () => setMenu(!links.classList.contains('open')));
+  links.addEventListener('click', e => { if (e.target.tagName === 'A') setMenu(false); });
+  addEventListener('keydown', e => { if (e.key === 'Escape' && links.classList.contains('open')) { setMenu(false); btn.focus(); } });
+
+  /* form */
+  const form = document.getElementById('enquiry');
+  const checks = {
+    name: () => form.elements.name.value.trim() !== '',
+    email: () => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.elements.email.value.trim()),
+    message: () => form.elements.message.value.trim() !== '',
+    service: () => svc.value !== '',
+  };
+  const fieldOf = n => (n === 'service' ? svcField : form.elements[n].closest('.field'));
+  const check = n => { const ok = checks[n](); fieldOf(n).classList.toggle('invalid', !ok); (n === 'service' ? document.getElementById('f-service') : form.elements[n]).setAttribute('aria-invalid', !ok); return ok; };
+  ['name', 'email', 'message'].forEach(n => {
+    const c = form.elements[n];
+    c.setAttribute('aria-describedby', { name: 'e-name', email: 'e-email', message: 'e-msg' }[n]);
+    c.addEventListener('blur', () => { if (c.value) check(n); });
+    c.addEventListener('input', () => { if (fieldOf(n).classList.contains('invalid')) check(n); });
+  });
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    const bad = ['name', 'email', 'service', 'message'].filter(n => !check(n));
+    if (bad.length) { bad[0] === 'service' ? svc.focus() : form.elements[bad[0]].focus(); return; }
+    const v = n => form.elements[n].value.trim();
+    const body = `Name: ${v('name')}\nCompany: ${v('company')}\nEmail: ${v('email')}\nPhone: ${v('phone')}\nService: ${svc.value}\n\n${v('message')}`;
+    const ok = document.getElementById('formOk'); ok.classList.add('show'); ok.focus();
+    location.href = 'mailto:info@geoace.co.id?subject=' + encodeURIComponent('Project enquiry: ' + svc.value) + '&body=' + encodeURIComponent(body);
+  });
+})();
+</script>
+</body>
+</html>
