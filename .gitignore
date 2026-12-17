@@ -1,0 +1,8 @@
+# local build of the review prototype (regenerate with: python3 build.py)
+dist/
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

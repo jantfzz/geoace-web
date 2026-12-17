@@ -344,19 +344,21 @@ footer{background:var(--foot);color:#B9C0C5;padding:var(--s-6) 0 var(--s-4);font
     </a>
     <nav aria-label="Main">
       <ul class="nav-links" id="navLinks">
-        <li><a href="#/clients" data-nav="clients">Clients</a></li>
         <li><a href="#/services" data-nav="services">Services</a></li>
-        <li><a href="#/services/capabilities" data-nav="capabilities">Key Work</a></li>
         <li><a href="#/projects" data-nav="projects">Projects</a></li>
+        <li><a href="#/clients" data-nav="clients">Clients</a></li>
         <li><a href="#/equipment" data-nav="equipment">Equipment</a></li>
         <li><a href="#/about" data-nav="about">About</a></li>
-        <li><a href="#/contact" data-nav="contact">Contact</a></li>
+        <li><a href="#/home/get-in-touch" data-nav="contact">Contact</a></li>
       </ul>
     </nav>
     <div class="nav-end">
-      <div class="lang" role="group" aria-label="Language">
-        <button type="button" class="lang-btn" data-lang="en" aria-pressed="true" aria-label="Switch the site to English"><svg viewBox="0 0 60 30" aria-hidden="true"><clipPath id="ukc"><path d="M0 0v30h60V0z"/></clipPath><clipPath id="ukt"><path d="M30 15h30v15zv15H0zH0V0zV0h30z"/></clipPath><g clip-path="url(#ukc)"><path d="M0 0v30h60V0z" fill="#012169"/><path d="M0 0l60 30m0-30L0 30" stroke="#fff" stroke-width="6"/><path d="M0 0l60 30m0-30L0 30" clip-path="url(#ukt)" stroke="#C8102E" stroke-width="4"/><path d="M30 0v30M0 15h60" stroke="#fff" stroke-width="10"/><path d="M30 0v30M0 15h60" stroke="#C8102E" stroke-width="6"/></g></svg><span>EN</span></button>
-        <button type="button" class="lang-btn" data-lang="id" aria-pressed="false" aria-label="Switch the site to Indonesian"><svg viewBox="0 0 30 20" aria-hidden="true"><path fill="#CE1126" d="M0 0h30v10H0z"/><path fill="#fff" d="M0 10h30v10H0z"/></svg><span>ID</span></button>
+      <div class="lang-menu" id="langMenu">
+        <button type="button" class="lang-trigger" id="langBtn" aria-haspopup="menu" aria-expanded="false" aria-controls="langList" aria-label="Choose language, currently English"><svg class="lang-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.9 5.6 3.9 9s-1.3 6.4-3.9 9c-2.6-2.6-3.9-5.6-3.9-9s1.3-6.4 3.9-9z"/></svg><span class="lang-cur" aria-hidden="true">EN</span><svg class="lang-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+        <ul class="lang-list" id="langList" role="menu" aria-labelledby="langBtn" hidden>
+          <li role="none"><button type="button" role="menuitemradio" class="lang-btn" data-lang="en" aria-checked="true" tabindex="-1"><span class="lang-code">EN</span><span class="lang-name" data-no-i18n>English</span></button></li>
+          <li role="none"><button type="button" role="menuitemradio" class="lang-btn" data-lang="id" aria-checked="false" tabindex="-1"><span class="lang-code">ID</span><span class="lang-name" data-no-i18n>Bahasa Indonesia</span></button></li>
+        </ul>
       </div>
       <button class="theme-btn" id="themeBtn" type="button" aria-label="Switch to light mode">
         <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>
@@ -392,9 +394,13 @@ footer{background:var(--foot);color:#B9C0C5;padding:var(--s-6) 0 var(--s-4);font
 </section>
 
 <div class="proof" aria-label="Key facts">
-  <div class="wrap proof3">
+  <div class="wrap proof3 proof6">
+    <div class="pf"><span class="ast" aria-hidden="true">*</span><div class="stat-num"><span id="pfYears" data-count="55">55</span></div><div class="stat-label">Years in the field, since 23 July 1971</div></div>
     <div class="pf"><span class="ast" aria-hidden="true">*</span><div class="stat-num"><span data-count="27">27</span></div><div class="stat-label">International consultants we have worked with</div></div>
-    <div class="pf"><span class="ast" aria-hidden="true">*</span><div class="stat-num"><span data-count="23">23</span></div><div class="stat-label">Field and laboratory capabilities</div></div>
+    <div class="pf"><span class="ast" aria-hidden="true">*</span><div class="stat-num"><span data-count="4">4</span></div><div class="stat-label">International funders on our projects: World Bank, ADB, OECF and KfW</div></div>
+    <div class="pf"><span class="ast" aria-hidden="true">*</span><div class="stat-num"><span data-count="23">23</span></div><div class="stat-label">Field and laboratory tests done by our own crews</div></div>
+    <div class="pf"><span class="ast" aria-hidden="true">*</span><div class="stat-num"><span data-count="400">400</span><small>m</small></div><div class="stat-label">Drilling depth reached by our own rigs</div></div>
+    <div class="pf"><span class="ast" aria-hidden="true">*</span><div class="stat-num"><span data-count="2">2</span></div><div class="stat-label">Countries worked in: Indonesia and Timor-Leste</div></div>
     <div class="pf pf-q"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M7.8 12.3l2.8 2.8 5.6-5.8"/></svg><p>Quality: Lloyd's Register Quality Assurance mark with UKAS accreditation<small>As shown in the 2021 company profile.</small></p></div>
   </div>
 </div>
@@ -469,7 +475,7 @@ footer{background:var(--foot);color:#B9C0C5;padding:var(--s-6) 0 var(--s-4);font
   <div class="wrap">
     <div class="section-head reveal">
       <div><p class="kicker">Highlights</p><h2 id="hl-h">Project activities in the field.</h2></div>
-      <p>Select a slide to read what the work involved. Slides move on every 5 seconds.</p>
+      <p>Select a slide to read what the work involved.</p>
     </div>
     <div class="hl" id="hl" role="region" aria-roledescription="carousel" aria-label="Highlight projects">
       <div class="hl-view"><ul class="hl-track" id="hlTrack" aria-live="off"></ul></div>
@@ -494,7 +500,7 @@ footer{background:var(--foot);color:#B9C0C5;padding:var(--s-6) 0 var(--s-4);font
       <ul class="feat-list" id="featList"></ul>
       <a class="map-teaser" href="#/projects" aria-label="Open the project map">
         <div class="mt-art" id="mapTeaser" aria-hidden="true"></div>
-        <span class="mt-cap">Project and office map <span aria-hidden="true">→</span></span>
+        <span class="mt-cap">Project map <span aria-hidden="true">→</span></span>
       </a>
     </div>
   </div>
@@ -517,7 +523,6 @@ footer{background:var(--foot);color:#B9C0C5;padding:var(--s-6) 0 var(--s-4);font
     <div class="ov reveal" id="ov">
       <div class="ov-map" id="ovMap"></div>
       <aside class="ov-card" aria-live="polite">
-        <p class="ov-step"></p>
         <h3 class="ov-name"></h3>
         <p class="ov-loc"></p>
         <p class="ov-did"></p>
@@ -526,6 +531,31 @@ footer{background:var(--foot);color:#B9C0C5;padding:var(--s-6) 0 var(--s-4);font
       </aside>
       <ol class="ov-stops" aria-label="Stops on the route"></ol>
     </div>
+  </div>
+</section>
+
+<!-- H6b news -->
+<section class="section news-sec" aria-labelledby="nw-h">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div><p class="kicker">News</p><h2 id="nw-h">Geo ACE in the news.</h2></div>
+    </div>
+    <article class="news-card reveal">
+      <div class="news-text">
+        <p class="news-meta"><time datetime="2026-09-24">24 September 2026</time> · IncomeNews · Harian SIB</p>
+        <h3>Site investigation for the 500 MW Sumatera Pumped Storage hydropower plant</h3>
+        <p>PLN UIP SBU met the Pematang Siantar forest management unit in Simalungun, North Sumatra, to prepare the feasibility-stage site investigation. PT Geo ACE is the implementing partner for the drilling and CPT work, including points inside protected forest, with our site manager on the coordination team.</p>
+        <p class="news-src">Read the coverage:</p>
+        <ul class="news-links">
+          <li><a href="https://www.incomenews.id/2026/09/pln-uip-sbu-koordinasikan-studi-awal.html" target="_blank" rel="noopener">IncomeNews<span class="sr-only"> (opens in a new tab)</span> <span aria-hidden="true">↗</span></a></li>
+          <li><a href="https://www.hariansib.com/Medan-Sekitarnya/450334/pln-uip-sbu-koordinasi-dengan-kph-pematangsiantar-siapkan-studi-awal-plta-pumped-storage-500-mw" target="_blank" rel="noopener">Harian SIB<span class="sr-only"> (opens in a new tab)</span> <span aria-hidden="true">↗</span></a></li>
+        </ul>
+      </div>
+      <figure class="news-fig">
+        <img data-photo="forest-drill" alt="Geo ACE drilling platform built on steep forested ground" width="800" height="600" loading="lazy">
+        <figcaption>Geo ACE drilling on forested ground. Illustration from an earlier project.</figcaption>
+      </figure>
+    </article>
   </div>
 </section>
 
@@ -550,7 +580,9 @@ footer{background:var(--foot);color:#B9C0C5;padding:var(--s-6) 0 var(--s-4);font
         <div class="field"><label for="hf-email">Email</label><input id="hf-email" name="email" type="email" autocomplete="email" placeholder="email@example.com" required><div class="err">Please enter a valid email, like name@company.com.</div></div>
       </div>
       <div class="field"><label for="hf-msg">Project location and scope</label><textarea id="hf-msg" name="message" required placeholder="Location, structure type, what you need from us"></textarea><div class="err">Please describe your project.</div></div>
-      <div class="hc-actions">
+      <div class="field human-check" data-human><label for="hf-check">Quick check, to keep out spam robots: <span class="hq" data-no-i18n>What is 4 plus 3?</span></label><input id="hf-check" name="check" inputmode="numeric" autocomplete="off" maxlength="3" required aria-describedby="hf-check-err"><div class="err" id="hf-check-err">That answer is not right. Please answer the new question.</div></div>
+        <div class="hp" aria-hidden="true"><label for="hf-web">Leave this field empty</label><input id="hf-web" name="_gotcha" tabindex="-1" autocomplete="off"></div>
+        <div class="hc-actions">
         <button class="btn btn-primary mag-btn" type="submit"><span class="mag-lbl">Send enquiry<i class="arr" aria-hidden="true"></i></span></button>
         <a class="hc-more" href="#/contact">Full form with service choice</a>
       </div>
@@ -579,7 +611,7 @@ footer{background:var(--foot);color:#B9C0C5;padding:var(--s-6) 0 var(--s-4);font
         <li><span class="yr">1976</span><p>Becomes PT Geo ACE on 23 July.</p></li>
         <li><span class="yr">1980s</span><p>Significant growth and work with international consultants.</p></li>
         <li><span class="yr">1990s</span><p>Strategy shifts to permanent staff and reliable working groups.</p></li>
-        <li><span class="yr">Today</span><p>Head office in Bandung; offices in Jakarta, Pekanbaru and Makassar.</p></li>
+        <li><span class="yr">Today</span><p>Head office and laboratory in Bandung, serving projects across Indonesia and Timor-Leste.</p></li>
       </ol>
     </div>
   </div>
@@ -608,7 +640,7 @@ footer{background:var(--foot);color:#B9C0C5;padding:var(--s-6) 0 var(--s-4);font
           <div class="st-text marker-text" data-marker>
             <p class="st-k">How we work today</p>
             <p>The long crisis led management to change its business strategy: making our permanent staff work more effectively and <span data-mark="underline">forming reliable groups</span> to support our operations. Supported by reliable, professional staff, our scope of work today covers geological and geotechnical survey, topographic survey, civil design and planning, environmental impact assessment, and mineral and mining survey.</p>
-            <p>To support our work in the field, we own our field equipment and a <span data-mark="circle">complete</span> soil mechanics laboratory, so we can finish every job quickly and precisely, under tight quality control. Our head office is at Jl.&nbsp;Soekarno Hatta 544, Bandung, with branch and liaison offices in Jakarta, Pekanbaru and Makassar.</p>
+            <p>To support our work in the field, we own our field equipment and a <span data-mark="circle">complete</span> soil mechanics laboratory, so we can finish every job quickly and precisely, under tight quality control. Our head office is at Jl.&nbsp;Soekarno Hatta 544, Bandung.</p>
           </div>
           <div class="st-photos st-one">
             <figure><img data-photo="story-2" alt="Drilling crew working inside a lit underground tunnel" loading="lazy"><figcaption>Drilling inside an underground gallery</figcaption></figure>
@@ -646,6 +678,17 @@ footer{background:var(--foot);color:#B9C0C5;padding:var(--s-6) 0 var(--s-4);font
         </li>
       </ul>
     </div>
+    <div class="bod reveal" aria-labelledby="bod-h">
+      <h3 id="bod-h" class="bod-h">Our leadership</h3>
+      <p class="bod-group">Board of Commissioners</p>
+      <ul class="bod-grid"><li class="bod-card"><figure><img data-photo="bod-bc1" alt="Portrait of Ir. Johnny Rachmawan, M.M." width="640" height="800" loading="lazy"></figure><h4 data-no-i18n>Ir. Johnny Rachmawan, M.M.</h4><p>President Commissioner</p></li><li class="bod-card"><figure><img data-photo="bod-bc2" alt="Portrait of Iman Son Nadi, S.H." width="640" height="800" loading="lazy"></figure><h4 data-no-i18n>Iman Son Nadi, S.H.</h4><p>Commissioner</p></li></ul>
+      <p class="bod-group">Board of Directors</p>
+      <ul class="bod-grid"><li class="bod-card"><figure><img data-photo="bod-pd" alt="Portrait of Dr. Tonny Lesmana, S.T., M.T." width="640" height="800" loading="lazy"></figure><h4 data-no-i18n>Dr. Tonny Lesmana, S.T., M.T.</h4><p>President Director</p></li><li class="bod-card"><figure><img data-photo="bod-d0" alt="Portrait of Ir. Vidia Geani Noorhajati" width="640" height="800" loading="lazy"></figure><h4 data-no-i18n>Ir. Vidia Geani Noorhajati</h4><p>Finance Director</p></li><li class="bod-card"><figure><img data-photo="bod-d1" alt="Portrait of Mulkanul Hikmi, S.T., M.T." width="640" height="800" loading="lazy"></figure><h4 data-no-i18n>Mulkanul Hikmi, S.T., M.T.</h4><p>Technical Director I, Geological and Planning</p></li><li class="bod-card"><figure><img data-photo="bod-d2" alt="Portrait of R. Rudy Mulranto, S.T., M.T." width="640" height="800" loading="lazy"></figure><h4 data-no-i18n>R. Rudy Mulranto, S.T., M.T.</h4><p>Technical Director II, Geoscience and Survey</p></li></ul>
+    </div>
+    <figure class="oc-team reveal">
+      <img data-photo="lead-team" alt="The six members of the Boards of Commissioners and Directors of PT Geo ACE together in a studio" width="1280" height="791" loading="lazy">
+      <figcaption>The Boards of Commissioners and Directors of PT Geo ACE.</figcaption>
+    </figure>
     <div class="reveal oc-members">
         <h2 id="memberships" class="h2-sm">Professional organizations</h2>
         <p class="note" style="margin:0 0 var(--s-3)">15 memberships, as listed in the 2021 company profile.</p>
@@ -782,10 +825,10 @@ footer{background:var(--foot);color:#B9C0C5;padding:var(--s-6) 0 var(--s-4);font
           <button class="filter" type="button" aria-pressed="false" data-f="hydro">Hydropower and water</button>
           <button class="filter" type="button" aria-pressed="false" data-f="geo">Geophysics</button>
           <button class="filter" type="button" aria-pressed="false" data-f="tl">Transmission</button>
-          <button class="filter" type="button" aria-pressed="false" data-f="office">Offices</button>
+          <button class="filter" type="button" aria-pressed="false" data-f="office">Head office</button>
         </div>
         <div class="map-box" id="mapBox">
-          <svg id="mapSvg" viewBox="0 0 920 360" role="group" aria-label="Map of project, survey and office locations, Indonesia and Timor-Leste"></svg>
+          <svg id="mapSvg" viewBox="0 0 920 360" role="group" aria-label="Map of project and survey locations and the Bandung head office, Indonesia and Timor-Leste"></svg>
           <i class="mt-tail" id="mapTail"></i>
           <div class="mt-tip" id="mapTip" role="tooltip"></div>
         </div>
@@ -886,7 +929,7 @@ footer{background:var(--foot);color:#B9C0C5;padding:var(--s-6) 0 var(--s-4);font
     <p class="crumbs"><a href="#/">Home</a> <span aria-hidden="true">/</span> Clients and partners</p>
     <h1 tabindex="-1">Trusted by utilities, ministries and international engineers.</h1>
     <p class="lead">Repeat work is the clearest proof. These are the organizations named in our company profile, with the work we did for each.</p>
-    <ul class="jump"><li><a href="#/clients/wall">Client wall by sector</a></li><li><a href="#/clients/partners">International partners</a></li></ul>
+    <ul class="jump"><li><a href="#/clients/wall">Our Client</a></li><li><a href="#/clients/partners">International partners</a></li></ul>
   </div>
 </section>
 <section class="section" aria-labelledby="ch-h">
@@ -923,7 +966,7 @@ footer{background:var(--foot);color:#B9C0C5;padding:var(--s-6) 0 var(--s-4);font
 </section>
 <section class="section section-alt" id="wall" aria-labelledby="cw-h">
   <div class="wrap">
-    <h2 id="cw-h" class="h2-sm">Client wall by sector</h2>
+    <h2 id="cw-h" class="h2-sm">Our Client</h2>
     <div class="reveal" id="clientWall"></div>
   </div>
 </section>
@@ -984,6 +1027,8 @@ footer{background:var(--foot);color:#B9C0C5;padding:var(--s-6) 0 var(--s-4);font
           <div class="err" id="e-service">Please choose a service.</div>
         </div>
         <div class="field"><label for="f-msg">Project location and scope</label><textarea id="f-msg" name="message" required placeholder="Location, structure type, what you need from us"></textarea><div class="err" id="e-msg">Please describe your project.</div></div>
+        <div class="field human-check" data-human><label for="f-check">Quick check, to keep out spam robots: <span class="hq" data-no-i18n>What is 4 plus 3?</span></label><input id="f-check" name="check" inputmode="numeric" autocomplete="off" maxlength="3" required aria-describedby="f-check-err"><div class="err" id="f-check-err">That answer is not right. Please answer the new question.</div></div>
+        <div class="hp" aria-hidden="true"><label for="f-web">Leave this field empty</label><input id="f-web" name="_gotcha" tabindex="-1" autocomplete="off"></div>
         <button class="btn btn-primary" type="submit">Send enquiry</button>
         <div class="form-ok" id="formOk" role="status" tabindex="-1">Your email app is opening with the enquiry addressed to info@geoace.co.id. If it does not open, email us at that address or call the office.</div>
       </form>
@@ -992,7 +1037,7 @@ footer{background:var(--foot);color:#B9C0C5;padding:var(--s-6) 0 var(--s-4);font
 </section>
 <section class="section" id="offices" aria-labelledby="off-h">
   <div class="wrap">
-    <h2 id="off-h" class="h2-sm">Offices</h2>
+    <h2 id="off-h" class="h2-sm">Office</h2>
     <ul class="offices offices-one">
       <li><b>Head office, Bandung</b><span>Jl. Soekarno Hatta No.&nbsp;544, Bandung 40286</span><a href="https://www.google.com/maps/search/?api=1&amp;query=Jl.%20Soekarno%20Hatta%20No.%20544%20Bandung" rel="noopener">Open in Google Maps</a></li>
     </ul>
@@ -1007,11 +1052,39 @@ footer{background:var(--foot);color:#B9C0C5;padding:var(--s-6) 0 var(--s-4);font
   <div class="wrap">
     <div class="foot">
       <div><img class="foot-logo" src="data:image/png;base64,/*@include logo-dark.b64*/" width="537" height="61" alt="PT Geo ACE, Engineering Services Design Consultants"><p>Jl. Soekarno Hatta No.&nbsp;544, Bandung 40286</p><p><a href="tel:+62227504196">(022) 750&nbsp;4196</a> · <a href="mailto:info@geoace.co.id">info@geoace.co.id</a></p><p><a class="foot-li" href="https://www.linkedin.com/company/ptgeoace/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.72V1.72C24 .77 23.2 0 22.22 0z"/></svg><span>PT Geo ACE on LinkedIn</span></a></p></div>
-      <nav class="foot-map" aria-label="Footer sitemap"><div class="fm-col"><a class="fm-h" href="#/clients">Clients</a><ul><li><a href="#/clients/wall">Client wall by sector</a></li><li><a href="#/clients/partners">International partners</a></li></ul></div><div class="fm-col"><a class="fm-h" href="#/services">Services</a><ul><li><a href="#/services/stages">Five stages</a></li><li><a href="#/services/specialist">Specialist services</a></li></ul></div><div class="fm-col"><a class="fm-h" href="#/services/capabilities">Key Work</a><ul><li><a href="#/services/capabilities">23 tests and surveys</a></li></ul></div><div class="fm-col"><a class="fm-h" href="#/projects">Projects</a><ul><li><a href="#/projects/projExplorer">Selected projects</a></li><li><a href="#/projects/map">Project map</a></li><li><a href="#/projects/surveys">Geophysical surveys</a></li></ul></div><div class="fm-col"><a class="fm-h" href="#/equipment">Equipment</a><ul><li><a href="#/equipment/instruments">Survey instruments</a></li><li><a href="#/equipment/rigs">Drilling rigs</a></li><li><a href="#/equipment/lab">Laboratory</a></li></ul></div><div class="fm-col"><a class="fm-h" href="#/about">About</a><ul><li><a href="#/about/history">History</a></li><li><a href="#/about/story">Our story</a></li><li><a href="#/about/organisation">Organisation</a></li><li><a href="#/about/profile">Company profile</a></li></ul></div></nav>
+      <nav class="foot-map" aria-label="Footer sitemap"><div class="fm-col"><a class="fm-h" href="#/clients">Clients</a><ul><li><a href="#/clients/wall">Our Client</a></li><li><a href="#/clients/partners">International partners</a></li></ul></div><div class="fm-col"><a class="fm-h" href="#/services">Services</a><ul><li><a href="#/services/stages">Five stages</a></li><li><a href="#/services/specialist">Specialist services</a></li></ul></div><div class="fm-col"><a class="fm-h" href="#/services/capabilities">Key Work</a><ul><li><a href="#/services/capabilities">23 tests and surveys</a></li></ul></div><div class="fm-col"><a class="fm-h" href="#/projects">Projects</a><ul><li><a href="#/projects/projExplorer">Selected projects</a></li><li><a href="#/projects/map">Project map</a></li><li><a href="#/projects/surveys">Geophysical surveys</a></li></ul></div><div class="fm-col"><a class="fm-h" href="#/equipment">Equipment</a><ul><li><a href="#/equipment/instruments">Survey instruments</a></li><li><a href="#/equipment/rigs">Drilling rigs</a></li><li><a href="#/equipment/lab">Laboratory</a></li></ul></div><div class="fm-col"><a class="fm-h" href="#/about">About</a><ul><li><a href="#/about/history">History</a></li><li><a href="#/about/story">Our story</a></li><li><a href="#/about/organisation">Organisation</a></li><li><a href="#/about/profile">Company profile</a></li></ul></div></nav>
     </div>
     <p class="foot-bottom">© 2026 PT Geo ACE</p>
   </div>
 </footer>
+
+<div class="cw" id="chatWidget">
+  <section class="cw-panel" id="cwPanel" role="dialog" aria-labelledby="cwTitle" hidden>
+    <header class="cw-head">
+      <div class="cw-tabs" role="tablist" aria-label="Chat options">
+        <button type="button" role="tab" id="cwTabChat" aria-controls="cwChat" aria-selected="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.9A8 8 0 1 1 21 12z"/><path d="M8.5 12h.01M12 12h.01M15.5 12h.01" stroke-width="2.6"/></svg><span>Messages</span></button>
+        <button type="button" role="tab" id="cwTabTpl" aria-controls="cwTpl" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg><span>Templates</span></button>
+      </div>
+      <button type="button" class="cw-close" aria-label="Close chat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+      <div class="cw-who"><span class="cw-ava"><img src="data:image/png;base64,/*@include mark-dark.b64*/" width="48" height="48" alt=""><i class="cw-dot" aria-hidden="true"></i></span><div><b id="cwTitle">Geo ACE assistant</b><small>AI assistant, replies right away</small></div></div>
+    </header>
+    <div class="cw-pane" id="cwChat" role="tabpanel" aria-labelledby="cwTabChat">
+      <ol class="cw-log" aria-live="polite" aria-label="Conversation" data-no-i18n></ol>
+      <div class="cw-quick" data-no-i18n></div>
+      <form class="cw-form">
+        <label for="cwInput" class="sr-only">Your message</label>
+        <textarea id="cwInput" rows="1" maxlength="600" placeholder="Write a message…"></textarea>
+        <button type="submit" class="cw-send" aria-label="Send message"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3.4 20.4 21 12 3.4 3.6l.1 6.5L16 12 3.5 13.9z"/></svg></button>
+      </form>
+      <p class="cw-note">AI answers may be wrong. Our engineers confirm every quote. <a class="cw-wa-link" href="https://wa.me/6281394202018" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1-.2.3-.8.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.1c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.7-.7 2-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3zM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4A9.8 9.8 0 0 1 12 2.2a9.8 9.8 0 0 1 0 19.6zM12 .2C5.5.2.2 5.5.2 12c0 2.1.5 4.1 1.6 5.9L.1 24l6.3-1.7A11.8 11.8 0 0 0 23.8 12C23.8 5.5 18.5.2 12 .2z"/></svg>WhatsApp us</a></p>
+    </div>
+    <div class="cw-pane" id="cwTpl" role="tabpanel" aria-labelledby="cwTabTpl" hidden>
+      <p class="cw-tpl-intro">Pick a template, fill in the blanks, then send it to our team on WhatsApp or by email.</p>
+      <ul class="cw-tpls" data-no-i18n></ul>
+    </div>
+  </section>
+  <button type="button" class="cw-launch" aria-expanded="false" aria-controls="cwPanel" aria-label="Chat with Geo ACE"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.9A8 8 0 1 1 21 12z"/><path d="M8.5 12h.01M12 12h.01M15.5 12h.01" stroke-width="2.6"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+</div>
 
 <script>
 /*@include core.js*/
@@ -1136,9 +1209,6 @@ footer{background:var(--foot);color:#B9C0C5;padding:var(--s-6) 0 var(--s-4);font
     .concat(geo.filter(g => g[4]).map(g => ({ n: g[0], d: g[1], k: 'geo', lo: g[4], la: g[5], loc: g[2] })))
     .concat([
       { n: 'Head office, Bandung', d: '', k: 'office', lo: 107.6, la: -6.9, loc: 'Bandung' },
-      { n: 'Jakarta office', d: '', k: 'office', lo: 106.8, la: -6.2, loc: 'Jakarta' },
-      { n: 'Pekanbaru office', d: '', k: 'office', lo: 101.45, la: .5, loc: 'Pekanbaru' },
-      { n: 'Makassar office', d: '', k: 'office', lo: 119.4, la: -5.15, loc: 'Makassar' },
     ]);
   const labels = [], markers = [];
   pts.forEach(p => {
@@ -1187,9 +1257,9 @@ footer{background:var(--foot);color:#B9C0C5;padding:var(--s-6) 0 var(--s-4);font
     return li;
   };
   const clientGroups = [
-    ['Energy and resources', 'State and private developers in geothermal, hydropower, oil and gas. For them we run geophysical surveys, drilling and site investigation, from first exploration to design data.', [['PLN Geothermal', 'pln', 'Now PLN Indonesia Geothermal'], ['PLN Enjiniring', 'pln', 'PLN group'], ['PT North Sumatera Hydro Energy', 'nshe'], ['PT Lubu Hydro Energy', 'lubu'], ['PT TBU', 'tbu'], ['PT Noras Nusantara', 'noras'], ['PT Recsalog']]],
-    ['Contractors and consultants', 'Engineering firms and contractors who bring us in for ground investigation, testing and supervision support on their own projects.', [['Nippon Koei Co., Ltd.', 'nippon-koei'], ['Sinotech Engineering Consultants', 'sinotech'], ['Takenaka Doboku Indonesia', 'takenaka'], ['Hyundai', 'hyundai']]],
-    ['Government and agencies', 'Historical relationships include directorates responsible for water resources, housing and regional planning, roads, oil and gas, electricity, agriculture, forestry, land, transmigration and development planning.', [['Ministry of Energy and Mineral Resources', 'esdm'], ['Directorate General of Oil and Gas', 'esdm', 'Ministry of Energy and Mineral Resources'], ['Lemigas', 'lemigas'], ['Ministry of Public Works', 'pu', 'Water resources, housing, highways'], ['BBWS Cirebon', 'pu', 'Ministry of Public Works'], ['Ministry of Agriculture', 'pertanian'], ['Ministry of Forestry', 'kehutanan'], ['Ministry of Transmigration', 'transmigrasi'], ['National Land Agency (ATR/BPN)', 'atrbpn'], ['BAPPEDA', null, 'Regional planning agencies']]],
+    ['Energy and resources', 'State and private developers in geothermal, hydropower, oil and gas. For them we run geophysical surveys, drilling and site investigation, from first exploration to design data.', [['PLN Geothermal', 'pln', 'Now PLN Indonesia Geothermal'], ['PLN Enjiniring', 'pln', 'PLN group'], ['PT North Sumatera Hydro Energy', 'nshe'], ['PT Lubu Hydro Energy', 'lubu'], ['PT TBU', 'tbu'], ['PT Noras Nusantara', 'noras'], ['PT Recsalog', 'recsalog'], ['PLN Nusantara Power', 'plnnp', 'PLN group'], ['PT Synkrona Enjiniring Nusantara', 'synkrona'], ['PT Arkora Hydro – PT Endorshine Energy Solution (EES)', 'arkora'], ['WPD Indonesia Energy', 'wpd'], ['AKUO Energy', 'akuo', 'France']]],
+    ['Contractors and consultants', 'Engineering firms and contractors who bring us in for ground investigation, testing and supervision support on their own projects.', [['Nippon Koei Co., Ltd.', 'nippon-koei'], ['Sinotech Engineering Consultants', 'sinotech'], ['Takenaka Doboku Indonesia', 'takenaka'], ['Hyundai', 'hyundai'], ['Norconsult', 'norconsult', 'Norway'], ['PT LAPI ITB', 'lapi']]],
+    ['Government and agencies', 'Historical relationships include directorates responsible for water resources, housing and regional planning, roads, oil and gas, electricity, agriculture, forestry, land, transmigration and development planning.', [['Ministry of Energy and Mineral Resources', 'esdm'], ['Directorate General of Oil and Gas', 'esdm', 'Ministry of Energy and Mineral Resources'], ['Lemigas', 'lemigas'], ['Ministry of Public Works', 'pu', 'Water resources, housing, highways'], ['BBWS Cirebon', 'pu', 'Ministry of Public Works'], ['Ministry of Agriculture', 'pertanian'], ['Ministry of Forestry', 'kehutanan'], ['Ministry of Transmigration', 'transmigrasi'], ['National Land Agency (ATR/BPN)', 'atrbpn'], ['BAPPEDA', 'bappeda', 'Regional planning agencies'], ['Timor GAP, E.P.', 'timorgap', 'Timor-Leste'], ['MPRM Timor-Leste', 'mprm', 'Ministry of Petroleum and Mineral Resources']]],
     ['Universities', 'Bandung Institute of Technology, Padjadjaran University and IPB University are named in the company profile, for research cooperation and laboratory work.', [['Institut Teknologi Bandung', 'itb'], ['IPB University', 'ipb'], ['Universitas Padjadjaran', 'unpad']]],
   ];
   const wall = document.getElementById('clientWall');
@@ -1201,7 +1271,7 @@ footer{background:var(--foot);color:#B9C0C5;padding:var(--s-6) 0 var(--s-4);font
     g.append(ul); wall.append(g);
   });
   // 27 international consultants, in company-profile order
-  [['JICA', 'jica'], ['NEWJEC', 'newjec'], ['Nippon Koei', 'nippon-koei'], ['Pacific Consultants International (PCI)'], ['TEPSCO', 'tepsco'], ['Euroconsult'], ['Motor Columbus'], ['Agricultural Development Corporation (ADC)'], ['CECI'], ['Bechtel International', 'bechtel'], ['Binnie & Partners'], ['Engineering Consultants Inc. (ECI)'], ['Ewbank Preece'], ['Halcrow'], ['LG Mouchel & Partners'], ['Scott & Murphy Consulting Group'], ['Sir M. MacDonald & Partners'], ['Agrar- und Hydrotechnik'], ['Hochtief AG', 'hochtief'], ['Hochtief International', 'hochtief', 'HOCHTIEF group'], ['Lahmeyer International'], ['Coyne et Bellier'], ['ELC Electroconsult', 'elc'], ['SMEC', 'smec'], ['Dansk Geoteknik'], ['Lavalin International'], ['Crippen Consultants']]
+  [['JICA', 'jica'], ['NEWJEC', 'newjec'], ['Nippon Koei', 'nippon-koei'], ['Pacific Consultants International (PCI)', 'pci'], ['TEPSCO', 'tepsco'], ['Euroconsult', 'euroconsult'], ['Motor Columbus'], ['Agricultural Development Corporation (ADC)', 'adc'], ['CECI', 'ceci'], ['Bechtel International', 'bechtel'], ['Binnie & Partners', 'binnie'], ['Engineering Consultants Inc. (ECI)', 'eci'], ['Ewbank Preece'], ['Halcrow', 'halcrow'], ['LG Mouchel & Partners', 'mouchel'], ['Scott & Murphy Consulting Group', 'scott'], ['Sir M. MacDonald & Partners', 'macdonald', 'Now Mott MacDonald'], ['Agrar- und Hydrotechnik', 'agrar', 'Now AHT Group'], ['Hochtief AG', 'hochtief'], ['Hochtief International', 'hochtief', 'HOCHTIEF group'], ['Lahmeyer International', 'lahmeyer'], ['Coyne et Bellier', 'coyne', 'Now Tractebel (ENGIE)'], ['ELC Electroconsult', 'elc'], ['SMEC', 'smec'], ['Dansk Geoteknik', 'dansk'], ['Lavalin International', 'lavalin', 'Later SNC-Lavalin'], ['Crippen Consultants', 'crippen', 'Now Klohn Crippen Berger']]
     .forEach(it => document.getElementById('partnerList').append(tile(it)));
 
 /*@include router.js*/
@@ -1209,6 +1279,7 @@ footer{background:var(--foot);color:#B9C0C5;padding:var(--s-6) 0 var(--s-4);font
 /*@include dec4.js*/
 /*@include dec5.js*/
 /*@include i18n.js*/
+/*@include contact.js*/
   /* service select */
   const services = ['Reconnaissance survey', 'Study and planning', 'Survey and investigation', 'Engineering design', 'Supervision and construction management', 'Geoscience study', 'Water resources and environment', 'Other or not sure'];
   const menu = document.getElementById('svcMenu');
@@ -1231,14 +1302,14 @@ footer{background:var(--foot);color:#B9C0C5;padding:var(--s-6) 0 var(--s-4);font
   const io = new IntersectionObserver(es => es.forEach(e => {
     if (!e.isIntersecting) return; io.unobserve(e.target);
     if (e.target.classList.contains('proof')) e.target.querySelectorAll('[data-count]').forEach(countUp); else e.target.classList.add('in');
-  }), { threshold: .15 });
+  }), { threshold: 0, rootMargin: '0px 0px -15% 0px' });
   document.querySelectorAll('.reveal').forEach(n => reduce ? n.classList.add('in') : io.observe(n));
   io.observe(document.querySelector('.proof'));
   const tlWrap = document.getElementById('tlWrap');
   const line = document.createElement('span'); line.className = 'tl-line'; line.setAttribute('aria-hidden', 'true');
   const fill = document.createElement('span'); fill.className = 'tl-fill'; fill.setAttribute('aria-hidden', 'true');
   tlWrap.prepend(line, fill);
-  const tlIO = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { tlWrap.classList.add('tl-in'); tlIO.disconnect(); } }), { threshold: .3 });
+  const tlIO = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { tlWrap.classList.add('tl-in'); tlIO.disconnect(); } }), { threshold: 0, rootMargin: '0px 0px -15% 0px' });
   tlIO.observe(tlWrap);
 
   /* header + menu */
@@ -1271,10 +1342,10 @@ footer{background:var(--foot);color:#B9C0C5;padding:var(--s-6) 0 var(--s-4);font
     e.preventDefault();
     const bad = ['name', 'email', 'service', 'message'].filter(n => !check(n));
     if (bad.length) { bad[0] === 'service' ? svc.focus() : form.elements[bad[0]].focus(); return; }
+    if (!window.geoaceHuman.pass(form, document.getElementById('formOk'))) return;
     const v = n => form.elements[n].value.trim();
-    const body = `Name: ${v('name')}\nCompany: ${v('company')}\nEmail: ${v('email')}\nPhone: ${v('phone')}\nService: ${svc.value}\n\n${v('message')}`;
-    const ok = document.getElementById('formOk'); ok.classList.add('show'); ok.focus();
-    location.href = 'mailto:info@geoace.co.id?subject=' + encodeURIComponent('Project enquiry: ' + svc.value) + '&body=' + encodeURIComponent(body);
+    window.geoaceSend({ subject: 'Project enquiry: ' + svc.value, ok: document.getElementById('formOk'),
+      fields: { Name: v('name'), Company: v('company'), Email: v('email'), Phone: v('phone'), Service: svc.value, Message: v('message') } });
   });
 })();
 </script>

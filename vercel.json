@@ -1,0 +1,88 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "buildCommand": "",
+  "outputDirectory": "public",
+  "framework": null,
+  "cleanUrls": false,
+  "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/soil-investigation",
+      "destination": "/#/services/capabilities",
+      "permanent": true
+    },
+    {
+      "source": "/soil-investigation/",
+      "destination": "/#/services/capabilities",
+      "permanent": true
+    },
+    {
+      "source": "/study",
+      "destination": "/#/services/stages",
+      "permanent": true
+    },
+    {
+      "source": "/study/",
+      "destination": "/#/services/stages",
+      "permanent": true
+    },
+    {
+      "source": "/environmental",
+      "destination": "/#/services/specialist",
+      "permanent": true
+    },
+    {
+      "source": "/environmental/",
+      "destination": "/#/services/specialist",
+      "permanent": true
+    },
+    {
+      "source": "/design",
+      "destination": "/#/services/stages",
+      "permanent": true
+    },
+    {
+      "source": "/design/",
+      "destination": "/#/services/stages",
+      "permanent": true
+    },
+    {
+      "source": "/career",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/career/",
+      "destination": "/",
+      "permanent": true
+    }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "SAMEORIGIN"
+        }
+      ]
+    },
+    {
+      "source": "/assets/media/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    }
+  ]
+}

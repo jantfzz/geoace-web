@@ -243,7 +243,7 @@ if (finePointer && !Motion.reduce) document.querySelectorAll('.mag-btn').forEach
       });
     }
     // hidden until seen: draw once, the first time the text is mostly on screen
-    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting && !drawn) { drawn = true; measure(!Motion.reduce); io.disconnect(); } }, { threshold: .6 });
+    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting && !drawn) { drawn = true; measure(!Motion.reduce); io.disconnect(); } }, { threshold: 0, rootMargin: '0px 0px -15% 0px' });
     io.observe(root);
     new ResizeObserver(() => { if (drawn) measure(false); }).observe(root);
     if (document.fonts) document.fonts.ready.then(() => { if (drawn) measure(false); });

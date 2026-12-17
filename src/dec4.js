@@ -268,7 +268,7 @@ function flip(nodes, mutate) {
   // draw in on first view
   if (Motion.reduce) { oc.classList.add('drawn'); return; }
   oc.classList.add('will-draw');
-  const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { oc.classList.add('drawn'); io.disconnect(); } }, { threshold: .3 });
+  const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { oc.classList.add('drawn'); io.disconnect(); } }, { threshold: 0, rootMargin: '0px 0px -15% 0px' });
   io.observe(oc);
 })();
 
@@ -296,7 +296,7 @@ function flip(nodes, mutate) {
   });
 })();
 
-/* ---------- home contact form: same checks as the full form, opens the email app ---------- */
+/* ---------- home contact form: same checks as the full form, sent by geoaceSend (contact.js) ---------- */
 (() => {
   const f = document.getElementById('homeEnquiry');
   if (!f) return;
@@ -308,9 +308,9 @@ function flip(nodes, mutate) {
     let first = null;
     checks.forEach(([inp, good]) => { const fld = inp.closest('.field'); fld.classList.toggle('invalid', !good); inp.setAttribute('aria-invalid', !good); if (!good && !first) first = inp; });
     if (first) { first.focus(); return; }
-    const body = `Name: ${name.value.trim()}\nEmail: ${email.value.trim()}\n\n${msg.value.trim()}`;
-    location.href = `mailto:info@geoace.co.id?subject=${encodeURIComponent('Survey request from ' + name.value.trim())}&body=${encodeURIComponent(body)}`;
-    ok.classList.add('show'); ok.focus();
+    if (!window.geoaceHuman.pass(f, ok)) return;
+    window.geoaceSend({ subject: 'Survey request from ' + name.value.trim(), ok,
+      fields: { Name: name.value.trim(), Email: email.value.trim(), Message: msg.value.trim() } }).then(sent => { if (sent) f.reset(); });
   });
 })();
 
@@ -339,6 +339,6 @@ function flip(nodes, mutate) {
 document.querySelectorAll('.life').forEach(life => {
   [...life.children].forEach((li, i) => li.style.setProperty('--i', i));
   if (Motion.reduce || !('IntersectionObserver' in window)) { life.classList.add('lit'); return; }
-  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { life.classList.add('lit'); io.disconnect(); } }), { threshold: .35 });
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { life.classList.add('lit'); io.disconnect(); } }), { threshold: 0, rootMargin: '0px 0px -15% 0px' });
   io.observe(life);
 });

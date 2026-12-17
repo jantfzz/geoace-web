@@ -86,18 +86,44 @@
     });
     dispatchEvent(new Event('resize'));
   }
-  const btns = [...document.querySelectorAll('.lang-btn')];
+  const btns = [...document.querySelectorAll('.lang-btn')], trig = document.getElementById('langBtn');
   function set(l, save) {
     lang = l;
     document.documentElement.lang = l;
     busy = true; walk(document.body); busy = false;
-    btns.forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === l));
+    btns.forEach(b => b.setAttribute('aria-checked', b.dataset.lang === l));
+    if (trig) { trig.querySelector('.lang-cur').textContent = l.toUpperCase(); trig.setAttribute('aria-label', l === 'id' ? 'Pilih bahasa, saat ini Bahasa Indonesia' : 'Choose language, currently English'); }
     setRolls();
     if (save) try { localStorage.setItem('geoace-lang', l); } catch (e) {}
     dispatchEvent(new CustomEvent('geoace:lang', { detail: l }));
   }
   mo.observe(document.body, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ATTRS });
-  btns.forEach(b => b.addEventListener('click', () => { if (b.dataset.lang !== lang) set(b.dataset.lang, true); }));
+  /* menu button: opens a two-item menu (EN, ID); arrows move, Esc closes and returns focus */
+  const list = document.getElementById('langList');
+  const open = (focusIdx) => {
+    list.hidden = false; trig.setAttribute('aria-expanded', 'true');
+    const i = focusIdx != null ? focusIdx : Math.max(0, btns.findIndex(b => b.dataset.lang === lang));
+    btns[(i + btns.length) % btns.length].focus();
+  };
+  const close = (refocus) => { if (list.hidden) return; list.hidden = true; trig.setAttribute('aria-expanded', 'false'); if (refocus) trig.focus(); };
+  if (trig && list) {
+    trig.addEventListener('click', () => (list.hidden ? open() : close(false)));
+    trig.addEventListener('keydown', e => {
+      if (e.key === 'ArrowDown') { e.preventDefault(); open(0); }
+      if (e.key === 'ArrowUp') { e.preventDefault(); open(btns.length - 1); }
+    });
+    list.addEventListener('keydown', e => {
+      const i = btns.indexOf(document.activeElement);
+      if (e.key === 'ArrowDown') { e.preventDefault(); btns[(i + 1) % btns.length].focus(); }
+      else if (e.key === 'ArrowUp') { e.preventDefault(); btns[(i - 1 + btns.length) % btns.length].focus(); }
+      else if (e.key === 'Home') { e.preventDefault(); btns[0].focus(); }
+      else if (e.key === 'End') { e.preventDefault(); btns[btns.length - 1].focus(); }
+      else if (e.key === 'Escape') { e.preventDefault(); close(true); }
+      else if (e.key === 'Tab') close(false);
+    });
+    document.addEventListener('pointerdown', e => { if (!e.target.closest('#langMenu')) close(false); });
+  }
+  btns.forEach(b => b.addEventListener('click', () => { if (b.dataset.lang !== lang) set(b.dataset.lang, true); close(true); }));
   let saved = 'en'; try { saved = localStorage.getItem('geoace-lang') || 'en'; } catch (e) {}
   if (saved === 'id') set('id', false);
 })();

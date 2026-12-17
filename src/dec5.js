@@ -86,7 +86,6 @@
   let cur = 0, timer = 0;
   function show(i) {
     cur = (i + stops.length) % stops.length; const p = stops[cur];
-    card.querySelector('.ov-step').textContent = `Stop ${cur + 1} of ${stops.length}`;
     card.querySelector('.ov-name').textContent = p.name;
     card.querySelector('.ov-loc').textContent = p.loc;
     card.querySelector('.ov-did').textContent = p.did;

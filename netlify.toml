@@ -1,0 +1,4 @@
+# Netlify: the site is already built into public/, nothing to run.
+[build]
+  publish = "public"
+  command = ""

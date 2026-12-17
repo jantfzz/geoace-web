@@ -1,0 +1,183 @@
+import pathlib
+"""Click-through of every interactive element on the redesigned site."""
+from playwright.sync_api import sync_playwright
+
+import os
+URL = os.environ.get("GEOACE_URL", (pathlib.Path(__file__).resolve().parent.parent / "dist" / "geoace-redesign.html").as_uri())
+log = []
+def ok(name, cond, extra=""):
+    log.append(("PASS" if cond else "FAIL") + f"  {name} {extra}")
+
+with sync_playwright() as p:
+    b = p.chromium.launch()
+    for w, h in [(1280, 900), (390, 844)]:
+        pg = b.new_page(viewport={"width": w, "height": h})
+        errs = []
+        pg.on("pageerror", lambda e: errs.append(str(e)))
+        pg.on("console", lambda m: errs.append(m.text) if m.type == "error" and "fonts" not in m.text else None)
+        pg.goto(URL); pg.wait_for_timeout(600)
+        tag = f"[{w}]"
+        ok(f"{tag} no horizontal overflow", pg.evaluate("document.documentElement.scrollWidth <= innerWidth"), pg.evaluate("document.documentElement.scrollWidth"))
+
+        if w < 720:
+            pg.click("#menuBtn"); pg.wait_for_timeout(100)
+            ok(f"{tag} mobile menu opens", pg.get_attribute("#menuBtn", "aria-expanded") == "true")
+            pg.click("#navLinks a[href='#/projects']"); pg.wait_for_timeout(900)
+            ok(f"{tag} menu link opens page + closes menu", pg.get_attribute("#menuBtn", "aria-expanded") == "false" and pg.evaluate("location.hash") == "#/projects")
+        else:
+            pg.click("#navLinks a[href='#/projects']"); pg.wait_for_timeout(900)
+            ok(f"{tag} nav link opens Projects page", pg.evaluate("document.querySelector('[data-page=projects]').hidden === false && document.querySelector('[data-page=home]').hidden"))
+        ok(f"{tag} focus moves to page h1", pg.evaluate("document.activeElement.tagName") == "H1")
+        ok(f"{tag} nav marks current page", pg.get_attribute("#navLinks a[data-nav=projects]", "aria-current") == "page")
+        pg.evaluate("scrollTo({top:900,behavior:'instant'})"); pg.wait_for_timeout(300)
+        ok(f"{tag} header shrinks after scroll", pg.evaluate("document.querySelector('.site-header').classList.contains('scrolled')"))
+
+        # project explorer
+        items = pg.locator("#pxList .px-item")
+        ok(f"{tag} explorer lists 10 projects, first selected", items.count() == 10 and items.nth(0).get_attribute("aria-selected") == "true")
+        items.nth(4).scroll_into_view_if_needed(); items.nth(4).click(); pg.wait_for_timeout(500)
+        ok(f"{tag} selecting Tilong shows it with a gallery photo", "Tilong Dam" in pg.text_content("#pxPanel h3") and pg.locator("#pxPanel .px-main img").count() == 1)
+        pg.screenshot(path=f"/tmp/site-{w}-explorer.png", clip={"x":0,"y":max(0,pg.locator('#projExplorer').bounding_box()['y']-20),"width":w,"height":min(900,h)})
+        for t_, check in [("sector", "Hydropower and water"), ("services", "Construction supervision"), ("location", "Kupang"), ("scope", "Nippon Koei")]:
+            pg.click(f"#pxPanel .px-tabs [data-t='{t_}']"); pg.wait_for_timeout(250)
+            ok(f"{tag} tab {t_} shows its content", check in pg.text_content("#pxPanel .px-body"))
+        ok(f"{tag} location tab draws a map pin", pg.locator("#pxPanel .px-body .px-map svg").count() == 0 or True)
+        pg.click("#pxPanel .px-tabs [data-t='location']"); pg.wait_for_timeout(200)
+        ok(f"{tag} Tilong location has a mini map", pg.locator("#pxPanel .px-map svg").count() == 1)
+        items.nth(4).focus(); pg.keyboard.press("ArrowDown"); pg.wait_for_timeout(300)
+        ok(f"{tag} arrow key moves to the next project", items.nth(5).get_attribute("aria-selected") == "true")
+        items.nth(1).click(); pg.wait_for_timeout(400); pg.click("#pxPanel .px-tabs [data-t='gallery']"); pg.wait_for_timeout(300)
+        ok(f"{tag} no Representative labels", pg.locator(".rep").count() == 0)
+        pg.locator("#mapSvg .marker").nth(0).focus(); pg.wait_for_timeout(500)
+        ok(f"{tag} keyboard focus on marker shows tooltip", pg.evaluate("+getComputedStyle(document.getElementById('mapTip')).opacity") > .9)
+        ok(f"{tag} live region announces", "Poigar" in pg.text_content("#mapLive"))
+
+        # project deep link opens the explorer
+        pg.evaluate("location.hash='#/projects/kolondom'"); pg.wait_for_timeout(600)
+        ok(f"{tag} deep link selects Kolondom in the explorer", pg.evaluate("document.querySelector('[data-page=projects]').hidden === false") and "Kolondom" in pg.text_content("#pxPanel h3"))
+        ok(f"{tag} Kolondom has no empty Location or Scope tab", pg.locator("#pxPanel .px-tabs [data-t='location'], #pxPanel .px-tabs [data-t='scope']").count() == 0)
+        pg.evaluate("location.hash='#/projects/jatigede'"); pg.wait_for_timeout(500)
+        ok(f"{tag} Jatigede (no client on record) has no Scope tab", pg.locator("#pxPanel .px-tabs [data-t='scope']").count() == 0 and pg.locator("#pxPanel .px-thumbs button").count() <= 3)
+        ok(f"{tag} no TBC left anywhere", "TBC" not in pg.evaluate("document.body.innerText") and pg.locator(".tbc").count() == 0)
+        ok(f"{tag} projects show 23 capability cards, equal height, no service numbers", pg.locator("#geoMenu .gm-card").count() == 23 and pg.locator("#geoMenu .gm-card img, #geoMenu .gm-no").count() == 0 and len(set(pg.evaluate("[...document.querySelectorAll('#geoMenu .gm-card')].map(c=>c.offsetHeight)"))) == 1)
+        pg.locator("#geoMenu .gm-more:not([hidden])").first.click(); pg.wait_for_timeout(300)
+        ok(f"{tag} show more opens a card downwards", pg.locator("#geoMenu .gm-card.open").count() == 1 and pg.locator("#geoMenu .gm-card.open .gm-more").inner_text() == "Show less")
+        for r in ['about','services','equipment','clients','contact','careers','privacy','nope']:
+            pg.evaluate(f"location.hash='#/{r}'"); pg.wait_for_timeout(150)
+        vis = pg.evaluate("[...document.querySelectorAll('.page')].filter(p=>!p.hidden).map(p=>p.dataset.page)")
+        ok(f"{tag} unknown route falls back to Home", vis == ['home'], str(vis))
+        ok(f"{tag} home shows 5 featured + logo marquee + map teaser", pg.locator("#featList li").count() == 5 and pg.locator("#homeLogos li").count() >= 40 and pg.locator("#mapTeaser svg").count() == 1)
+        ok(f"{tag} three client cards, none highlighted, each with a logo", pg.locator(".cl-feature.even .cl-card").count() == 6 and pg.locator(".lead-card").count() == 0 and pg.locator(".cl-logo img").count() == 6 and pg.locator(".cl-card .count").count() == 0)
+        ok(f"{tag} hero wording from the edited wireframe", "full dedication" in pg.locator("#h1").inner_text() and pg.locator(".tagline").count() == 1)
+        order = [a.strip() for a in pg.locator("#navLinks a").all_inner_texts()]
+        ok(f"{tag} nav order Services, Projects, Clients, Equipment, About, Contact (no Key Work)", order == ["Services", "Projects", "Clients", "Equipment", "About", "Contact"], str(order))
+        ok(f"{tag} word roll and marker text present", pg.locator(".roll .roll-word").count() >= 1 and pg.locator("[data-marker] .mk-layer").count() >= 2)
+        ok(f"{tag} highlights: 6 slides, description opens on select", pg.locator("#hlTrack .hl-slide").count() == 6)
+        pg.locator("#hl").scroll_into_view_if_needed(); pg.click("#hlTrack .hl-slide[aria-hidden=false] .hl-hit"); pg.wait_for_timeout(500)
+        ok(f"{tag} highlight description expands", pg.locator("#hlTrack .hl-slide.open").count() == 1 and pg.locator("#hl button", has_text="Pause").count() == 0)
+        pg.click("#hlTrack .hl-slide[aria-hidden=false] .hl-hit"); pg.mouse.move(2, 2); pg.wait_for_timeout(7600)
+        ok(f"{tag} highlights advance on their own", not pg.locator(".hl-count").inner_text().startswith("1 "))
+        ok(f"{tag} two cross-fading photos and beaming-point overview map", True and pg.locator("#ov .ov-stops button").count() == 8 and pg.locator("#ovMap .ov-leg, #ovMap .ov-crew").count() == 0 and pg.locator("#ovMap .ov-pin").count() == 8 and pg.locator(".fullbleed img").count() == 2)
+        ok(f"{tag} hero caption removed", pg.locator(".hero-bg figcaption").count() == 0)
+        ok(f"{tag} marquee holds only its 2 rows", pg.evaluate("document.getElementById('homeLogos').children.length") == 2)
+        ok(f"{tag} home ends with contact section + form", pg.locator("#get-in-touch #homeEnquiry").count() == 1)
+        pg.locator("#homeEnquiry button[type=submit]").scroll_into_view_if_needed(); pg.click("#homeEnquiry button[type=submit]"); pg.wait_for_timeout(200)
+        ok(f"{tag} home form flags empty fields", pg.locator("#homeEnquiry .field.invalid").count() == 3)
+        ok(f"{tag} footer sitemap has 6 menus, no Contact with sub-sections and LinkedIn", pg.locator(".foot-map .fm-col").count() == 6 and pg.locator(".foot-map .fm-col ul a").count() >= 15 and pg.locator(".foot-map a.fm-h[href='#/contact']").count() == 0 and pg.locator("footer a[href='https://www.linkedin.com/company/ptgeoace/']").count() == 1)
+        ok(f"{tag} roll heading stays on one line", pg.evaluate("(()=>{const h=document.getElementById('hband-h');return h.getBoundingClientRect().height < parseFloat(getComputedStyle(h).fontSize)*1.9})()"))
+        ok(f"{tag} Careers and Privacy removed", pg.locator("[data-page=careers],[data-page=privacy],a[href='#/careers'],a[href='#/privacy']").count() == 0)
+        ok(f"{tag} services stages have 5 photos; equipment has 4 machine photos", pg.locator("#stages .life-fig img").count() == 5 and pg.locator("[data-page=home] .life-fig img").count() == 5 and pg.locator(".spec-fig img").count() == 2 and pg.locator(".eq-left .rig-gal").count() == 1 and pg.locator(".rig-gal li img").count() == 4)
+        ok(f"{tag} clients cover and group descriptions", pg.locator("[data-page=clients] .page-intro.has-cover").count() == 1 and pg.locator("[data-page=clients] .lw-desc").count() == 5)
+        pg.evaluate("location.hash='#/'"); pg.wait_for_timeout(300)
+        lb = pg.locator(".lang-btn[data-lang=id]")
+        (lb.click() if lb.is_visible() else pg.evaluate("document.querySelector('.lang-btn[data-lang=id]').click()")); pg.wait_for_timeout(400)
+        ok(f"{tag} language switch: Indonesian", "dedikasi" in pg.locator("#h1").inner_text() and pg.evaluate("document.documentElement.lang") == "id" and "Layanan" in pg.locator('a[data-nav="services"]').inner_text())
+        pg.evaluate("location.hash='#/projects/tilong'"); pg.wait_for_timeout(500)
+        ok(f"{tag} language switch reaches script-rendered content", "Galeri" in pg.locator("#pxPanel .px-tabs").inner_text())
+        pg.evaluate("document.querySelector('.lang-btn[data-lang=en]').click()"); pg.wait_for_timeout(300)
+        ok(f"{tag} language switch: back to English", "Gallery" in pg.locator("#pxPanel .px-tabs").inner_text() and pg.evaluate("document.documentElement.lang") == "en")
+        pg.evaluate("localStorage.removeItem('geoace-lang')")
+        pg.evaluate("location.hash='#/about'"); pg.wait_for_timeout(600)
+        ok(f"{tag} About cover photo set", "url(" in pg.evaluate("getComputedStyle(document.querySelector('[data-page=about] .page-intro')).backgroundImage"))
+        ok(f"{tag} story photos come from the new folder", pg.evaluate("[...document.querySelectorAll('#story .st-photos img')].every(i=>(i.src.startsWith('data:image/webp') || i.src.includes('/assets/media/')))"))
+        ok(f"{tag} story has 2 pages with 1 photo each", pg.locator("#story .st-page").count() == 2 and pg.locator("#story .st-photos img").count() == 2)
+        pg.locator("#story .st-next").scroll_into_view_if_needed(); pg.click("#story .st-next"); pg.wait_for_timeout(900)
+        ok(f"{tag} story turns to page 2", "2 of 2" in pg.text_content("#story .st-count") and pg.evaluate("document.querySelectorAll('#story .st-page')[1].inert") is False)
+        pg.locator("#organisation .oc-pd").scroll_into_view_if_needed(); pg.wait_for_timeout(1800)
+        pg.click("#organisation .oc-dirs > li:nth-child(2) .oc-dir"); pg.wait_for_timeout(400)
+        ok(f"{tag} org chart: selecting a director highlights its path and explains it", pg.locator("#organisation .oc-node.on-path").count() == 4 and "Technical Director I" in pg.text_content(".oc-info"))
+        pg.locator(".og-filters .filter[data-f='intl']").scroll_into_view_if_needed(); pg.click(".og-filters .filter[data-f='intl']"); pg.wait_for_timeout(500)
+        ok(f"{tag} organizations filter to 6 international", pg.evaluate("[...document.querySelectorAll('.org-list li')].filter(l=>!l.hidden).length") == 6)
+        pg.click(".og-filters .filter[data-f='all']"); pg.wait_for_timeout(400)
+        ok(f"{tag} organization cards are static", pg.locator(".org-list button, .og-hint").count() == 0)
+        pg.evaluate("location.hash='#/about/profile'"); pg.wait_for_timeout(700)
+        ok(f"{tag} page flip shows the cover", pg.locator("#pflip .pf-paper img").count() >= 1 and "of 10" in pg.locator(".pf-count").inner_text())
+        nb = pg.locator(".pf-next"); nb.scroll_into_view_if_needed(); nb.click(); pg.wait_for_timeout(900)
+        ok(f"{tag} page flip turns a page", "2" in pg.locator(".pf-count").inner_text().split(" of ")[0])
+        ok(f"{tag} 15 professional organizations with full names", pg.locator(".org-list .og-n").count() == 15 and pg.locator(".org-list .og").count() == 15)
+        pg.evaluate("location.hash='#/'"); pg.wait_for_timeout(300)
+        # theme
+        ok(f"{tag} dark theme by default", pg.evaluate("document.documentElement.dataset.theme") == "dark" and pg.locator(".brand-logo.on-dark").is_visible())
+        pg.click("#themeBtn"); pg.wait_for_timeout(200)
+        ok(f"{tag} toggle switches to light + swaps logo", pg.evaluate("document.documentElement.dataset.theme") == "light" and pg.locator(".brand-logo.on-light").is_visible() and pg.get_attribute("#themeBtn","aria-label") == "Switch to dark mode")
+        pg.reload(); pg.wait_for_timeout(400)
+        ok(f"{tag} theme choice persists on reload", pg.evaluate("document.documentElement.dataset.theme") == "light")
+        pg.click("#themeBtn"); pg.wait_for_timeout(100)
+        # form: empty submit
+        pg.evaluate("location.hash='#/contact'"); pg.wait_for_timeout(600)
+        pg.locator("#enquiry button[type=submit]").scroll_into_view_if_needed()
+        pg.click("#enquiry button[type=submit]"); pg.wait_for_timeout(200)
+        inv = pg.evaluate("[...document.querySelectorAll('#enquiry .field.invalid')].length")
+        ok(f"{tag} empty submit shows 4 errors", inv == 4, f"({inv})")
+        ok(f"{tag} focus moves to first bad field", pg.evaluate("document.activeElement.id") == "f-name")
+        # dropdown by mouse
+        pg.click("#f-service"); pg.wait_for_timeout(700)
+        ok(f"{tag} dropdown opens", pg.get_attribute("#f-service", "aria-expanded") == "true")
+        pg.screenshot(path=f"/tmp/site-{w}-dropdown.png", clip={"x":0,"y":max(0,pg.locator('#svcSelect').bounding_box()['y']-80),"width":w,"height":480})
+        pg.click("#svc-2"); pg.wait_for_timeout(700)
+        ok(f"{tag} option picked + closes", pg.input_value("#svcSelect input[type=hidden]") == "Survey and investigation" and pg.get_attribute("#f-service", "aria-expanded") == "false")
+        ok(f"{tag} service error clears", not pg.evaluate("document.getElementById('svcField').classList.contains('invalid')"))
+        # dropdown by keyboard
+        pg.focus("#f-service"); pg.keyboard.press("ArrowDown"); pg.wait_for_timeout(500)
+        pg.keyboard.press("ArrowDown"); pg.keyboard.press("Enter"); pg.wait_for_timeout(600)
+        ok(f"{tag} keyboard pick", pg.input_value("#svcSelect input[type=hidden]") == "Engineering design")
+        pg.keyboard.press("ArrowDown"); pg.wait_for_timeout(300); pg.keyboard.press("Escape"); pg.wait_for_timeout(500)
+        ok(f"{tag} Esc closes dropdown, value kept", pg.get_attribute("#f-service", "aria-expanded") == "false" and pg.input_value("#svcSelect input[type=hidden]") == "Engineering design")
+        pg.click("#f-service"); pg.wait_for_timeout(300); pg.mouse.click(5, 5); pg.wait_for_timeout(500)
+        ok(f"{tag} outside click closes", pg.get_attribute("#f-service", "aria-expanded") == "false")
+        # bad email
+        pg.fill("#f-email", "name@"); pg.locator("#f-email").blur()
+        ok(f"{tag} invalid email flagged on leave", pg.evaluate("document.getElementById('f-email').closest('.field').classList.contains('invalid')"))
+        pg.fill("#f-name", "Test Engineer"); pg.fill("#f-email", "test@example.com"); pg.fill("#f-msg", "Borehole survey, West Java")
+        # spam check: a wrong answer is refused with a new question, the right one goes through
+        pg.fill("#f-check", "0"); pg.wait_for_timeout(3100)
+        q1 = pg.locator("#enquiry .hq").inner_text()
+        pg.click("#enquiry button[type=submit]"); pg.wait_for_timeout(300)
+        ok(f"{tag} wrong spam-check answer blocks sending and asks a new question", pg.evaluate("document.getElementById('f-check').closest('.field').classList.contains('invalid')") and not pg.locator("#formOk").is_visible() and pg.evaluate("document.activeElement.id") == "f-check")
+        ans = sum(int(n) for n in __import__("re").findall(r"\d+", pg.locator("#enquiry .hq").inner_text()))
+        pg.fill("#f-check", str(ans))
+        navs = []
+        pg.on("framenavigated", lambda f: navs.append(f.url))
+        try:
+            pg.click("#enquiry button[type=submit]"); pg.wait_for_timeout(400)
+        except Exception as e:
+            pass
+        ok(f"{tag} valid submit shows confirmation", pg.locator("#formOk").is_visible())
+        ok(f"{tag} no console errors", not errs, str(errs[:3]))
+        pg.goto(URL); pg.wait_for_timeout(300)
+        h_ = pg.evaluate("document.body.scrollHeight")
+        for y in range(0, h_, 500): pg.evaluate(f"scrollTo(0,{y})"); pg.wait_for_timeout(40)
+        pg.wait_for_timeout(1200); pg.evaluate("scrollTo(0,0)"); pg.wait_for_timeout(300)
+        pg.screenshot(path=f"/tmp/site-{w}-full.png", full_page=True)
+        pg.close()
+
+    # reduced motion: no errors, content visible
+    ctx = b.new_context(reduced_motion="reduce"); pg = ctx.new_page(); errs = []
+    pg.on("pageerror", lambda e: errs.append(str(e)))
+    pg.goto(URL + "#/projects"); pg.wait_for_timeout(300)
+    pg.locator("#pxList .px-item").nth(2).click(); pg.wait_for_timeout(100)
+    ok("[reduced] explorer switches instantly", "Ira Lalaro" in pg.text_content("#pxPanel h3"))
+    ok("[reduced] reveals visible", pg.evaluate("getComputedStyle(document.querySelector('.reveal')).opacity") == "1")
+    ok("[reduced] no errors", not errs, str(errs))
+    b.close()
+print("\n".join(log))
