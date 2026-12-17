@@ -18,7 +18,7 @@ tools/             build_deploy.py (membuat public/), build_ebook.py (e-book pro
 tests/             uji otomatis Playwright
 functions/api/     chat.js: asisten AI untuk Cloudflare Pages
 build.py           menggabungkan src/ menjadi satu file prototipe di dist/
-netlify.toml, vercel.json, .github/workflows/deploy-pages.yml   konfigurasi hosting
+netlify.toml, vercel.json   konfigurasi hosting
 ```
 
 ## Penting: mode staging dan live
@@ -69,9 +69,7 @@ Semua opsi di bawah tidak menjalankan build. Hosting cukup menyajikan folder `pu
 2. Setelan sudah terbaca dari `vercel.json` (output `public`). Klik Deploy.
 
 ### D. GitHub Pages
-1. Repo → Settings → Pages → Source: **GitHub Actions**.
-2. Workflow `.github/workflows/deploy-pages.yml` akan deploy `public/` setiap push ke `main`.
-3. Catatan: GitHub Pages tidak membaca `_redirects`. Pengalihan alamat lama tetap jalan lewat halaman kecil di `public/soil-investigation/` dan seterusnya. Pakai domain sendiri (geoace.co.id), bukan `username.github.io/geoace-website`, supaya pengalihan dan favicon benar.
+Tidak dipakai (situs dideploy lewat Vercel). Workflow GitHub Pages sudah dihapus agar tidak muncul centang merah. Kalau suatu saat ingin memakai GitHub Pages, aktifkan dulu Settings → Pages → Source: GitHub Actions, lalu tambahkan kembali workflow deploy.
 
 ### E. Hosting lama (cPanel / FTP)
 Unggah **isi** folder `public/` (atau ekstrak `geoace-upload-hosting.zip`) ke `public_html/`. File `.htaccess` mengatur pengalihan alamat lama, halaman 404, dan noindex selama staging. Pastikan file tersembunyi `.htaccess` ikut terunggah.
